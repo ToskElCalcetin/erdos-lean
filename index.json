@@ -2,6 +2,220 @@
   "repository": "https://github.com/ToskElCalcetin/erdos-lean",
   "results": [
     {
+      "path": "problems/Erdos167/FourColorableStability",
+      "problem": 167,
+      "name": "FourColorableStability",
+      "title": "One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis",
+      "says": "For a graph G, ν(G) is the largest number of triangles of G such that no two share an edge, and τ(G) is the least number of edges whose removal leaves no triangle. The number κ(G) is the largest number of copies of K₄, the complete graph on four vertices, such that no two share an edge. The theorem gives one constant c > 0 with τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) for every finite graph G whose vertices can be coloured with four colours so that neighbours differ. The same c works for every finite graph whose edges can be coloured with three colours so that every triangle gets all three. So if τ(G) is close to 2ν(G), then G contains almost ν(G) copies of K₄ with no common edges. If G contains no K₄, then τ(G) ≤ (2 − c)ν(G). The file also proves a statement about hypergraphs from which this follows. The constant c is extremely small, and we did not try to improve it.",
+      "reading": [
+        "The arrow `→` means that the theorem needs `Erdos167.SzestopalowTheorem322`. That statement is not proved in the file.",
+        "`Erdos167.Theorem1` and `Erdos167.Theorem2` are names for two statements. The list of definitions below says what each of them states.",
+        "In both statements the numbers are turned into real numbers before they are subtracted, so a difference may be negative.",
+        "The largest and least values are written with `sSup` and `sInf`, on sets of natural numbers. These sets are never empty, and those under `sSup` are bounded, because graphs and hypergraphs are finite. So the values are true maxima and minima."
+      ],
+      "known": "Tuza asked whether τ(G) ≤ 2ν(G) for every graph. If the vertices can be coloured with four colours the answer is yes, by Aparna Lakshmanan, Bujtás and Tuza (Graphs and Combinatorics, 2012), a paper that we know from [the thesis of Szestopalow](https://uwspace.uwaterloo.ca/handle/10012/10497) and did not open. [Haxell, Narins and Szabó](https://arxiv.org/abs/1401.0171) describe the hypergraphs of this kind with τ = 2ν. For graphs whose hypergraph of triangles is of this kind, [a text by AI Math Experiments](https://zenodo.org/records/23774236) states that τ = 2ν gives ν copies of K₄ with no common edges, and that if τ = 2ν − 1 then exactly one component of triangles is not a K₄. For all graphs, [Haxell, Kostochka and Thomassé](https://kostochk.web.illinois.edu/docs/accepted/frac-ht.pdf) prove a result of this type for the fractional version of τ. As far as we could find, a bound for every value of 2ν(G) − τ(G) is new.",
+      "proof": "Take the edges of G as vertices of a hypergraph H and the triangles of G as its hyperedges (`TH`). In H two hyperedges share at most one vertex (`TH_L`), and three triangles that meet pairwise in three different edges lie in a K₄, whose fourth triangle is also in H (`TH_X`). The values of ν, κ and τ for H bound those for G (`nu_le`, `kappa_le`, `tau_le`), so the statement about hypergraphs is enough. The theorem of the thesis gives two matchings whose union consists of paths and cycles. We take such a family with as many hyperedges as possible, and then with as many paths as possible (`exists_sys`). A matching becomes larger when some of its hyperedges can be exchanged for a greater number of others. After removing a set of vertices whose size is at most a constant times 2ν − τ, no such exchange with few hyperedges is left (`exists_ctx`). This forces the shape of the hyperedges around a path (`Ctx.lemA`, `Ctx.lemB`). Counting with König's theorem, which the file proves (`konig`), shows that all but a few paths have two hyperedges and lie in a K₄ (`Env.c43`, `Env.c5`). The paths and cycles that remain are bounded in `Env.s63`, `Env.s64`, `Env.s71` and `Env.s84`, and `central` joins the counts.",
+      "covers": "part",
+      "missing": [
+        "Theorem 3.2.2 of Szestopalow's thesis. The file takes it as a hypothesis.",
+        "Tuza's question for graphs that need five or more colours, except those with an edge colouring as above.",
+        "A useful value of c. The file only states that some c > 0 works. The wheel with five spokes has ν = 2, τ = 3 and κ = 0, so c cannot be larger than 1/2. That example is not in Lean."
+      ],
+      "assumes": [
+        {
+          "lean": "Erdos167.SzestopalowTheorem322",
+          "says": "Every finite hypergraph whose hyperedges are triples with one vertex in each of three classes contains two disjoint matchings M₁ and M₂ such that |M₁| + |M₂| is at least the least number of vertices that meet every hyperedge, and every vertex of the first class lies in at most one hyperedge of M₁ and M₂ together. This is Theorem 3.2.2 of the thesis with parts (a) and (b) of its Definition 3.2.1 written out. Part (c) is not needed, so the file assumes less than the thesis proves. The file checks the conclusion for one hypergraph with four hyperedges (`F0_szestopalow`)",
+          "citation": "Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)",
+          "journal": "none",
+          "url": "https://uwspace.uwaterloo.ca/handle/10012/10497"
+        }
+      ],
+      "definitions": [
+        {
+          "lean": "Erdos167.Theorem1",
+          "means": "The statement about graphs. There is a real number c > 0 such that, for every finite graph G that can be coloured with four colours or satisfies `RainbowTriangles`, `triangleCover G` ≤ 2 · `trianglePacking G` − c · (`trianglePacking G` − `k4Packing G`)."
+        },
+        {
+          "lean": "Erdos167.Theorem2",
+          "means": "The statement about hypergraphs. There is a real number C such that every finite set H of triples with `PropertyL` and `PropertyX` satisfies `matchingNumber H` − `packingNumberF H` ≤ C · (2 · `matchingNumber H` − `coverNumber H`)."
+        },
+        {
+          "lean": "Erdos167.trianglePacking",
+          "means": "ν(G), the largest size of a set of triangles with `IsTrianglePacking`. For K₄ it is 1 (`k4_triangle_packing`)."
+        },
+        {
+          "lean": "Erdos167.IsTrianglePacking",
+          "means": "A set of triangles of G such that no two of them have two common vertices, that is, a common edge."
+        },
+        {
+          "lean": "Erdos167.triangleCover",
+          "means": "τ(G), the least size of a set of edges of G whose removal leaves no triangle. For K₄ it is 2 (`k4_triangle_cover`)."
+        },
+        {
+          "lean": "Erdos167.k4Packing",
+          "means": "κ(G), the largest size of a set of copies of K₄ with `IsK4Packing`. For K₄ it is 1 (`k4_k4_packing`)."
+        },
+        {
+          "lean": "Erdos167.IsK4Packing",
+          "means": "A set of copies of K₄ in G such that no two of them have a common edge."
+        },
+        {
+          "lean": "Erdos167.RainbowTriangles",
+          "means": "The edges of G can be coloured with three colours so that the three edges of every triangle get different colours."
+        },
+        {
+          "lean": "Erdos167.Disj",
+          "means": "Two triples have no common vertex. The three classes of vertices are three types A, B and C, and a hyperedge is an element of A × B × C."
+        },
+        {
+          "lean": "Erdos167.IsMatching",
+          "means": "A set of triples such that no two of them have a common vertex."
+        },
+        {
+          "lean": "Erdos167.matchingNumber",
+          "means": "ν(H), the largest number of triples of H such that no two have a common vertex."
+        },
+        {
+          "lean": "Erdos167.IsCover",
+          "means": "A set of vertices that contains at least one vertex of every triple of H."
+        },
+        {
+          "lean": "Erdos167.coverNumber",
+          "means": "τ(H), the least number of vertices that meet every triple of H."
+        },
+        {
+          "lean": "Erdos167.PropertyL",
+          "means": "Two different triples of H have at most one common vertex."
+        },
+        {
+          "lean": "Erdos167.PropertyX",
+          "means": "If three triples of H meet pairwise in three different vertices, then their three other vertices form a triple of H."
+        },
+        {
+          "lean": "Erdos167.IsF",
+          "means": "The four triples (a, b, c′), (a, b′, c), (a′, b, c) and (a′, b′, c′), with a ≠ a′, b ≠ b′ and c ≠ c′. In the hypergraph of the triangles of a graph this is a K₄."
+        },
+        {
+          "lean": "Erdos167.packingNumberF",
+          "means": "κ(H), the largest number of sets of four triples of H as in `IsF` such that no two of these sets have a common vertex. For one such set, ν = 1, τ = 2 and κ = 1 (`F0_matching`, `F0_cover`, `F0_packing`)."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The plan of the proof follows Chapter 3 of Szestopalow's thesis, which treats the case τ = 2ν. That chapter has the paths and cycles, the choice with as many paths as possible, and models for several of the exchanges. The counts for τ below 2ν are ours, as far as we could find.",
+          "url": "https://uwspace.uwaterloo.ca/handle/10012/10497"
+        },
+        {
+          "for": "The description of the hypergraphs with τ = 2ν, which the thesis proves again, is due to Haxell, Narins and Szabó.",
+          "url": "https://arxiv.org/abs/1401.0171"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos167.main",
+          "statement": "Erdos167.main : Erdos167.SzestopalowTheorem322 → Erdos167.Theorem1 ∧ Erdos167.Theorem2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "65c875df3c1332cb0561e4145d6c82b0b223c731acff2ebc1c01dff0fbf336e1",
+          "seconds": 747
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-22",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
+      "path": "problems/Erdos583/FewLowDegreeVertices",
+      "problem": 583,
+      "name": "FewLowDegreeVertices",
+      "title": "A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges",
+      "says": "Let G be a graph with n vertices. A path here has at least one edge and visits no vertex twice. The number p(G) is the smallest number of paths such that every edge of G is in exactly one of them. The minimum degree δ is the smallest number of neighbours of a vertex of G. We write ⌊n/2⌋ for n/2 rounded down. For every ε > 0 there are η > 0 and n₀ that work for all graphs G with n ≥ n₀ vertices. If at most ηδ vertices of G have fewer than (1/2 + ε)n neighbours, then p(G) ≤ ⌊n/2⌋ exactly when G has at most ⌊n/2⌋(n − 1) edges. A graph with more edges can never split into ⌊n/2⌋ paths, because a path has at most n − 1 edges. If n is even, no graph has more edges than that. If n is odd, the graphs with more edges are the complete graph and the complete graph with fewer than (n − 1)/2 edges removed. The proof takes one theorem of Peng and Wu for granted, as the hypothesis `PengWu`.",
+      "covers": "part",
+      "missing": [
+        "The theorem of Peng and Wu. It is a hypothesis here.",
+        "The question for all connected graphs, which is Gallai's conjecture. The theorem says nothing about graphs in which many vertices have degree below n/2.",
+        "Small graphs. The file gives no number for n₀, because `PengWu` gives none.",
+        "The words \"odd semi-clique\". The submission says that p(G) ≤ ⌊n/2⌋ unless G is an odd semi-clique, which is a complete graph with an odd number n of vertices from which fewer than (n − 1)/2 edges, possibly none, were removed. In Lean this is the bound on the number of edges. That the two mean the same is a short count, and the count is not in Lean.",
+        "The remark in the submission that the graphs of the theorem are connected, so that the problem is about them too. The theorem in Lean does not mention it.",
+        "The remark in the submission on why ηδ cannot be replaced by a large multiple of δ without proving much more. It is only in words."
+      ],
+      "assumes": [
+        {
+          "lean": "Erdos583.PengWu",
+          "says": "It says when a dense graph splits into P paths with chosen ends. Take a real number c > 0, a whole number L ≥ 2 and real numbers 0 < ν ≤ τ ≤ c/100. Then there is n₀ that works for all graphs G with n ≥ n₀ vertices in which every vertex has at least cn neighbours and `Robust G ν τ` holds. Take a whole number P ≥ 1 and, for each vertex v, a whole number a(v) from 0 to L. The degree of v and a(v) must be both even or both odd, their sum must be at most 2P, and the numbers a(v) must add up to 2P. Then the edges of G split into exactly P paths, and each vertex v is an end of exactly a(v) of them. The source is a manuscript on Zenodo, version 1.0.0 of 10 December 2026. Another instance of Claude, the AI model that wrote this file, read the whole proof of this theorem and found it correct. That proof uses two published theorems, one of Kühn, Osthus and Treglown and one of Kühn and Osthus. The reader compared their statements and did not read their proofs. No person has checked it for us.",
+          "citation": "Peng and Wu (2026)",
+          "journal": "none",
+          "url": "https://zenodo.org/records/25027084"
+        }
+      ],
+      "definitions": [
+        {
+          "lean": "Erdos583.p",
+          "means": "`p G` is p(G), the smallest k for which `Splits G k` holds. Such a k always exists for a finite graph, because each edge alone is a path. The lemma `p_le` in the file proves that p(G) ≤ k holds exactly when G splits into j paths for some j ≤ k."
+        },
+        {
+          "lean": "Erdos583.Splits",
+          "means": "It is used in `p`. `Splits G k` says that there are k walks in G such that each one repeats no vertex and has at least one edge, and every edge of G is in exactly one of them."
+        },
+        {
+          "lean": "Erdos583.Robust",
+          "means": "It is used in `PengWu`. `Robust G ν τ` says that G expands well. For every set S with at least τn and at most (1 − τ)n vertices, at least |S| + νn vertices of G have νn or more neighbours in S. Here |S| is the number of vertices in S."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question whether ⌊n/2⌋ paths are enough for every connected graph that is not an odd semi-clique is Question 1.1 of Bonamy and Perrett.",
+          "url": "https://arxiv.org/abs/1609.06257"
+        },
+        {
+          "for": "The main tool, `PengWu`, is Theorem 1 of Peng and Wu. The result for graphs without low-degree vertices is also theirs when n is even, and when n is odd and no vertex is joined to all the others.",
+          "url": "https://zenodo.org/records/25027084"
+        },
+        {
+          "for": "The method behind `many_full`, which starts from a colouring of the edges of a small part and extends it to paths through all the vertices, goes back to Hilton (1984). We did not open that paper and read about it in Bahmanian and Rodger.",
+          "url": "https://arxiv.org/abs/1710.03844"
+        }
+      ],
+      "borrowed": [],
+      "reading": [
+        "`Fintype.card V` is n, the number of vertices. `G.degree v` is the number of neighbours of v, and `G.minDegree` is δ.",
+        "`#` in front of a set is its number of elements, so `#G.edgeFinset` is the number of edges of G.",
+        "In `(1 / 2 + ε)` the number `1 / 2` is a real number, one half.",
+        "`Fintype.card V / 2` is a division of natural numbers, which rounds down. It is ⌊n/2⌋.",
+        "`Fintype.card V - 1` is a subtraction of natural numbers. It would give 0 for a graph with no vertices.",
+        "`↑` turns a natural number into a real number. η is a real number and n₀ is a natural number.",
+        "`Erdos583.PengWu →` at the start means that all the rest is proved from the hypothesis `PengWu`."
+      ],
+      "known": "[Bonamy and Perrett](https://arxiv.org/abs/1609.06257) asked whether every connected graph with n vertices splits into at most ⌊n/2⌋ paths, unless it is an odd semi-clique, which is a complete graph with n odd from which fewer than (n − 1)/2 edges were removed. This theorem says yes for the large graphs that it covers. Parts of it were known. If no vertex has degree below (1/2 + ε)n, it is in [Peng and Wu](https://zenodo.org/records/25027084) for even n, and for odd n when no vertex is joined to all the others. If the minimum degree is at least a fixed part of n, [Wu and Peng](https://zenodo.org/records/25040529) cover even n with some low-degree vertices too, and odd n follows at once from the theorem of Peng and Wu when a bounded number of path ends at each vertex is enough. [Javadi and Miralaei](https://arxiv.org/abs/2403.17290) cover every graph with n odd that misses exactly (n − 1)/2 edges. [An output of the model gpt-6-astra](https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/attacks_arxiv_astra/1609.06257__00/output.md) covers a complete graph with an even number of vertices plus one more vertex. Theorems of Lovász, Pyber and Fan, which we read in Bonamy and Perrett, cover graphs of any size in which the vertices of even degree form a simple enough graph. As far as we could find, two things are new apart from those cases. One is odd n when some vertices must be ends of many paths. The other is low-degree vertices when the minimum degree is small compared with n, for even and odd n.",
+      "proof": "The proof first decides how many paths end at each vertex. The lemma `ends` finds at most 3 ends for each vertex, with 2⌊n/2⌋ ends in total. This can fail only if n is odd and at least as many vertices are joined to all the others as miss two or more of them. In that case `many_full` gives the ⌊n/2⌋ paths directly. It holds for every odd n and does not use `PengWu`. It adds the vertices one at a time to a family of pieces of paths, and each time it uses Hall's theorem to choose which pieces to join (`choice`, `step`, `detach`). With the ends chosen, let F be the set of vertices of very low degree. The edges at F are cut into short paths (`items`), these are put into groups (`color`), and each group becomes part of one long path that also passes through every vertex of nearly full degree (`path`, `paths`). This uses up all the edges at F. What is left is a dense graph without F, with the right number of ends at each vertex (`core`). The lemma `expand` shows that it is `Robust`, so `PengWu` splits it into the paths that are still needed (`pw_use`). The theorem `few_low` puts this together and chooses the constants. The submission proves `many_full` in another way, with a theorem of Bahmanian and Rodger. The file does not need that theorem.",
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos583.few_low",
+          "statement": "Erdos583.few_low : Erdos583.PengWu →\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ η,\n        0 < η ∧\n          ∃ n₀,\n            ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V),\n              n₀ ≤ Fintype.card V →\n                ↑(#{v | ↑(G.degree v) < (1 / 2 + ε) * ↑(Fintype.card V)}) ≤ η * ↑G.minDegree →\n                  (Erdos583.p G ≤ Fintype.card V / 2 ↔ #G.edgeFinset ≤ Fintype.card V / 2 * (Fintype.card V - 1))",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cfb9725ce99c34cdefdb7fceacd49d7bb500a931bd64a533367f1d45897cf9c0",
+          "seconds": 135
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-22",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos766/SevenTenUpperBound",
       "problem": 766,
       "name": "SevenTenUpperBound",
@@ -125,6 +339,158 @@
           ],
           "sha256": "a6c0cc360ab2d942509f2badaa26251c3d1aa56059429f4cf3a4fd5c95544679",
           "seconds": 67
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-22",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
+      "path": "problems/Erdos1017/CliquePartitionUpToConstant",
+      "problem": 1017,
+      "name": "CliquePartitionUpToConstant",
+      "title": "For large n and n²/4 ≤ k ≤ (1/4 + c)n², the number f(n, k) is between an explicit maximum W(n, k) and W(n, k) + C",
+      "says": "A clique partition of a graph G is a family of complete subgraphs such that each edge of G is in exactly one of them. Single edges are allowed as members. The number cp(G) is the smallest size of such a family, and f(n, k) is the largest value of cp(G) over the graphs G with n vertices and k edges. For whole numbers u, D ≥ 0 put e(u, D) = n²/4 + nu/2 − u²/4 − u/2 − D²/4 and j(u, D) = u²/18 − u/3 − (D − 2u/3)²/2. The number W(n, k) is n²/2 − k plus the largest value of j(u, D) − max(e(u, D) − k, 0)/3 over the pairs (u, D) where u and D are at most n/100 and D has the same parity as n − u. The theorem gives constants c > 0, C and n₀ such that W(n, k) ≤ f(n, k) ≤ W(n, k) + C for every n ≥ n₀ and every k with n²/4 ≤ k ≤ (1/4 + c)n². So f(n, k) is known up to a constant in this range.",
+      "reading": [
+        "`1 / 4` is a real number, 0.25, and Lean does not print the type.",
+        "`↑` turns a natural number into a real number. The numbers `c` and `C` are real, and `n₀`, `n` and `k` are natural numbers.",
+        "`KeevashTriangleDecomposition` and `KirkmanTripleSystems` are statements defined in the file. They stand before an arrow, so the theorem takes them for granted.",
+        "The largest values are written as suprema. In Lean the supremum of the empty set, or of a set with no upper bound, is 0. The file proves that the set in `W` is finite (`W_set_finite`). The set in `maxCliquePartition` is empty only when no graph has n vertices and k edges, and this does not happen in the range of the theorem when n is large.",
+        "The difference `n - u` in `Admissible` is a difference of natural numbers. It is the usual one, because u is at most n/100. The quotient `(N - 1) / 2` in `KirkmanTripleSystems` is exact, because N is odd there."
+      ],
+      "known": "[Plasma AI](https://github.com/plasma-ai/erdos-1017) proved in 2026 that f(n, k) = n²B(k/n²) + o(n²) for an explicit function B, with no bound on the speed. They ask for the order of the error, and whether their families of graphs give f(n, k) up to O(n). They also quote a theorem of Győri, with f(n, k) = ⌊n²/4⌋ − m when k = ⌊n²/4⌋ + m and m is at most about 3n/2 for even n, or 2n for odd n. We did not open the papers of Győri. An earlier result of ours, sent to [erdosproblemaday.com](https://erdosproblemaday.com/problem/1017), has an error that stays bounded only when m is at most of order n. As far as we could find, a bounded error in the whole range n²/4 ≤ k ≤ (1/4 + c)n² is new.",
+      "proof": "The lower bound (`lower_bound`) uses two independent sets joined to each other and to a clique with u vertices, with some edges added or deleted, and weights on the edges that sum to at most 1 on each clique. The upper bound takes a graph with cp(G) close to W(n, k). Such a graph is almost complete bipartite, outside a small set S of vertices (`structure_theorem`). The edges inside S are grouped in cliques, and each group is joined to vertices outside S, so that most cliques use an edge between the two sides (`packing_bound`, `five`). The problem then depends only on how a small dense graph splits into cliques when each vertex must be in a given number of them. `lemma_A` does this with triangles and single edges, with the theorem of Keevash, after it builds a graph with given degrees (`prescribed_degrees`). `lemma_B` treats the other cases with Kirkman triple systems and with blocks of four points. `near_end` and `far_end` compare the result with W(n, k).",
+      "covers": "part",
+      "missing": [
+        "The two theorems that it takes for granted, one of Keevash and one of Ray-Chaudhuri and Wilson.",
+        "Any k above (1/4 + c)n². The number c is not explicit and is small.",
+        "Explicit values of c, C and n₀.",
+        "The exact value of f(n, k).",
+        "The comparison with the formula of Plasma AI. We prove in words, with their theorem, that the error of n²B(k/n²) has order m/n when k = ⌊n²/4⌋ + m, m/n is large and k is in this range. It is not in Lean."
+      ],
+      "assumes": [
+        {
+          "lean": "Erdos1017.KeevashTriangleDecomposition",
+          "says": "There are c₀ > 0 and n₀ such that a graph with n ≥ n₀ vertices splits into triangles, with each edge in exactly one, when four things hold. All degrees are even. The number of edges is a multiple of 3. The density d is more than n^(−1/10⁷). For some c ≤ c₀ d^(10⁶), each vertex has (1 ± c)dn neighbours and each pair of vertices has (1 ± 2c)d²n common neighbours. The paper asks for (1 ± c) for pairs. This is the same statement with another c₀. It is Theorem 2.1 of the paper, and there is a Lean proof of this exact form in the Palomar registry, PALOMAR-2026-11-14-000022, version 2, `KeevashTri.theorem_2_1_ctyp`.",
+          "citation": "Peter Keevash, Counting designs (2018)",
+          "journal": "the Journal of the European Mathematical Society, volume 20, issue 4 (2018), pages 903 to 927",
+          "url": "https://arxiv.org/abs/1504.02909"
+        },
+        {
+          "lean": "Erdos1017.KirkmanTripleSystems",
+          "says": "If N leaves remainder 3 when divided by 6, there are (N − 1)/2 classes of triples of N points such that each class splits the N points, and each pair of points is in exactly one triple of exactly one class. We did not open the original paper. We read the statement in [a paper of Milici and Tuza](https://arxiv.org/abs/1312.2113), which quotes it as known.",
+          "citation": "D. K. Ray-Chaudhuri and R. M. Wilson, Solution of Kirkman's schoolgirl problem (1971)",
+          "journal": "Combinatorics, Proceedings of Symposia in Pure Mathematics, volume 19 (1971), pages 187 to 203",
+          "url": "https://doi.org/10.1090/pspum/019/9959"
+        }
+      ],
+      "definitions": [
+        {
+          "lean": "Erdos1017.maxCliquePartition",
+          "means": "`maxCliquePartition n k` is f(n, k), the largest value of `cp G` over the graphs G on n vertices with k edges."
+        },
+        {
+          "lean": "Erdos1017.cp",
+          "means": "`cp G` is the smallest number of members in a clique partition of G. There is always one, because the single edges form a clique partition."
+        },
+        {
+          "lean": "Erdos1017.IsCliquePartition",
+          "means": "`IsCliquePartition G P` says that P is a finite family of sets of vertices, that each member is a clique of G with at least 2 vertices, and that the two ends of each edge of G are together in exactly one member."
+        },
+        {
+          "lean": "Erdos1017.W",
+          "means": "`W n k` is n²/2 − k plus the largest value of `j u D - max (e n u D - k) 0 / 3` over the pairs (u, D) with `Admissible n u D`."
+        },
+        {
+          "lean": "Erdos1017.Admissible",
+          "means": "`Admissible n u D` says that 100u ≤ n, 100D ≤ n, and D has the same parity as n − u."
+        },
+        {
+          "lean": "Erdos1017.e",
+          "means": "`e n u D` is n²/4 + nu/2 − u²/4 − u/2 − D²/4. It is the number of edges of a graph made of a clique with u vertices and two independent sets whose sizes differ by D, with all edges between different parts."
+        },
+        {
+          "lean": "Erdos1017.j",
+          "means": "`j u D` is u²/18 − u/3 − (D − 2u/3)²/2."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The function B, the graphs of the lower bound and the weights on their edges are of Plasma AI. The theorem of Plasma AI is not used in the proof.",
+          "url": "https://github.com/plasma-ai/erdos-1017"
+        },
+        {
+          "for": "The way to reduce the upper bound to a small set of vertices, and to close it with triangles and cliques on edges between the two sides, comes mainly from W. Zhang.",
+          "url": "https://arxiv.org/abs/2608.25233"
+        },
+        {
+          "for": "Yu extends blocks of a graph H and closes with matchings from Hall's theorem, for a related family of graphs. Our proof does the same in one step.",
+          "url": "https://doi.org/10.5281/zenodo.24729751"
+        },
+        {
+          "for": "Bai, He, Ma and Yan have close relatives of three of the steps, for triangle packings in this range.",
+          "url": "https://arxiv.org/abs/2610.41371"
+        },
+        {
+          "for": "The argument that a graph with few disjoint triangles and many edges is almost bipartite is a variant of one of Füredi.",
+          "url": "https://arxiv.org/abs/1501.03129"
+        },
+        {
+          "for": "Joining the classes of a design to independent vertices is in Chen, Erdős and Ordman, Clique partitions of split graphs (1994). We have no public link to that paper. The case where all vertices are in the same number of cliques follows from a theorem of Rees (1987) on designs with blocks of 2 and 3 points, which we know from the paper of Milici and Tuza linked here.",
+          "url": "https://arxiv.org/abs/1312.2113"
+        }
+      ],
+      "borrowed": [
+        {
+          "lean": "Erdos1017.density",
+          "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean",
+          "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
+          "license": "Apache-2.0",
+          "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
+        },
+        {
+          "lean": "Erdos1017.commonNbhd",
+          "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean",
+          "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
+          "license": "Apache-2.0",
+          "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
+        },
+        {
+          "lean": "Erdos1017.IsCHTypical",
+          "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean",
+          "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
+          "license": "Apache-2.0",
+          "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
+        },
+        {
+          "lean": "Erdos1017.cover",
+          "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean",
+          "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
+          "license": "Apache-2.0",
+          "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
+        },
+        {
+          "lean": "Erdos1017.KeevashTriangleDecomposition",
+          "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean, the statement of theorem_2_1_ctyp",
+          "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
+          "license": "Apache-2.0",
+          "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
+        }
+      ],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos1017.main_theorem",
+          "statement": "Erdos1017.main_theorem : Erdos1017.KeevashTriangleDecomposition →\n  Erdos1017.KirkmanTripleSystems →\n    ∃ c,\n      0 < c ∧\n        ∃ C n₀,\n          ∀ n ≥ n₀,\n            ∀ (k : ℕ),\n              ↑n ^ 2 / 4 ≤ ↑k →\n                ↑k ≤ (1 / 4 + c) * ↑n ^ 2 →\n                  Erdos1017.W n k ≤ ↑(Erdos1017.maxCliquePartition n k) ∧\n                    ↑(Erdos1017.maxCliquePartition n k) ≤ Erdos1017.W n k + C",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "cb18bfa93bb63603b038dcb22f53e24dc7991f658b4eca6359f443d2208ae5f0",
+          "seconds": 936
         }
       ],
       "lean": "v4.36.0-rc1",

@@ -10,6 +10,9 @@ rev = "625d8914199bc567cca9b91f90e8e5afafa5ae51"
 name = "Results"
 srcDir = "problems"
 globs = [
+  "Erdos167.FourColorableStability.+",
+  "Erdos583.FewLowDegreeVertices.+",
   "Erdos766.SevenTenUpperBound.+",
   "Erdos766.SixSevenUpperBound.+",
+  "Erdos1017.CliquePartitionUpToConstant.+",
 ]

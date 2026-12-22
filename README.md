@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 2 results on 1 problem. Each one covers a part of its problem, and none is a complete solution.
+Now there are 5 results on 4 problems. Each one covers a part of its problem, and none is a complete solution.
 
 ## Before you trust this
 
@@ -19,8 +19,11 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 
 | Problem | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|---|
+| [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis. | No, a part of it | [Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)](https://uwspace.uwaterloo.ca/handle/10012/10497), not in a journal | [page](problems/Erdos167/FourColorableStability/README.md), [Lean](problems/Erdos167/FourColorableStability/Main.lean) |
+| [583](problems/Erdos583/README.md), path decompositions | A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Peng and Wu (2026)](https://zenodo.org/records/25027084), not in a journal | [page](problems/Erdos583/FewLowDegreeVertices/README.md), [Lean](problems/Erdos583/FewLowDegreeVertices/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SevenTenUpperBound/README.md), [Lean](problems/Erdos766/SevenTenUpperBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SixSevenUpperBound/README.md), [Lean](problems/Erdos766/SixSevenUpperBound/Main.lean) |
+| [1017](problems/Erdos1017/README.md), clique partitions | For large n and n²/4 ≤ k ≤ (1/4 + c)n², the number f(n, k) is between an explicit maximum W(n, k) and W(n, k) + C. | No, a part of it | [Peter Keevash, Counting designs (2018)](https://arxiv.org/abs/1504.02909), [D. K. Ray-Chaudhuri and R. M. Wilson, Solution of Kirkman's schoolgirl problem (1971)](https://doi.org/10.1090/pspum/019/9959) | [page](problems/Erdos1017/CliquePartitionUpToConstant/README.md), [Lean](problems/Erdos1017/CliquePartitionUpToConstant/Main.lean) |
 
 [index.json](index.json) has the same list for programs, with the full statements.
 
@@ -40,7 +43,7 @@ Then this command checks every result.
 lake build
 ```
 
-The page of each result has the command that checks only that one, such as `lake build Erdos766.SevenTenUpperBound.Check`.
+The page of each result has the command that checks only that one, such as `lake build Erdos167.FourColorableStability.Check`.
 
 `Build completed successfully` means that Lean accepted the proofs and that they use only the axioms listed on their pages. A `sorry` or an extra axiom makes the build fail, because the file `Check.lean` of each result compares its axioms with that list.
 
