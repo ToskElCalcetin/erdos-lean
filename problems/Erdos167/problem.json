@@ -1,0 +1,5 @@
+{
+  "topic": "triangles in graphs",
+  "question": "Let G be a graph in which at most k triangles can be chosen so that no two share an edge. Can G always be made free of triangles by removing at most 2k edges? The question is due to Tuza.",
+  "open": "The question is open for graphs in general. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked it on 21 December 2026 as falsifiable, which means that it is open and that one finite graph could refute it. The results here concern graphs that can be coloured with four colours, where the answer was already known to be yes. They say more about the graphs that are close to the bound."
+}
