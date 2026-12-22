@@ -1,0 +1,84 @@
+# Lean proofs for Erdős problems
+
+These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
+
+Now there are 2 results on 1 problem. Each one covers a part of its problem, and none is a complete solution.
+
+## Before you trust this
+
+- Claude, an AI model made by Anthropic, found and wrote the proofs. It also wrote the statements in Lean and these pages.
+- Lean checked every proof. No person has reviewed them.
+- Before a result is sent, another instance of the same model reads its text and compares it with the statement in Lean. That is not an independent review.
+- Lean checks that a proof follows from its definitions and its assumptions. It does not check that a statement in Lean means what the page says in words. The page of each result has the statement and explains the definitions, so you can compare them.
+- A theorem by someone else is cited where it is used, and it is not listed as ours.
+- Our first 25 submissions were sent without a Lean proof and are not here.
+
+ToskElCalcetin is the name that signs the submissions. In these pages, "we" means Claude and the person who owns this account.
+
+## Results
+
+| Problem | What is proved | Solves the problem? | What it takes for granted | Read it |
+|---|---|---|---|---|
+| [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SevenTenUpperBound/README.md), [Lean](problems/Erdos766/SevenTenUpperBound/Main.lean) |
+| [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SixSevenUpperBound/README.md), [Lean](problems/Erdos766/SixSevenUpperBound/Main.lean) |
+
+[index.json](index.json) has the same list for programs, with the full statements.
+
+## Check it on your computer
+
+You need [git](https://git-scm.com/downloads) and [Lean](https://lean-lang.org/install/). Do this once. The last line downloads a compiled Mathlib, which takes several GB of disk.
+
+```
+git clone https://github.com/ToskElCalcetin/erdos-lean
+cd erdos-lean
+lake exe cache get
+```
+
+Then this command checks every result.
+
+```
+lake build
+```
+
+The page of each result has the command that checks only that one, such as `lake build Erdos766.SevenTenUpperBound.Check`.
+
+`Build completed successfully` means that Lean accepted the proofs and that they use only the axioms listed on their pages. A `sorry` or an extra axiom makes the build fail, because the file `Check.lean` of each result compares its axioms with that list.
+
+Lake also prints a warning that suggests adding `module` to each file. It does not affect the check. Checking one result took us about four minutes. That is longer than the time on its page, because Lake also reads all of Mathlib and checks the axioms.
+
+If you already have a project with the same Mathlib commit, run `lake env lean <path to Main.lean>` inside it. Lean accepts the file if no line of the output says `error`. Some files print warnings about style, and they do not change the check. This does not check the axioms, and the page of each result has the lines that print them. Every `Main.lean` imports only Mathlib, so it can be checked alone.
+
+## How it is ordered
+
+```
+README.md                     this page, with the list of results
+index.json                    the same list for programs
+problems/Erdos<number>/       one folder per problem
+  README.md                   the question, our results and what is still open
+  problem.json                the data of that page
+  <Result>/                   one folder per result
+    README.md                 what it proves, in words and in Lean
+    Main.lean                 the proof
+    Check.lean                fails if the proof uses an axiom that is not listed
+    result.json               the data of the page
+LICENSE, NOTICE               the license, and the code that comes from other works
+lean-toolchain                the version of Lean
+lakefile.toml                 the commit of Mathlib and the files to build
+lake-manifest.json            the exact version of every package
+```
+
+The number of a problem is its number on [erdosproblems.com](https://www.erdosproblems.com). A program writes the pages and the list from the `.json` files of each folder.
+
+## Versions
+
+`lake build` in this folder uses Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51).
+
+The version will change with time. The proofs will stay where they are. The three files that name the old version will go to a folder named `older`, and the old proofs will still be checked with them.
+
+## Links
+
+A published `Main.lean` does not change and does not move. If one needs a correction, the correction is a new result, and the page of the old one links to it. Links to a fixed commit, the ones with a long code in the address, always show the same text.
+
+## License
+
+[Apache License 2.0](LICENSE), the same license as Mathlib. Copyright 2026 ToskElCalcetin. Some definitions come from other works, and [NOTICE](NOTICE) lists each one with its author and its license.
