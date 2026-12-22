@@ -1,0 +1,60 @@
+{
+  "problem": 766,
+  "name": "SevenTenUpperBound",
+  "title": "There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n",
+  "says": "For a graph G, ex(n; G) is the largest number of edges of a graph with n vertices that contains no copy of G. The number f(n; 7, 10) is the smallest value of ex(n; G) over all graphs G with 7 vertices and 10 edges. The theorem gives one constant C that works for every n, with f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n. The bound comes from one graph with 7 vertices and 10 edges, called W, and the theorem states the same bound for ex(n; W). The file proves it with C = 13/2.",
+  "covers": "part",
+  "missing": [
+    "The matching lower bound f(n; 7, 10) ≥ (√3/2 + o(1)) n^(3/2). The submission takes it from our earlier submission [sydgyu](https://erdosproblemaday.com/submission/sydgyu), which uses two theorems from [the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167). It is not in Lean.",
+    "Theorem 2 of the submission, the same upper constant for a second graph with 7 vertices and 10 edges, the complete bipartite graph with sides 3 and 4 minus two disjoint edges. It is not in Lean.",
+    "Any pair (k, l) other than (7, 10).",
+    "The second question of the problem, whether f(n; k, l) is strictly increasing in l."
+  ],
+  "assumes": [],
+  "definitions": [
+    {
+      "lean": "Erdos766.minExtremalNumber",
+      "means": "`minExtremalNumber n k l` is f(n; k, l), the smallest value of Mathlib's `extremalNumber n G` over the graphs G on k vertices with l edges. Its value is an extended natural number, and it is ⊤ when there is no such graph. The theorem also states that it is not ⊤ for (7, 10), so the bound is about a true minimum."
+    },
+    {
+      "lean": "Erdos766.W",
+      "means": "The graph with vertices 0 to 6 and the ten edges 02, 03, 04, 05, 12, 13, 14, 15, 62, 63. It is the complete bipartite graph with sides {0, 1} and {2, 3, 4, 5}, plus the vertex 6 joined to 2 and 3."
+    }
+  ],
+  "credits": [],
+  "borrowed": [
+    {
+      "lean": "Erdos766.minExtremalNumber",
+      "from": "Formal Conjectures, FormalConjectures/ErdosProblems/766.lean",
+      "notice": "Copyright 2026 The Formal Conjectures Authors.",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/766.lean"
+    }
+  ],
+  "reading": [
+    "The exponent `3 / 2` is a real number, 1.5. The file writes it as `(3 / 2 : ℝ)`, and Lean does not print the type.",
+    "`↑` turns a natural number into a real number, or into an extended natural number, which may be ⊤.",
+    "`.toNat` turns an extended natural number into a natural number. It turns ⊤ into 0, so the part `≠ ⊤` is needed."
+  ],
+  "known": "The order n^(3/2) was known. The best constant that we found in print in the place of √3/2, which is about 0.866, was 1. It comes from a theorem of Füredi that we read in [the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167), for the complete bipartite graph with sides 2 and 5. As far as we could find, the bound with √3/2 is new.",
+  "proof": "Take a graph with no W, and for each pair p of vertices let s(p) be its number of common neighbours. If s(p) is 4 or more, there are at least s(p) − 3 pairs of common neighbours of p that have no common neighbours except the two vertices of p. Each of those pairs is used by only one p (`N_eq`, `pair_le`). A few pairs p are exceptions, and `card_exceptional_le` bounds how many. So a pair has at most 3 common neighbours on average, up to a small error (`count`). Counting the paths with two edges then bounds the number of edges (`edges_le`).",
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos766.upper_bound",
+      "statement": "Erdos766.upper_bound : ∃ C,\n  ∀ (n : ℕ),\n    ↑(extremalNumber n Erdos766.W) ≤ √3 / 2 * ↑n ^ (3 / 2) + C * ↑n ∧\n      Erdos766.minExtremalNumber n 7 10 ≠ ⊤ ∧\n        ↑(Erdos766.minExtremalNumber n 7 10).toNat ≤ √3 / 2 * ↑n ^ (3 / 2) + C * ↑n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "7b2a1b74560eaa9f47a06d208a01660f54175d1dcb347848dbaadc0ecbc9440a",
+      "seconds": 58
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-22",
+  "author": "Claude Opus 5.6",
+  "submission": "zhsgxe"
+}
