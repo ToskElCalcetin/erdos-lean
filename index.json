@@ -595,7 +595,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-23",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "eevss3"
     },
     {
       "path": "problems/Erdos583/FewLowDegreeVertices",
@@ -2209,14 +2209,14 @@
         "`↑` turns a natural number into an integer. The conclusion is about integers, so N − 2^n(K + 1) + 8 can be negative and the subtraction is not cut off at 0. As the cube of a negative number is negative and N is positive, the theorem also says that N − 2^n(K + 1) + 8 is positive.",
         "The condition n ≤ N is needed. With fewer than n vertices there is no set of n vertices, and the condition on dominators would hold for a trivial reason."
       ],
-      "known": "The question of Schütte and Erdős is the case K = 1, and this theorem improves no bound for it. The bound N ≥ 2^n(K + 1) − 1 comes from halving n times. It is Theorem 16 in Section 11 of the book of J. W. Moon, [Topics on Tournaments](https://www.gutenberg.org/ebooks/42833) (1968). [Jeffries](https://arxiv.org/abs/2604.08790) says that E. and G. Szekeres looked at the version with K dominators in 1965. We did not open their paper. For n = 1 and n = 2 the bound is reached by regular and by doubly regular tournaments. [Vittal Mukunda](https://github.com/Vittal-Mukunda/erdos-902-schutte) proved in 2026 that every tournament with at most 51 vertices has three vertices with at most 4 common dominators. Section 8 of that paper has an identity between third moments that excludes doubly regular tournaments with 51 vertices. [Zeel Patel](https://zeel-patel-math.vercel.app/ceilings.pdf) proved in 2026 that N ≥ 8K + 12 if every three vertices have at least K ≥ 3 common dominators, and wrote the argument of Mukunda with a variable parameter for doubly regular tournaments. So it was known that the bound of halving is not reached for n = 3 and K ≥ 3. [Another note of Patel](https://zeel-patel-math.vercel.app/eleven.pdf) uses the counts of Mukunda for regular tournaments with 51 vertices that need not be doubly regular. The [notes of Svyable](https://github.com/Svyable/erdos-902) have a bound with K for all n ≥ 2. For n = 3 and K ≥ 2 it is weaker than halving. For n ≥ 7 it is stronger than halving, and for large K the gain does not grow with K. The theorem here is a short consequence of the identity of Mukunda. What is new, as far as we could search, is an excess that grows with N for every tournament, without any condition of regularity. It is stronger than the bound of Patel when N is larger than 192³ = 7077888.",
+      "known": "The question of Schütte and Erdős is the case K = 1, and this theorem improves no bound for it. The bound N ≥ 2^n(K + 1) − 1 comes from halving n times. It is Theorem 16 in Section 11 of the book of J. W. Moon, [Topics on Tournaments](https://www.gutenberg.org/ebooks/42833) (1968). [Jeffries](https://arxiv.org/abs/2604.08790) says that E. and G. Szekeres looked at the version with K dominators in 1965. We did not open their paper. For n = 1 and n = 2 the bound is reached by regular and by doubly regular tournaments. [Vittal Mukunda](https://github.com/Vittal-Mukunda/erdos-902-schutte) proved in 2026 that every tournament with at most 51 vertices has three vertices with at most 4 common dominators. Section 8 of that paper has an identity between third moments that excludes doubly regular tournaments with 51 vertices. The same repository has [notes of Mukunda](https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/notes/f5/README.md) of 5 December 2026 for every K ≥ 3. Their author says that nobody has refereed them. Theorem B there says, by the same argument, that in a doubly regular tournament with 8K + 11 vertices some three vertices have fewer than K common dominators. Theorem C says that N ≥ 8K + 12 if every three vertices have at least K common dominators. [Zeel Patel](https://zeel-patel-math.vercel.app/ceilings.pdf) has the same bound and the same argument with a variable parameter, in a note of 13 December 2026. So it was known from these notes that the bound of halving is not reached for n = 3 and K ≥ 3. Working files of Mukunda, in the same repository since 4 November 2026, have the second and third moments without double regularity, [for every tournament with 52 vertices](https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/proof/swarm/r1_MOM-EXACT.md) and [for regular tournaments with 51 vertices](https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/proof/N52_SESSION_2026-11-02.md). [Another note of Patel](https://zeel-patel-math.vercel.app/eleven.pdf) also has them for regular tournaments with 51 vertices. The [notes of Svyable](https://github.com/Svyable/erdos-902) have a bound with K for all n ≥ 2. For n = 3 and K ≥ 2 it is weaker than halving. For n ≥ 7 it is stronger than halving, and for large K the gain does not grow with K. The theorem here is a short consequence of the identity of Mukunda. What is new, as far as we could search, is an excess that grows with N for every tournament, without any condition of regularity. It is stronger than N ≥ 8K + 12 when N is larger than 192³ = 7077888.",
       "proof": "First, `halve` shows that if every m + 1 vertices have at least K common dominators, then every m vertices have at least 2K + 1. Repeating this, `reduce` leads to n = 3. Now let S(v, a) be 1 if v beats a, −1 if a beats v, and 0 if v = a (`signs`). Let r(a), G(a, b) and e(a, b, c) be the sums over v of S(v, a), of S(v, a)S(v, b) and of S(v, a)S(v, b)S(v, c). In the file they are `colSum`, `gram` and `tri`. Put δ = N − 8K. The sum over v of (1 + S(v, a))(1 + S(v, b))(1 + S(v, c)) is at least 8K for any a, b, c, equal or not. So e is at least −X, where X is made of values of r and G with a small average (`three_case`, `sum_gram_bounds`). The sum of e³ over all triples is 0, because S changes its sign when its two arguments are exchanged (`sum_tri_cube`). This is the identity of Mukunda in signed form. So the sums of |e| and of |e|³ are small. The lemma `row_le` bounds the sum of e² over c for fixed a and b, and also the sum of G² over a row. The sum of e² over all triples equals the sum of G³ over all pairs (`sum_tri_sq`), and it is at least 0.858 N⁴ if N > 4096δ³ (`second_moment`). The inequality of Cauchy and Schwarz between the sums of |e|, e² and |e|³ then gives a contradiction (`core`, `numeric`).",
       "covers": "part",
       "missing": [
         "The size of f(n), which is the question of the problem. The theorem says nothing new about it.",
         "The remark that every tournament with N ≥ 3 vertices has three vertices with at most N/8 − N^(1/3)/128 common dominators. It follows at once from the theorem with n = 3, and it is only in words.",
         "The true size of the excess N − 8K. The theorem gives at least the cube root of N divided by 16. The tournaments of Paley show, by a theorem of Weil that is not used here, that it can be as small as a constant times the square root of N.",
-        "The comparisons with the bounds of halving and of Patel."
+        "The comparisons with the bound of halving and with N ≥ 8K + 12."
       ],
       "assumes": [],
       "definitions": [
@@ -2239,11 +2239,23 @@
           "url": "https://github.com/Vittal-Mukunda/erdos-902-schutte"
         },
         {
-          "for": "The bound N ≥ 8K + 12 for K ≥ 3, and the argument of Mukunda with a variable parameter for doubly regular tournaments, are of Zeel Patel.",
+          "for": "The bound N ≥ 8K + 12 for K ≥ 3 is Theorem C in these notes of Vittal Mukunda of 5 December 2026. The argument with third moments for doubly regular tournaments with 8K + 11 vertices, for every K ≥ 3, is Theorem B there. The notes say that they are not refereed.",
+          "url": "https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/notes/f5/README.md"
+        },
+        {
+          "for": "This note of Zeel Patel, of 13 December 2026, has the bound N ≥ 8K + 12 for K ≥ 3 and the argument of Mukunda with a variable parameter for doubly regular tournaments. Both were already in the notes of Mukunda of 5 December 2026.",
           "url": "https://zeel-patel-math.vercel.app/ceilings.pdf"
         },
         {
-          "for": "Section 6 of this note of Zeel Patel has the second and third moments for regular tournaments with 51 vertices that need not be doubly regular. Its formula (3) is like the equality behind the lemma `row_le`.",
+          "for": "In this working file of Vittal Mukunda, in his repository since 4 November 2026, formula (I3) is the second moment and formula (I5) is the identity between third moments, for every tournament with 52 vertices, without any condition of regularity.",
+          "url": "https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/proof/swarm/r1_MOM-EXACT.md"
+        },
+        {
+          "for": "Parts S6 and S7 of this working file of Vittal Mukunda, in his repository since 4 November 2026, use the sums that are called G and e here, for tournaments with 52 vertices. They have the second moment of e, which is close to the lemma `sum_tri_sq`, and a bound for the part of a row of e that comes from orthogonal rows of S, which is close to the lemma `row_le`. Part S13 has the second and third moments for regular tournaments with 51 vertices.",
+          "url": "https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/proof/N52_SESSION_2026-11-02.md"
+        },
+        {
+          "for": "Section 6 of this note of Zeel Patel, of 13 December 2026, also has the second and third moments for regular tournaments with 51 vertices that need not be doubly regular. Its formula (3) is like the equality behind the lemma `row_le`.",
           "url": "https://zeel-patel-math.vercel.app/eleven.pdf"
         },
         {
