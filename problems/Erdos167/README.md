@@ -14,6 +14,8 @@ This result proves a part of the problem. It does not answer the whole question.
 |---|---|---|---|
 | One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis. | No, a part of it | [Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)](https://uwspace.uwaterloo.ca/handle/10012/10497), not in a journal | [page](FourColorableStability/README.md), [Lean](FourColorableStability/Main.lean) |
 
+The page of each result lists what it does not prove.
+
 ## What is still open
 
-The question is open for graphs in general. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked it on 21 December 2026 as falsifiable, which means that it is open and that one finite graph could refute it. The results here concern graphs that can be coloured with four colours, where the answer was already known to be yes. They say more about the graphs that are close to the bound.
+The question is open for graphs in general. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked it on 21 December 2026 as falsifiable, which means that it is open and that one finite graph could refute it. For graphs that can be coloured with four colours the answer is known to be yes.
