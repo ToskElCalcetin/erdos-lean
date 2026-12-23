@@ -15,6 +15,7 @@ Each result proves a part of the problem. None of them answers the whole questio
 | If F is K_{n,n} minus a perfect matching, n ≥ 4, and G₁ is bipartite and contains two copies of F glued along an edge, then (G₁, F) is a pair as in the problem. | No, a part of it | Nothing beyond Mathlib | [page](CrownGraphPairs/README.md), [Lean](CrownGraphPairs/Main.lean) |
 | If R colours force a one-coloured K_{n,n} minus a perfect matching in H, and no two copies share just an edge, then χ(H) is at least doubly exponential in R. | No, a part of it | [OpenAI (2026)](https://cdn.openai.com/pdf/ten-proofs-oai.pdf), not in a journal | [page](DoubleExponentialChromaticBound/README.md), [Lean](DoubleExponentialChromaticBound/Main.lean) |
 | If F is solid and not balanced complete multipartite, some two to four copies of F glued along one edge can be avoided in Ramsey graphs of F. | No, a part of it | Nothing beyond Mathlib | [page](CellRamsey/README.md), [Lean](CellRamsey/Main.lean) |
+| A graph made of dense blocks glued along edges occurs in all Ramsey graphs of F for some number of colours exactly when it fits in finitely many patterns. | No, a part of it | Nothing beyond Mathlib | [page](DressedCopies/README.md), [Lean](DressedCopies/Main.lean) |
 | For s ≥ 4 and large n, an exact rule says when K_{s,s} with copies of F_n = K_{n,n} minus a perfect matching glued on its edges in S forms a pair with F_n. | No, a part of it | Nothing beyond Mathlib | [page](PastedCrowns/README.md), [Lean](PastedCrowns/Main.lean) |
 
 The page of each result lists what it does not prove.
