@@ -1,0 +1,5 @@
+{
+  "topic": "Schütte's tournaments",
+  "question": "In a tournament every two players play once and there are no draws. How many players does a tournament need so that for every n players there is another player who beats all of them? Let f(n) be the smallest such number of players. The question is to estimate f(n).",
+  "open": "The size of f(n). The known lower bound is a constant times n·2^n, and the known upper bound is a constant times n²·2^n, so they differ by a factor of n. The first unknown value is f(4)."
+}
