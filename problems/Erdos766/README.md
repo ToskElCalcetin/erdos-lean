@@ -14,6 +14,7 @@ Each result proves a part of the problem. None of them answers the whole questio
 |---|---|---|---|
 | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](SevenTenUpperBound/README.md), [Lean](SevenTenUpperBound/Main.lean) |
 | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](SixSevenUpperBound/README.md), [Lean](SixSevenUpperBound/Main.lean) |
+| If H is bipartite, has a 4-cycle and has degrees at most 2 on one side, then ex(n; H) is (√(m−1)/2 + o(1)) n^(3/2) for an explicit m. | No, a part of it | [Füredi (1996), in the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167) | [page](DegreeTwo/README.md), [Lean](DegreeTwo/Main.lean) |
 | For large n, f(n; 8, 10) < f(n; 8, 11) < f(n; 8, 12), and f(n; 8, 11) is (1/√2 + o(1)) n^(3/2). | No, a part of it | [Füredi (1996), in the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167), [Brown (1966) and Füredi (1996), in the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167), [our submission sydgyu (2026)](https://erdosproblemaday.com/submission/sydgyu), not in a journal | [page](EightVertices/README.md), [Lean](EightVertices/Main.lean) |
 
 The page of each result lists what it does not prove.
