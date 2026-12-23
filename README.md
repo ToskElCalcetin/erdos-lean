@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 20 results on 10 problems. Each one covers a part of its problem, and none is a complete solution.
+Now there are 21 results on 10 problems. Each one covers a part of its problem, and none is a complete solution.
 
 ## Before you trust this
 
@@ -29,6 +29,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [583](problems/Erdos583/README.md), path decompositions | If every vertex has (1/2 + δ)\|A\| neighbours in a set A with \|A\| ≥ C(n log n)^(5/6), then p(G) ≤ ⌊n/2⌋ exactly when G has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Kühn and Osthus (2013)](https://arxiv.org/abs/1202.6219) | [page](problems/Erdos583/SmallDenseSet/README.md), [Lean](problems/Erdos583/SmallDenseSet/Main.lean) |
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | If F is K_{n,n} minus a perfect matching, n ≥ 4, and G₁ is bipartite and contains two copies of F glued along an edge, then (G₁, F) is a pair as in the problem. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/CrownGraphPairs/README.md), [Lean](problems/Erdos596/CrownGraphPairs/Main.lean) |
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | If R colours force a one-coloured K_{n,n} minus a perfect matching in H, and no two copies share just an edge, then χ(H) is at least doubly exponential in R. | No, a part of it | [OpenAI (2026)](https://cdn.openai.com/pdf/ten-proofs-oai.pdf), not in a journal | [page](problems/Erdos596/DoubleExponentialChromaticBound/README.md), [Lean](problems/Erdos596/DoubleExponentialChromaticBound/Main.lean) |
+| [596](problems/Erdos596/README.md), Ramsey pairs of graphs | If F is solid and not balanced complete multipartite, some two to four copies of F glued along one edge can be avoided in Ramsey graphs of F. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/CellRamsey/README.md), [Lean](problems/Erdos596/CellRamsey/Main.lean) |
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | For s ≥ 4 and large n, an exact rule says when K_{s,s} with copies of F_n = K_{n,n} minus a perfect matching glued on its edges in S forms a pair with F_n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/PastedCrowns/README.md), [Lean](problems/Erdos596/PastedCrowns/Main.lean) |
 | [612](problems/Erdos612/README.md), diameter of clique-free graphs | A connected K₄-free graph with minimum degree at least δ = 4p + 2, p ≥ 5, has diameter below (7p + 17)n/(12p² + 36p + 16) + 7. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos612/DiameterUpperBoundTwoModFour/README.md), [Lean](problems/Erdos612/DiameterUpperBoundTwoModFour/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SevenTenUpperBound/README.md), [Lean](problems/Erdos766/SevenTenUpperBound/Main.lean) |

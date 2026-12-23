@@ -20,6 +20,7 @@ globs = [
   "Erdos583.SmallDenseSet.+",
   "Erdos596.CrownGraphPairs.+",
   "Erdos596.DoubleExponentialChromaticBound.+",
+  "Erdos596.CellRamsey.+",
   "Erdos596.PastedCrowns.+",
   "Erdos612.DiameterUpperBoundTwoModFour.+",
   "Erdos766.SevenTenUpperBound.+",
