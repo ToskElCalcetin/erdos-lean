@@ -17,5 +17,6 @@ globs = [
   "Erdos596.DoubleExponentialChromaticBound.+",
   "Erdos766.SevenTenUpperBound.+",
   "Erdos766.SixSevenUpperBound.+",
+  "Erdos1017.CliquePartitionExactValue.+",
   "Erdos1017.CliquePartitionUpToConstant.+",
 ]

@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 8 results on 5 problems. Each one covers a part of its problem, and none is a complete solution.
+Now there are 9 results on 5 problems. Each one covers a part of its problem, and none is a complete solution.
 
 ## Before you trust this
 
@@ -26,6 +26,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | If R colours force a one-coloured K_{n,n} minus a perfect matching in H, and no two copies share just an edge, then χ(H) is at least doubly exponential in R. | No, a part of it | [OpenAI (2026)](https://cdn.openai.com/pdf/ten-proofs-oai.pdf), not in a journal | [page](problems/Erdos596/DoubleExponentialChromaticBound/README.md), [Lean](problems/Erdos596/DoubleExponentialChromaticBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SevenTenUpperBound/README.md), [Lean](problems/Erdos766/SevenTenUpperBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SixSevenUpperBound/README.md), [Lean](problems/Erdos766/SixSevenUpperBound/Main.lean) |
+| [1017](problems/Erdos1017/README.md), clique partitions | For large n and ⌊n²/4⌋ ≤ k ≤ (1/4 + c)n², the number f(n, k) is an explicit maximum W(n, k), rounded up. | No, a part of it | [Thomas P. Kirkman, On a problem in combinations (1847)](https://arxiv.org/abs/2201.04554) | [page](problems/Erdos1017/CliquePartitionExactValue/README.md), [Lean](problems/Erdos1017/CliquePartitionExactValue/Main.lean) |
 | [1017](problems/Erdos1017/README.md), clique partitions | For large n and n²/4 ≤ k ≤ (1/4 + c)n², the number f(n, k) is between an explicit maximum W(n, k) and W(n, k) + C. | No, a part of it | [Peter Keevash, Counting designs (2018)](https://arxiv.org/abs/1504.02909), [D. K. Ray-Chaudhuri and R. M. Wilson, Solution of Kirkman's schoolgirl problem (1971)](https://doi.org/10.1090/pspum/019/9959) | [page](problems/Erdos1017/CliquePartitionUpToConstant/README.md), [Lean](problems/Erdos1017/CliquePartitionUpToConstant/Main.lean) |
 
 [index.json](index.json) has the same list for programs, with the full statements.
