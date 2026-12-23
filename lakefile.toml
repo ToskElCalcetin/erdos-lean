@@ -34,6 +34,7 @@ globs = [
   "Erdos766.SixSevenUpperBound.+",
   "Erdos766.DegreeTwo.+",
   "Erdos766.EightVertices.+",
+  "Erdos837.MixedJumps.+",
   "Erdos902.TripleExcess.+",
   "Erdos917.FourBelowFive.+",
   "Erdos1017.CliquePartitionExactValue.+",
