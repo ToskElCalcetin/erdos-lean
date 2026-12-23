@@ -8,11 +8,12 @@ Let G be a graph in which at most k triangles can be chosen so that no two share
 
 ## What is proved here
 
-This result proves a part of the problem. It does not answer the whole question.
+Each result proves a part of the problem. None of them answers the whole question.
 
 | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|
 | One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis. | No, a part of it | [Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)](https://uwspace.uwaterloo.ca/handle/10012/10497), not in a journal | [page](FourColorableStability/README.md), [Lean](FourColorableStability/Main.lean) |
+| One constant c > 0 gives τ_w ≤ 2ν_w − c(ν_w − κ_w) for every weighted graph with χ ≤ 4, from a theorem about 3-partite hypergraphs. | No, a part of it | Nothing beyond Mathlib | [page](WeightedFourColorableStability/README.md), [Lean](WeightedFourColorableStability/Main.lean) |
 
 The page of each result lists what it does not prove.
 
