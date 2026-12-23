@@ -14,6 +14,7 @@ Each result proves a part of the problem. None of them answers the whole questio
 |---|---|---|---|
 | A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Peng and Wu (2026)](https://zenodo.org/records/25027084), not in a journal | [page](FewLowDegreeVertices/README.md), [Lean](FewLowDegreeVertices/Main.lean) |
 | A graph with at least C(n log n)^(2/3) vertices joined to all the others splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | Nothing beyond Mathlib | [page](SublinearUniversalVertices/README.md), [Lean](SublinearUniversalVertices/Main.lean) |
+| If a vertex is joined to all others and n ≥ 449(D + 1), the graph splits into exactly ⌊n/2⌋ paths, where D is the maximum degree of the rest. | No, a part of it | [Lovász (1968)](https://arxiv.org/abs/2510.12806) | [page](DominatingVertex/README.md), [Lean](DominatingVertex/Main.lean) |
 
 The page of each result lists what it does not prove.
 
