@@ -8,10 +8,11 @@ Let r and e be whole numbers, both at least 3. Is (r − 2)e + 3 the smallest d 
 
 ## What is proved here
 
-This result proves a part of the problem. It does not answer the whole question.
+Each result proves a part of the problem. None of them answers the whole question.
 
 | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|
+| For r, k ≥ 3, a family of r-point sets on n points with no k sets on (r − 2)k + 3 points has at most (2r + 2)/(r²(2r² − 2r − 3)) n² + (10k²/r)n sets. | No, a part of it | Nothing beyond Mathlib | [page](UniformDensityAllHypergraphs/README.md), [Lean](UniformDensityAllHypergraphs/Main.lean) |
 | For k ≥ 7, a linear triple system on n points with no k triples on k + 3 points has at most (8k − 30)/(9(9k − 31)) n² + 7kn triples. | No, a part of it | Nothing beyond Mathlib | [page](UniformDensityThreshold/README.md), [Lean](UniformDensityThreshold/Main.lean) |
 
 The page of each result lists what it does not prove.
