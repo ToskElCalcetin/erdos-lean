@@ -76,7 +76,7 @@
       "url": "https://arxiv.org/abs/2608.25233"
     },
     {
-      "for": "Yu extends blocks of a graph H and closes with matchings from Hall's theorem, for a related family of graphs. Our proof does the same in one step.",
+      "for": "Yu gives the exact value of cp(G) when G is a complete bipartite graph with sides a ≥ b, joined completely to a graph H with t ≥ 2 vertices, and b is at least 2(t − 1) + ⌊t/2⌋. The value is ab + t(a − b) − σ. Here σ is the largest sum of |Q| − 1 over families of cliques Q of H with at least 2 vertices, with no common edge and with each vertex in at most a − b of them. So the reduction to families of cliques is Yu's when all vertices have the same limit and the join is complete. The graphs of our lower bound without added or deleted edges are of this kind. Yu's proof extends blocks of H and closes with matchings from Hall's theorem, and our proof does the same in one step.",
       "url": "https://doi.org/10.5281/zenodo.24729751"
     },
     {
@@ -88,7 +88,7 @@
       "url": "https://arxiv.org/abs/1501.03129"
     },
     {
-      "for": "Joining the classes of a design to independent vertices is in Chen, Erdős and Ordman, Clique partitions of split graphs (1994). We have no public link to that paper. The case where all vertices are in the same number of cliques follows from a theorem of Rees (1987) on designs with blocks of 2 and 3 points, which we know from the paper of Milici and Tuza linked here.",
+      "for": "Joining the classes of a design to independent vertices is in Chen, Erdős and Ordman, Clique partitions of split graphs (1994). We have no public link to that paper. Rees (1987) treats complete graphs split into classes of pairs and classes of triples. So we count one case of `lemma_A` as known, the case where the graph is complete, its number of vertices u is a multiple of 6, and all vertices must be in the same number of cliques. We did not open the paper of Rees. We know it from the paper of Milici and Tuza linked here.",
       "url": "https://arxiv.org/abs/1312.2113"
     }
   ],
@@ -98,6 +98,7 @@
       "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean",
       "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
       "license": "Apache-2.0",
+      "changes": "Its comments were removed, and the number n is declared inside the definition.",
       "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
     },
     {
@@ -105,6 +106,7 @@
       "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean",
       "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
       "license": "Apache-2.0",
+      "changes": "Its comments were removed, and the number n is declared inside the definition.",
       "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
     },
     {
@@ -112,6 +114,7 @@
       "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean",
       "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
       "license": "Apache-2.0",
+      "changes": "Its comments were removed, and the number n is declared inside the definition.",
       "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
     },
     {
@@ -119,6 +122,7 @@
       "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean",
       "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
       "license": "Apache-2.0",
+      "changes": "Its comments were removed.",
       "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
     },
     {
@@ -126,6 +130,7 @@
       "from": "keevash-triangle-decompositions, KeevashTriChallenge.lean, the statement of theorem_2_1_ctyp",
       "notice": "Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini",
       "license": "Apache-2.0",
+      "changes": "Its comments were removed, and the statement of the theorem was turned into a definition with a new name.",
       "url": "https://github.com/jtraverso/keevash-triangle-decompositions/blob/274272da83ddb513437e4394bb79995c215954ee/KeevashTriChallenge.lean"
     }
   ],
