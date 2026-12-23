@@ -23,6 +23,7 @@ globs = [
   "Erdos612.DiameterUpperBoundTwoModFour.+",
   "Erdos766.SevenTenUpperBound.+",
   "Erdos766.SixSevenUpperBound.+",
+  "Erdos766.DegreeTwo.+",
   "Erdos766.EightVertices.+",
   "Erdos917.FourBelowFive.+",
   "Erdos1017.CliquePartitionExactValue.+",
