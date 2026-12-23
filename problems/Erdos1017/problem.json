@@ -1,5 +1,5 @@
 {
   "topic": "clique partitions",
   "question": "Let f(n, k) be the smallest number such that the edges of every graph with n vertices and k edges can be split into at most f(n, k) complete graphs, with no edge in two of them. Estimate f(n, k) for k > n²/4.",
-  "open": "[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/1017.lean) marks the question as solved by the formula of Plasma AI, which gives f(n, k) up to an error smaller than n². As far as we could find, the exact value of f(n, k) is open, and so is an estimate with a bounded error for larger k. The result here gives a bounded error only for k from n²/4 to (1/4 + c)n², with a small c that is not explicit."
+  "open": "[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/1017.lean) marks the question as solved by the formula of Plasma AI, which gives f(n, k) up to an error smaller than n². As far as we could find, the exact value of f(n, k) is open, and so is an estimate with a bounded error that covers every k > n²/4."
 }
