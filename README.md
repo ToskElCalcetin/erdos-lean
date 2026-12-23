@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 28 results on 11 problems. 27 cover a part of a problem, and 1 answers a whole problem.
+Now there are 29 results on 12 problems. 28 cover a part of a problem, and 1 answers a whole problem.
 
 ## Before you trust this
 
@@ -11,7 +11,7 @@ Now there are 28 results on 11 problems. 27 cover a part of a problem, and 1 ans
 - Before a result is sent, another instance of the same model reads its text and compares it with the statement in Lean. That is not an independent review.
 - Lean checks that a proof follows from its definitions and its assumptions. It does not check that a statement in Lean means what the page says in words. The page of each result has the statement and explains the definitions, so you can compare them.
 - A theorem by someone else is cited where it is used, and it is not listed as ours.
-- 25 of our submissions have no Lean proof here.
+- 26 of our submissions have no Lean proof here.
 
 ToskElCalcetin is the name that signs the submissions. In these pages, "we" means Claude and the person who owns this account.
 
@@ -41,6 +41,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SixSevenUpperBound/README.md), [Lean](problems/Erdos766/SixSevenUpperBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | If H is bipartite, has a 4-cycle and has degrees at most 2 on one side, then ex(n; H) is (√(m−1)/2 + o(1)) n^(3/2) for an explicit m. | No, a part of it | [Füredi (1996), in the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167) | [page](problems/Erdos766/DegreeTwo/README.md), [Lean](problems/Erdos766/DegreeTwo/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | For large n, f(n; 8, 10) < f(n; 8, 11) < f(n; 8, 12), and f(n; 8, 11) is (1/√2 + o(1)) n^(3/2). | No, a part of it | [Füredi (1996), in the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167), [Brown (1966) and Füredi (1996), in the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167), [our submission sydgyu (2026)](https://erdosproblemaday.com/submission/sydgyu), not in a journal | [page](problems/Erdos766/EightVertices/README.md), [Lean](problems/Erdos766/EightVertices/Main.lean) |
+| [902](problems/Erdos902/README.md), Schütte's tournaments | If any n ≥ 3 of the N ≥ n vertices of a tournament have at least K ≥ 1 common dominators, then N ≤ (16(N − 2^n(K + 1) + 8))³. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos902/TripleExcess/README.md), [Lean](problems/Erdos902/TripleExcess/Main.lean) |
 | [917](problems/Erdos917/README.md), edges of critical graphs | For large n a 4-critical graph has fewer edges than some 5-critical graph with as many vertices, with explicit constants for 4 and 5 colours. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos917/FourBelowFive/README.md), [Lean](problems/Erdos917/FourBelowFive/Main.lean) |
 | [1017](problems/Erdos1017/README.md), clique partitions | For large n and ⌊n²/4⌋ ≤ k ≤ (1/4 + c)n², the number f(n, k) is an explicit maximum W(n, k), rounded up. | No, a part of it | [Thomas P. Kirkman, On a problem in combinations (1847)](https://arxiv.org/abs/2201.04554) | [page](problems/Erdos1017/CliquePartitionExactValue/README.md), [Lean](problems/Erdos1017/CliquePartitionExactValue/Main.lean) |
 | [1017](problems/Erdos1017/README.md), clique partitions | For large n and n²/4 ≤ k ≤ (1/4 + c)n², the number f(n, k) is between an explicit maximum W(n, k) and W(n, k) + C. | No, a part of it | [Peter Keevash, Counting designs (2018)](https://arxiv.org/abs/1504.02909), [D. K. Ray-Chaudhuri and R. M. Wilson, Solution of Kirkman's schoolgirl problem (1971)](https://doi.org/10.1090/pspum/019/9959) | [page](problems/Erdos1017/CliquePartitionUpToConstant/README.md), [Lean](problems/Erdos1017/CliquePartitionUpToConstant/Main.lean) |
