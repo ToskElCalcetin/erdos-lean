@@ -50,7 +50,7 @@ To read it:
 - `↑` turns a natural number into a real number. η is a real number and n₀ is a natural number.
 - `Erdos583.PengWu →` at the start means that all the rest is proved from the hypothesis `PengWu`.
 
-The statement uses these definitions from the file. The other names are from Mathlib.
+The statement uses these definitions from the file. `Erdos583.PengWu` is explained below, under "What it takes for granted". The other names are from Mathlib.
 
 - `Erdos583.p`. `p G` is p(G), the smallest k for which `Splits G k` holds. Such a k always exists for a finite graph, because each edge alone is a path. The lemma `p_le` in the file proves that p(G) ≤ k holds exactly when G splits into j paths for some j ≤ k.
 - `Erdos583.Splits`. It is used in `p`. `Splits G k` says that there are k walks in G such that each one repeats no vertex and has at least one edge, and every edge of G is in exactly one of them.
