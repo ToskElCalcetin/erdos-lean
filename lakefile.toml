@@ -19,6 +19,7 @@ globs = [
   "Erdos583.DominatingVertex.+",
   "Erdos596.CrownGraphPairs.+",
   "Erdos596.DoubleExponentialChromaticBound.+",
+  "Erdos596.PastedCrowns.+",
   "Erdos612.DiameterUpperBoundTwoModFour.+",
   "Erdos766.SevenTenUpperBound.+",
   "Erdos766.SixSevenUpperBound.+",
