@@ -5,6 +5,22 @@ Licensed under the Apache License, Version 2.0. The full text is in LICENSE.
 
 The parts below come from other works. Each one keeps its own notice.
 
+problems/Erdos151/ClawFreeGraphs
+  Erdos151.ClawFreeGraphs.cliqueTransversalNumber
+  From Formal Conjectures
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The definitions IsBigMaximalClique, IsCliqueTransversal and cliqueTransversalNumber were copied into another namespace. Their comments were removed.
+
+problems/Erdos151/ClawFreeGraphs
+  Erdos151.ClawFreeGraphs.H
+  From Formal Conjectures
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/151.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The definition H was copied into another namespace. Its comment was removed.
+
 problems/Erdos567/FewEdgesOutside
   Erdos567.FewEdgesOutside.H5
   From Formal Conjectures, FormalConjectures/ErdosProblems/567.lean

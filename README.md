@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 32 results on 15 problems. 31 cover a part of a problem, and 1 answers a whole problem.
+Now there are 33 results on 16 problems. 32 cover a part of a problem, and 1 answers a whole problem.
 
 ## Before you trust this
 
@@ -20,6 +20,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | Problem | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|---|
 | [103](problems/Erdos103/README.md), Distances in the plane | For n ≥ 10^16, n points in the plane at pairwise distance at least 1 have diameter at least √(2√3·n/π) − √3/2 + 1/100. | No, a part of it | [Cheng, Dey and Shewchuk (2013)](https://www.cs.purdue.edu/homes/tamaldey/book/Delmesh/chapter2-old.pdf), [Barbier (1860), as stated by González Merino (2023)](https://arxiv.org/abs/2309.07772), [Osserman (1978)](https://sites.math.washington.edu/~toro/Courses/20-21/MSF/osserman.pdf) | [page](problems/Erdos103/DiameterLowerBound/README.md), [Lean](problems/Erdos103/DiameterLowerBound/Main.lean) |
+| [151](problems/Erdos151/README.md), clique transversals | In every claw-free graph with n vertices, some set of at most 3n/5 vertices meets every maximal clique with at least two vertices, and 3n/5 is sharp. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos151/ClawFreeGraphs/README.md), [Lean](problems/Erdos151/ClawFreeGraphs/Main.lean) |
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis. | No, a part of it | [Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)](https://uwspace.uwaterloo.ca/handle/10012/10497), not in a journal | [page](problems/Erdos167/FourColorableStability/README.md), [Lean](problems/Erdos167/FourColorableStability/Main.lean) |
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ_w ≤ 2ν_w − c(ν_w − κ_w) for every weighted graph with χ ≤ 4, from a theorem about 3-partite hypergraphs. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos167/WeightedFourColorableStability/README.md), [Lean](problems/Erdos167/WeightedFourColorableStability/Main.lean) |
 | [567](problems/Erdos567/README.md), Ramsey numbers of graphs | If F has m edges, no isolated vertices, and e edges left after deleting s vertices and an independent set, then r(H₅, F) ≤ C(m + s^{5/2} + e^{5/4}). | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos567/FewEdgesOutside/README.md), [Lean](problems/Erdos567/FewEdgesOutside/Main.lean) |
