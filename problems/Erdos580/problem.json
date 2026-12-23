@@ -1,0 +1,5 @@
+{
+  "topic": "Trees in dense graphs",
+  "question": "Let G be a graph with n vertices in which at least n/2 vertices have at least n/2 neighbours. Must G contain every tree with at most n/2 vertices?",
+  "open": "The problem for all n. The answer is yes for every large enough n, by a theorem of Zhao (2011), and for small n only some cases are known."
+}
