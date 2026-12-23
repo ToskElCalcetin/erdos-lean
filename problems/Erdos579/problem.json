@@ -1,0 +1,5 @@
+{
+  "topic": "Ramsey-Turán theory",
+  "question": "Let δ > 0. If n is large and G is a graph on n vertices with no K_{2,2,2} and at least δn² edges, must G contain an independent set whose size is at least a constant times n, where the constant depends only on δ?",
+  "open": "Nothing of the question as stated. The answer is no in general and yes for δ > 1/8. By the theorem of Patil it is no for δ < 1/16. From 1/16 to 1/8 it is not known."
+}
