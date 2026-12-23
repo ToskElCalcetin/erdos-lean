@@ -1,0 +1,21 @@
+# Erdős problem 1178
+
+[All results](../../README.md), [the problem on erdosproblemaday.com](https://erdosproblemaday.com/problem/1178)
+
+## The question
+
+Let r and e be whole numbers, both at least 3. Is (r − 2)e + 3 the smallest d such that every family of sets of r points, taken from n points, in which no e sets lie inside d points has only o(n²) sets? Here o(n²) means that the number of sets divided by n² tends to 0 as n grows. This is a conjecture of Brown, Erdős and Sós.
+
+## What is proved here
+
+This result proves a part of the problem. It does not answer the whole question.
+
+| What is proved | Solves the problem? | What it takes for granted | Read it |
+|---|---|---|---|
+| For k ≥ 7, a linear triple system on n points with no k triples on k + 3 points has at most (8k − 30)/(9(9k − 31)) n² + 7kn triples. | No, a part of it | Nothing beyond Mathlib | [page](UniformDensityThreshold/README.md), [Lean](UniformDensityThreshold/Main.lean) |
+
+The page of each result lists what it does not prove.
+
+## What is still open
+
+The conjecture is open. For sets of three points it is known for e = 3, by a theorem of Ruzsa and Szemerédi, and it is open already for e = 4.
