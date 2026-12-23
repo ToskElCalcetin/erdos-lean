@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 27 results on 11 problems. 26 cover a part of a problem, and 1 answers a whole problem.
+Now there are 28 results on 11 problems. 27 cover a part of a problem, and 1 answers a whole problem.
 
 ## Before you trust this
 
@@ -26,6 +26,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [579](problems/Erdos579/README.md), Ramsey-Turán theory | The statement of Erdős Problem 579 is false, because dense graphs without K_{2,2,2} can have only small independent sets. | **Yes** | Nothing beyond Mathlib | [page](problems/Erdos579/OctahedronFree/README.md), [Lean](problems/Erdos579/OctahedronFree/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Peng and Wu (2026)](https://zenodo.org/records/25027084), not in a journal | [page](problems/Erdos583/FewLowDegreeVertices/README.md), [Lean](problems/Erdos583/FewLowDegreeVertices/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A graph with at least C(n log n)^(2/3) vertices joined to all the others splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos583/SublinearUniversalVertices/README.md), [Lean](problems/Erdos583/SublinearUniversalVertices/Main.lean) |
+| [583](problems/Erdos583/README.md), path decompositions | Every large graph that is dense across all its cuts splits into ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Kühn and Osthus (2013)](https://arxiv.org/abs/1202.6219) | [page](problems/Erdos583/CutDense/README.md), [Lean](problems/Erdos583/CutDense/Main.lean), [proof in words](problems/Erdos583/CutDense/Proof.md) |
 | [583](problems/Erdos583/README.md), path decompositions | If a vertex is joined to all others and n ≥ 449(D + 1), the graph splits into exactly ⌊n/2⌋ paths, where D is the maximum degree of the rest. | No, a part of it | [Lovász (1968)](https://arxiv.org/abs/2510.12806) | [page](problems/Erdos583/DominatingVertex/README.md), [Lean](problems/Erdos583/DominatingVertex/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | If every vertex has (1/2 + δ)\|A\| neighbours in a set A with \|A\| ≥ C(n log n)^(5/6), then p(G) ≤ ⌊n/2⌋ exactly when G has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Kühn and Osthus (2013)](https://arxiv.org/abs/1202.6219) | [page](problems/Erdos583/SmallDenseSet/README.md), [Lean](problems/Erdos583/SmallDenseSet/Main.lean) |
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | If F is K_{n,n} minus a perfect matching, n ≥ 4, and G₁ is bipartite and contains two copies of F glued along an edge, then (G₁, F) is a pair as in the problem. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/CrownGraphPairs/README.md), [Lean](problems/Erdos596/CrownGraphPairs/Main.lean) |
@@ -86,6 +87,7 @@ problems/Erdos<number>/       one folder per problem
   <Result>/                   one folder per result
     README.md                 what it proves, in words and in Lean
     Main.lean                 the proof
+    Proof.md                  the whole proof in words, when it is too long for the submission
     Check.lean                fails if the proof uses an axiom that is not listed
     result.json               the data of the page
 LICENSE, NOTICE               the license, and the code that comes from other works
@@ -105,6 +107,8 @@ The version will change with time. The proofs will stay where they are. The thre
 ## Links
 
 A published `Main.lean` does not change and does not move. If one needs a correction, the correction is a new result, and the page of the old one links to it. Links to a fixed commit, the ones with a long code in the address, always show the same text.
+
+A `Proof.md` can be corrected here, and then its submission still links to the text that was sent.
 
 ## License
 

@@ -17,6 +17,7 @@ globs = [
   "Erdos579.OctahedronFree.+",
   "Erdos583.FewLowDegreeVertices.+",
   "Erdos583.SublinearUniversalVertices.+",
+  "Erdos583.CutDense.+",
   "Erdos583.DominatingVertex.+",
   "Erdos583.SmallDenseSet.+",
   "Erdos596.CrownGraphPairs.+",
