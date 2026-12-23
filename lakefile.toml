@@ -14,6 +14,7 @@ globs = [
   "Erdos167.FourColorableStability.+",
   "Erdos167.WeightedFourColorableStability.+",
   "Erdos567.FewEdgesOutside.+",
+  "Erdos579.OctahedronFree.+",
   "Erdos583.FewLowDegreeVertices.+",
   "Erdos583.SublinearUniversalVertices.+",
   "Erdos583.DominatingVertex.+",

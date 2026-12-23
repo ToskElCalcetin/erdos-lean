@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 26 results on 10 problems. Each one covers a part of its problem, and none is a complete solution.
+Now there are 27 results on 11 problems. 26 cover a part of a problem, and 1 answers a whole problem.
 
 ## Before you trust this
 
@@ -23,6 +23,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis. | No, a part of it | [Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)](https://uwspace.uwaterloo.ca/handle/10012/10497), not in a journal | [page](problems/Erdos167/FourColorableStability/README.md), [Lean](problems/Erdos167/FourColorableStability/Main.lean) |
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ_w ≤ 2ν_w − c(ν_w − κ_w) for every weighted graph with χ ≤ 4, from a theorem about 3-partite hypergraphs. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos167/WeightedFourColorableStability/README.md), [Lean](problems/Erdos167/WeightedFourColorableStability/Main.lean) |
 | [567](problems/Erdos567/README.md), Ramsey numbers of graphs | If F has m edges, no isolated vertices, and e edges left after deleting s vertices and an independent set, then r(H₅, F) ≤ C(m + s^{5/2} + e^{5/4}). | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos567/FewEdgesOutside/README.md), [Lean](problems/Erdos567/FewEdgesOutside/Main.lean) |
+| [579](problems/Erdos579/README.md), Ramsey-Turán theory | The statement of Erdős Problem 579 is false, because dense graphs without K_{2,2,2} can have only small independent sets. | **Yes** | Nothing beyond Mathlib | [page](problems/Erdos579/OctahedronFree/README.md), [Lean](problems/Erdos579/OctahedronFree/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Peng and Wu (2026)](https://zenodo.org/records/25027084), not in a journal | [page](problems/Erdos583/FewLowDegreeVertices/README.md), [Lean](problems/Erdos583/FewLowDegreeVertices/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A graph with at least C(n log n)^(2/3) vertices joined to all the others splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos583/SublinearUniversalVertices/README.md), [Lean](problems/Erdos583/SublinearUniversalVertices/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | If a vertex is joined to all others and n ≥ 449(D + 1), the graph splits into exactly ⌊n/2⌋ paths, where D is the maximum degree of the rest. | No, a part of it | [Lovász (1968)](https://arxiv.org/abs/2510.12806) | [page](problems/Erdos583/DominatingVertex/README.md), [Lean](problems/Erdos583/DominatingVertex/Main.lean) |
