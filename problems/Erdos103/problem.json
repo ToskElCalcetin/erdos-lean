@@ -1,0 +1,5 @@
+{
+  "topic": "Distances in the plane",
+  "question": "Let h(n) be the number of sets of n points in the plane, up to congruence, that have the least possible diameter among all sets of n points at pairwise distance at least 1. Does h(n) go to infinity with n?",
+  "open": "The question is open, as far as we could find on 22 December 2026."
+}
