@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 9 results on 5 problems. Each one covers a part of its problem, and none is a complete solution.
+Now there are 10 results on 5 problems. Each one covers a part of its problem, and none is a complete solution.
 
 ## Before you trust this
 
@@ -20,6 +20,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | Problem | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|---|
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis. | No, a part of it | [Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)](https://uwspace.uwaterloo.ca/handle/10012/10497), not in a journal | [page](problems/Erdos167/FourColorableStability/README.md), [Lean](problems/Erdos167/FourColorableStability/Main.lean) |
+| [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ_w ≤ 2ν_w − c(ν_w − κ_w) for every weighted graph with χ ≤ 4, from a theorem about 3-partite hypergraphs. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos167/WeightedFourColorableStability/README.md), [Lean](problems/Erdos167/WeightedFourColorableStability/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Peng and Wu (2026)](https://zenodo.org/records/25027084), not in a journal | [page](problems/Erdos583/FewLowDegreeVertices/README.md), [Lean](problems/Erdos583/FewLowDegreeVertices/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A graph with at least C(n log n)^(2/3) vertices joined to all the others splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos583/SublinearUniversalVertices/README.md), [Lean](problems/Erdos583/SublinearUniversalVertices/Main.lean) |
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | If F is K_{n,n} minus a perfect matching, n ≥ 4, and G₁ is bipartite and contains two copies of F glued along an edge, then (G₁, F) is a pair as in the problem. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/CrownGraphPairs/README.md), [Lean](problems/Erdos596/CrownGraphPairs/Main.lean) |
