@@ -29,6 +29,14 @@ problems/Erdos766/SixSevenUpperBound
   Licensed under the Apache License, Version 2.0.
   Its comments were removed, and some names are written in a shorter form.
 
+problems/Erdos766/EightVertices
+  Erdos766.EightVertices.minExtremalNumber
+  From Formal Conjectures, FormalConjectures/ErdosProblems/766.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/766.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  Its comments were removed, some names are written in a shorter form, and it is in another namespace.
+
 problems/Erdos917/FourBelowFive
   Erdos917.FourBelowFive.f
   From Formal Conjectures, FormalConjectures/ErdosProblems/917.lean
