@@ -15,6 +15,8 @@ Each result proves a part of the problem. None of them answers the whole questio
 | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](SevenTenUpperBound/README.md), [Lean](SevenTenUpperBound/Main.lean) |
 | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](SixSevenUpperBound/README.md), [Lean](SixSevenUpperBound/Main.lean) |
 
+The page of each result lists what it does not prove.
+
 ## What is still open
 
-Both questions are open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as open on 21 December 2026. The results here give upper bounds for single pairs (k, l). They say nothing about whether f(n; k, l) is strictly increasing in l. A paper of Erdős from 1964, cited as [Er64c] on the page of the problem, also asks this for another function, the least number of edges that forces some graph with k vertices and l edges. The results here do not treat that function.
+Both questions are open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as open on 21 December 2026. A paper of Erdős from 1964, cited as [Er64c] on the page of the problem, also asks this for another function, the least number of edges that forces some graph with k vertices and l edges.

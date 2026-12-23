@@ -1,5 +1,5 @@
 {
   "topic": "extremal graph theory",
   "question": "Let ex(n; G) be the largest number of edges of a graph with n vertices that contains no copy of G as a subgraph, induced or not. Let f(n; k, l) be the smallest value of ex(n; G) over all graphs G with k vertices and l edges. Give good estimates of f(n; k, l) for k < l ≤ k²/4. For fixed k and large n, is f(n; k, l) strictly increasing in l?",
-  "open": "Both questions are open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as open on 21 December 2026. The results here give upper bounds for single pairs (k, l). They say nothing about whether f(n; k, l) is strictly increasing in l. A paper of Erdős from 1964, cited as [Er64c] on the page of the problem, also asks this for another function, the least number of edges that forces some graph with k vertices and l edges. The results here do not treat that function."
+  "open": "Both questions are open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as open on 21 December 2026. A paper of Erdős from 1964, cited as [Er64c] on the page of the problem, also asks this for another function, the least number of edges that forces some graph with k vertices and l edges."
 }
