@@ -1,5 +1,5 @@
 {
   "topic": "path decompositions",
   "question": "Can the edges of every connected graph with n vertices be split into at most ⌈n/2⌉ paths, so that each edge is in exactly one path? Here ⌈n/2⌉ is n/2 rounded up. This is a problem of Erdős and Gallai, and the answer yes is known as Gallai's conjecture.",
-  "open": "The question is open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as falsifiable on 21 December 2026, which means that it is open and that a single finite example could disprove it. The result here is about large graphs in which few vertices, compared with the minimum degree, have degree below (1/2 + ε)n, and it takes a theorem from a manuscript for granted. It says nothing about small graphs, or about graphs in which many vertices have degree below n/2."
+  "open": "The question is open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as falsifiable on 21 December 2026, which means that it is open and that a single finite example could disprove it."
 }

@@ -8,12 +8,15 @@ Can the edges of every connected graph with n vertices be split into at most ⌈
 
 ## What is proved here
 
-This result proves a part of the problem. It does not answer the whole question.
+Each result proves a part of the problem. None of them answers the whole question.
 
 | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|
 | A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Peng and Wu (2026)](https://zenodo.org/records/25027084), not in a journal | [page](FewLowDegreeVertices/README.md), [Lean](FewLowDegreeVertices/Main.lean) |
+| A graph with at least C(n log n)^(2/3) vertices joined to all the others splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | Nothing beyond Mathlib | [page](SublinearUniversalVertices/README.md), [Lean](SublinearUniversalVertices/Main.lean) |
+
+The page of each result lists what it does not prove.
 
 ## What is still open
 
-The question is open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as falsifiable on 21 December 2026, which means that it is open and that a single finite example could disprove it. The result here is about large graphs in which few vertices, compared with the minimum degree, have degree below (1/2 + ε)n, and it takes a theorem from a manuscript for granted. It says nothing about small graphs, or about graphs in which many vertices have degree below n/2.
+The question is open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as falsifiable on 21 December 2026, which means that it is open and that a single finite example could disprove it.
