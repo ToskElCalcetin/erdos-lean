@@ -12,6 +12,9 @@ srcDir = "problems"
 globs = [
   "Erdos167.FourColorableStability.+",
   "Erdos583.FewLowDegreeVertices.+",
+  "Erdos583.SublinearUniversalVertices.+",
+  "Erdos596.CrownGraphPairs.+",
+  "Erdos596.DoubleExponentialChromaticBound.+",
   "Erdos766.SevenTenUpperBound.+",
   "Erdos766.SixSevenUpperBound.+",
   "Erdos1017.CliquePartitionUpToConstant.+",

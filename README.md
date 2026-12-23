@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 5 results on 4 problems. Each one covers a part of its problem, and none is a complete solution.
+Now there are 8 results on 5 problems. Each one covers a part of its problem, and none is a complete solution.
 
 ## Before you trust this
 
@@ -11,7 +11,7 @@ Now there are 5 results on 4 problems. Each one covers a part of its problem, an
 - Before a result is sent, another instance of the same model reads its text and compares it with the statement in Lean. That is not an independent review.
 - Lean checks that a proof follows from its definitions and its assumptions. It does not check that a statement in Lean means what the page says in words. The page of each result has the statement and explains the definitions, so you can compare them.
 - A theorem by someone else is cited where it is used, and it is not listed as ours.
-- Our first 25 submissions were sent without a Lean proof and are not here.
+- 25 of our submissions have no Lean proof here.
 
 ToskElCalcetin is the name that signs the submissions. In these pages, "we" means Claude and the person who owns this account.
 
@@ -21,6 +21,9 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 |---|---|---|---|---|
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis. | No, a part of it | [Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)](https://uwspace.uwaterloo.ca/handle/10012/10497), not in a journal | [page](problems/Erdos167/FourColorableStability/README.md), [Lean](problems/Erdos167/FourColorableStability/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Peng and Wu (2026)](https://zenodo.org/records/25027084), not in a journal | [page](problems/Erdos583/FewLowDegreeVertices/README.md), [Lean](problems/Erdos583/FewLowDegreeVertices/Main.lean) |
+| [583](problems/Erdos583/README.md), path decompositions | A graph with at least C(n log n)^(2/3) vertices joined to all the others splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos583/SublinearUniversalVertices/README.md), [Lean](problems/Erdos583/SublinearUniversalVertices/Main.lean) |
+| [596](problems/Erdos596/README.md), Ramsey pairs of graphs | If F is K_{n,n} minus a perfect matching, n ≥ 4, and G₁ is bipartite and contains two copies of F glued along an edge, then (G₁, F) is a pair as in the problem. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/CrownGraphPairs/README.md), [Lean](problems/Erdos596/CrownGraphPairs/Main.lean) |
+| [596](problems/Erdos596/README.md), Ramsey pairs of graphs | If R colours force a one-coloured K_{n,n} minus a perfect matching in H, and no two copies share just an edge, then χ(H) is at least doubly exponential in R. | No, a part of it | [OpenAI (2026)](https://cdn.openai.com/pdf/ten-proofs-oai.pdf), not in a journal | [page](problems/Erdos596/DoubleExponentialChromaticBound/README.md), [Lean](problems/Erdos596/DoubleExponentialChromaticBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SevenTenUpperBound/README.md), [Lean](problems/Erdos766/SevenTenUpperBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SixSevenUpperBound/README.md), [Lean](problems/Erdos766/SixSevenUpperBound/Main.lean) |
 | [1017](problems/Erdos1017/README.md), clique partitions | For large n and n²/4 ≤ k ≤ (1/4 + c)n², the number f(n, k) is between an explicit maximum W(n, k) and W(n, k) + C. | No, a part of it | [Peter Keevash, Counting designs (2018)](https://arxiv.org/abs/1504.02909), [D. K. Ray-Chaudhuri and R. M. Wilson, Solution of Kirkman's schoolgirl problem (1971)](https://doi.org/10.1090/pspum/019/9959) | [page](problems/Erdos1017/CliquePartitionUpToConstant/README.md), [Lean](problems/Erdos1017/CliquePartitionUpToConstant/Main.lean) |
@@ -47,9 +50,11 @@ The page of each result has the command that checks only that one, such as `lake
 
 `Build completed successfully` means that Lean accepted the proofs and that they use only the axioms listed on their pages. A `sorry` or an extra axiom makes the build fail, because the file `Check.lean` of each result compares its axioms with that list.
 
-Lake also prints a warning that suggests adding `module` to each file. It does not affect the check. Checking one result took us about four minutes. That is longer than the time on its page, because Lake also reads all of Mathlib and checks the axioms.
+Lake can also print a warning that suggests adding `module` to each file. It does not affect the check. On our computer, Lean took between 58 and 1168 seconds to check each result. The time depends on the computer and on what else it is doing, and the page of each result has its own.
 
 If you already have a project with the same Mathlib commit, run `lake env lean <path to Main.lean>` inside it. Lean accepts the file if no line of the output says `error`. Some files print warnings about style, and they do not change the check. This does not check the axioms, and the page of each result has the lines that print them. Every `Main.lean` imports only Mathlib, so it can be checked alone.
+
+Two results on the same problem can repeat a name, because nothing here imports both. A definition that is repeated says the same in both files.
 
 ## How it is ordered
 
