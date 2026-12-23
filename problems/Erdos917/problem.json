@@ -1,0 +1,5 @@
+{
+  "topic": "edges of critical graphs",
+  "question": "Let k ≥ 4, and let f(k, n) be the largest number of edges of a graph with n vertices that has chromatic number k and whose chromatic number drops when any edge is removed. Is f(k, n) at least a constant times n², with a positive constant that depends on k? Is f(6, n) ~ n²/4?",
+  "open": "Toft answered the first question in 1970, with yes. Whether f(6, n) ~ n²/4 is open, as far as we could find on 23 December 2026."
+}
