@@ -23,6 +23,7 @@ globs = [
   "Erdos596.CellRamsey.+",
   "Erdos596.DressedCopies.+",
   "Erdos596.PastedCrowns.+",
+  "Erdos596.VertexForests.+",
   "Erdos612.DiameterUpperBoundTwoModFour.+",
   "Erdos766.SevenTenUpperBound.+",
   "Erdos766.SixSevenUpperBound.+",
@@ -31,6 +32,7 @@ globs = [
   "Erdos917.FourBelowFive.+",
   "Erdos1017.CliquePartitionExactValue.+",
   "Erdos1017.CliquePartitionUpToConstant.+",
+  "Erdos1178.FixedSizeDensity.+",
   "Erdos1178.UniformDensityAllHypergraphs.+",
   "Erdos1178.UniformDensityThreshold.+",
 ]
