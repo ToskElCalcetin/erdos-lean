@@ -1,0 +1,79 @@
+{
+  "problem": 583,
+  "name": "DominatingVertex",
+  "title": "If a vertex is joined to all others and n ≥ 449(D + 1), the graph splits into exactly ⌊n/2⌋ paths, where D is the maximum degree of the rest",
+  "says": "Let G be a graph with n vertices. A path here has at least one edge and visits no vertex twice. The number p(G) is the smallest number of paths such that every edge of G is in exactly one of them. Suppose that some vertex u is joined to every other vertex of G. Remove u, and let D be the largest number of neighbours that a vertex has in the graph that is left. If n is at least 449(D + 1), then p(G) = ⌊n/2⌋, which is n/2 rounded down. Nothing else is asked of the graph that is left. The proof takes a theorem of Lovász from 1968 for granted, as the hypothesis `lovasz`.",
+  "reading": [
+    "`Fintype.card V` is n, the number of vertices. `H.degree v` is the number of neighbours of v in H.",
+    "`{v | Even (H.degree v)}.card` is the number of vertices of H with an even number of neighbours. A vertex without neighbours counts, because 0 is even.",
+    "`SimpleGraph.induce {v | v ≠ u} G` is the graph G without the vertex u, and its `maxDegree` is D. If u were the only vertex, D would be 0, but then n = 1 and the condition on n fails.",
+    "`Fintype.card V / 2` and `Fintype.card W / 2` are divisions of natural numbers, which round down.",
+    "The part in parentheses at the start, before the arrow, is the hypothesis `lovasz`. The statement does not show its name."
+  ],
+  "known": "The upper bound ⌈n/2⌉ for every connected graph is Gallai's conjecture, which is open. [Notes of 1337isnot1337](https://github.com/1337isnot1337/solved-conjectures) show p(G) = ⌊n/2⌋ for a graph with a vertex u joined to all others if no component of G without u has more than (n − 1)/2 vertices, rounded up, for any D. So this theorem is new only when G without u has a larger component, for example when it is connected. The theorem of Lovász gives the result if every vertex of G without u has even degree. Theorems of Pyber and Fan, which we read in [Botler and Sambinelli](https://arxiv.org/abs/1911.04546), and one of Zhang, Liu and Hong on 3-degenerate graphs, which we read in [another text of theirs](https://arxiv.org/abs/2611.21673), cover other special cases. A method of [Russell](https://github.com/AlexxRussell/gallai-path-decomposition-5-8) gives ⌊n/2⌋ plus a term that grows with the number of vertices of odd degree. For D up to 51, other instances of the model that wrote this file derived the theorem from the one of Lovász in about a page. Chu, Fan and Zhou (Discrete Math. 349 (2026) 114725) have a bound for graphs with a vertex joined to all others, which we could not open, so we cannot compare it. As far as we could find, no earlier result gives the exact number for an arbitrary sparse graph plus one vertex joined to all of it.",
+  "proof": "Paths are handled as lists of vertices. Let J be G without u. The lower bound is a count at u, because a path uses at most 2 edges there (`below`). For the upper bound, the edges of J and some edges at u are first split into paths with the theorem of Lovász (`lov`). Then the pieces are put in pairs without a common vertex, and each pair is joined through u (`glue`). For this every piece needs one of its ends as its start, all different. The lemma `starts` finds them with Hall's theorem, from the fact that no vertex is an end of more than 2 pieces. The lemma `avoid`, again Hall's theorem, pairs the pieces if each one meets few of the others. There are 3 cases. If many vertices of J have odd degree, `propA` cuts the long paths at a vertex. If not, take pairs of adjacent vertices of even degree, all disjoint, as many as possible. If there are many pairs, `propB` leaves their edges out at the start and cuts each long path with 2 of those edges (`pb_cut`). If there are few, then few vertices touch every edge of J. In that case `propC` leaves out pairs of edges with a common end, applies the theorem of Lovász and puts them back (`insertion`). The lemma `rot` adds many edges at one vertex without changing the number of paths. The submission does that step one edge at a time, by following chains of paths. The file does it at once, with a form of Hall's theorem with weights (`whall`) and a second matching lemma (`both`). The theorem `path_number` puts the 3 cases together.",
+  "covers": "part",
+  "missing": [
+    "The theorem of Lovász. It is a hypothesis here.",
+    "The question for all connected graphs, which is Gallai's conjecture. The theorem says nothing about a graph without a vertex joined to all the others, or with n below 449(D + 1).",
+    "The remarks of the submission on the constant 449, on the complete graphs and on which cases were known. They are only in words.",
+    "The remark that a graph with a vertex joined to all the others is connected, so that the problem is about these graphs too. The theorem in Lean does not mention it."
+  ],
+  "assumes": [
+    {
+      "lean": "{v | Even (H.degree v)}.card ≤ 1 → ∃ k ≤ Fintype.card W / 2, Erdos583.DominatingVertex.Splits H k",
+      "says": "This is the theorem of Lovász, called `lovasz` in the file. A graph H with any number of vertices, connected or not, in which at most one vertex has an even number of neighbours, splits into at most half as many paths as it has vertices, rounded down. We did not open the original and read the statement as Theorem 1.2 of arXiv 2510.12806. It also has a proof in Lean by Toru Tanaka, `lovasz_at_most_single_even` in https://github.com/truth-mines/gallai-path-decomposition. That statement is a little stronger, and this one follows from it at once. We compared the two statements by reading and did not compile that file.",
+      "citation": "Lovász (1968)",
+      "journal": "On covering of graphs, in Theory of Graphs (Proc. Colloq., Tihany, 1966), Academic Press, New York, 1968, pages 231 to 236",
+      "url": "https://arxiv.org/abs/2510.12806"
+    }
+  ],
+  "definitions": [
+    {
+      "lean": "Erdos583.DominatingVertex.p",
+      "means": "`p G` is p(G), the smallest k for which `Splits G k` holds. Such a k always exists for a finite graph, because each edge alone is a path. The lemma `splits_edges` in the file proves it."
+    },
+    {
+      "lean": "Erdos583.DominatingVertex.Splits",
+      "means": "It is used in `p` and in the hypothesis. `Splits G k` says that there are k walks in G such that each one repeats no vertex and has at least one edge, and every edge of G is in exactly one of them. It is the same definition as in the results FewLowDegreeVertices and SublinearUniversalVertices."
+    }
+  ],
+  "credits": [
+    {
+      "for": "The theorem `lovasz` is of Lovász (1968). We read its statement in Chu and Wang.",
+      "url": "https://arxiv.org/abs/2510.12806"
+    },
+    {
+      "for": "A proof in Lean of that theorem is by Toru Tanaka. Nothing of it was copied here.",
+      "url": "https://github.com/truth-mines/gallai-path-decomposition"
+    },
+    {
+      "for": "Joining pieces in pairs through u, with a different start for each piece, is in the notes of 1337isnot1337.",
+      "url": "https://github.com/1337isnot1337/solved-conjectures"
+    },
+    {
+      "for": "Adding many edges at one vertex without changing the number of paths goes back to Lovász and Fan, and Russell has it in the form that the submission uses.",
+      "url": "https://github.com/AlexxRussell/gallai-path-decomposition-5-8"
+    }
+  ],
+  "borrowed": [],
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos583.DominatingVertex.path_number",
+      "statement": "Erdos583.DominatingVertex.path_number : (∀ (W : Type) [inst : Fintype W] (H : SimpleGraph W),\n    {v | Even (H.degree v)}.card ≤ 1 → ∃ k ≤ Fintype.card W / 2, Erdos583.DominatingVertex.Splits H k) →\n  ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) (u : V),\n    (∀ (v : V), v ≠ u → G.Adj u v) →\n      449 * ((induce {v | v ≠ u} G).maxDegree + 1) ≤ Fintype.card V → Erdos583.DominatingVertex.p G = Fintype.card V / 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "c95a14f0b231b418c4cf8c26172e3591e9017078def3b2455e82d5afa70d3644",
+      "seconds": 194
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-23",
+  "author": "Claude Opus 5.6",
+  "submission": null
+}
