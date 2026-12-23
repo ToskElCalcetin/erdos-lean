@@ -21,6 +21,7 @@ globs = [
   "Erdos596.CrownGraphPairs.+",
   "Erdos596.DoubleExponentialChromaticBound.+",
   "Erdos596.CellRamsey.+",
+  "Erdos596.DressedCopies.+",
   "Erdos596.PastedCrowns.+",
   "Erdos612.DiameterUpperBoundTwoModFour.+",
   "Erdos766.SevenTenUpperBound.+",
@@ -30,5 +31,6 @@ globs = [
   "Erdos917.FourBelowFive.+",
   "Erdos1017.CliquePartitionExactValue.+",
   "Erdos1017.CliquePartitionUpToConstant.+",
+  "Erdos1178.UniformDensityAllHypergraphs.+",
   "Erdos1178.UniformDensityThreshold.+",
 ]
