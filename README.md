@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 18 results on 9 problems. Each one covers a part of its problem, and none is a complete solution.
+Now there are 19 results on 10 problems. Each one covers a part of its problem, and none is a complete solution.
 
 ## Before you trust this
 
@@ -37,6 +37,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [917](problems/Erdos917/README.md), edges of critical graphs | For large n a 4-critical graph has fewer edges than some 5-critical graph with as many vertices, with explicit constants for 4 and 5 colours. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos917/FourBelowFive/README.md), [Lean](problems/Erdos917/FourBelowFive/Main.lean) |
 | [1017](problems/Erdos1017/README.md), clique partitions | For large n and ⌊n²/4⌋ ≤ k ≤ (1/4 + c)n², the number f(n, k) is an explicit maximum W(n, k), rounded up. | No, a part of it | [Thomas P. Kirkman, On a problem in combinations (1847)](https://arxiv.org/abs/2201.04554) | [page](problems/Erdos1017/CliquePartitionExactValue/README.md), [Lean](problems/Erdos1017/CliquePartitionExactValue/Main.lean) |
 | [1017](problems/Erdos1017/README.md), clique partitions | For large n and n²/4 ≤ k ≤ (1/4 + c)n², the number f(n, k) is between an explicit maximum W(n, k) and W(n, k) + C. | No, a part of it | [Peter Keevash, Counting designs (2018)](https://arxiv.org/abs/1504.02909), [D. K. Ray-Chaudhuri and R. M. Wilson, Solution of Kirkman's schoolgirl problem (1971)](https://doi.org/10.1090/pspum/019/9959) | [page](problems/Erdos1017/CliquePartitionUpToConstant/README.md), [Lean](problems/Erdos1017/CliquePartitionUpToConstant/Main.lean) |
+| [1178](problems/Erdos1178/README.md), sparse hypergraphs | For k ≥ 7, a linear triple system on n points with no k triples on k + 3 points has at most (8k − 30)/(9(9k − 31)) n² + 7kn triples. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos1178/UniformDensityThreshold/README.md), [Lean](problems/Erdos1178/UniformDensityThreshold/Main.lean) |
 
 [index.json](index.json) has the same list for programs, with the full statements.
 

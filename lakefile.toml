@@ -28,4 +28,5 @@ globs = [
   "Erdos917.FourBelowFive.+",
   "Erdos1017.CliquePartitionExactValue.+",
   "Erdos1017.CliquePartitionUpToConstant.+",
+  "Erdos1178.UniformDensityThreshold.+",
 ]
