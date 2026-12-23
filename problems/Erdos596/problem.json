@@ -1,0 +1,5 @@
+{
+  "topic": "Ramsey pairs of graphs",
+  "question": "For which finite graphs G₁ and G₂ are both of these true? First, for every whole number R there is a graph H without a copy of G₁ such that, however the edges of H are coloured with R colours, some copy of G₂ has all its edges in one colour. Second, the edges of every graph H without a copy of G₁, finite or infinite, can be coloured with countably many colours so that no copy of G₂ has all its edges in one colour. This is a problem of Erdős and Hajnal.",
+  "open": "The question is open. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as open on 21 December 2026. Erdős and Hajnal first conjectured that no such pair exists, but the 4-cycle as G₁ with the 6-cycle as G₂ is one. Infinitely many pairs are known, and there is no description of all of them."
+}
