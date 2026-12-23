@@ -1,0 +1,5 @@
+{
+  "topic": "Ramsey numbers of graphs",
+  "question": "Let G be the cube graph Q₃, the complete bipartite graph K₃,₃, or the graph H₅, which is K₄ with one new vertex in the middle of one edge. Is there a constant C such that r(G, F) ≤ Cm for every graph F with m edges and no isolated vertices? Here r(G, F) is the smallest N such that every graph with N vertices contains G or has F in its complement. The question is due to Erdős, Faudree, Rousseau and Schelp.",
+  "open": "The question is open for the three graphs. [The public list of Erdős problems](https://github.com/teorth/erdosproblems) marked the problem as open on 21 December 2026. For H₅ the answer is known to be yes when F is bipartite."
+}
