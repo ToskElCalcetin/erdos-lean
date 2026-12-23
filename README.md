@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 29 results on 12 problems. 28 cover a part of a problem, and 1 answers a whole problem.
+Now there are 30 results on 13 problems. 29 cover a part of a problem, and 1 answers a whole problem.
 
 ## Before you trust this
 
@@ -24,6 +24,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ_w ≤ 2ν_w − c(ν_w − κ_w) for every weighted graph with χ ≤ 4, from a theorem about 3-partite hypergraphs. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos167/WeightedFourColorableStability/README.md), [Lean](problems/Erdos167/WeightedFourColorableStability/Main.lean) |
 | [567](problems/Erdos567/README.md), Ramsey numbers of graphs | If F has m edges, no isolated vertices, and e edges left after deleting s vertices and an independent set, then r(H₅, F) ≤ C(m + s^{5/2} + e^{5/4}). | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos567/FewEdgesOutside/README.md), [Lean](problems/Erdos567/FewEdgesOutside/Main.lean) |
 | [579](problems/Erdos579/README.md), Ramsey-Turán theory | The statement of Erdős Problem 579 is false, because dense graphs without K_{2,2,2} can have only small independent sets. | **Yes** | Nothing beyond Mathlib | [page](problems/Erdos579/OctahedronFree/README.md), [Lean](problems/Erdos579/OctahedronFree/Main.lean) |
+| [580](problems/Erdos580/README.md), Trees in dense graphs | If n ≥ Ca, any 2a − 1 vertices of degree at least ⌊n/2⌋ − 1 force every tree on at most n/2 vertices with a colour class of size a, and 2a − 2 are not enough. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos580/SmallColourClass/README.md), [Lean](problems/Erdos580/SmallColourClass/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A large graph with few low-degree vertices, compared with its minimum degree, splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Peng and Wu (2026)](https://zenodo.org/records/25027084), not in a journal | [page](problems/Erdos583/FewLowDegreeVertices/README.md), [Lean](problems/Erdos583/FewLowDegreeVertices/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | A graph with at least C(n log n)^(2/3) vertices joined to all the others splits into at most ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos583/SublinearUniversalVertices/README.md), [Lean](problems/Erdos583/SublinearUniversalVertices/Main.lean) |
 | [583](problems/Erdos583/README.md), path decompositions | Every large graph that is dense across all its cuts splits into ⌊n/2⌋ paths exactly when it has at most ⌊n/2⌋(n − 1) edges. | No, a part of it | [Kühn and Osthus (2013)](https://arxiv.org/abs/1202.6219) | [page](problems/Erdos583/CutDense/README.md), [Lean](problems/Erdos583/CutDense/Main.lean), [proof in words](problems/Erdos583/CutDense/Proof.md) |
