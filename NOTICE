@@ -29,6 +29,14 @@ problems/Erdos766/SixSevenUpperBound
   Licensed under the Apache License, Version 2.0.
   Its comments were removed, and some names are written in a shorter form.
 
+problems/Erdos917/FourBelowFive
+  Erdos917.FourBelowFive.f
+  From Formal Conjectures, FormalConjectures/ErdosProblems/917.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/917.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The definition has the same form as theirs. The property of being critical is another one, `IsCritical`, which asks that every subgraph other than the graph itself has a smaller chromatic number. Its two arguments are in the other order.
+
 problems/Erdos1017/CliquePartitionUpToConstant
   Erdos1017.density
   From keevash-triangle-decompositions, KeevashTriChallenge.lean
