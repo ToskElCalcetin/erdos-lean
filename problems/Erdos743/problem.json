@@ -1,0 +1,5 @@
+{
+  "topic": "packing trees",
+  "question": "Let T_2, …, T_k be trees, where T_i has i vertices. Can the edges of the complete graph on k vertices always be split into copies of T_2, …, T_k?",
+  "open": "The question is open for general k. It has a positive answer for small k and for several kinds of trees."
+}
