@@ -1,0 +1,5 @@
+{
+  "topic": "clique transversals",
+  "question": "Let τ(G) be the least number of vertices that meet every maximal clique of G with at least two vertices. Let H(n) be the largest number such that every triangle-free graph on n vertices has an independent set of H(n) vertices. If G has n vertices, is τ(G) ≤ n − H(n)?",
+  "open": "The question is open for graphs in general."
+}
