@@ -17,6 +17,7 @@ Each result proves a part of the problem. None of them answers the whole questio
 | If F is solid and not balanced complete multipartite, some two to four copies of F glued along one edge can be avoided in Ramsey graphs of F. | No, a part of it | Nothing beyond Mathlib | [page](CellRamsey/README.md), [Lean](CellRamsey/Main.lean) |
 | A graph made of dense blocks glued along edges occurs in all Ramsey graphs of F for some number of colours exactly when it fits in finitely many patterns. | No, a part of it | Nothing beyond Mathlib | [page](DressedCopies/README.md), [Lean](DressedCopies/Main.lean) |
 | For s ≥ 4 and large n, an exact rule says when K_{s,s} with copies of F_n = K_{n,n} minus a perfect matching glued on its edges in S forms a pair with F_n. | No, a part of it | Nothing beyond Mathlib | [page](PastedCrowns/README.md), [Lean](PastedCrowns/Main.lean) |
+| For a bipartite graph F made of chained copies of K_{4,4}, all copies of F glued at single vertices are unavoidable iff a condition on orbits holds. | No, a part of it | Nothing beyond Mathlib | [page](VertexForests/README.md), [Lean](VertexForests/Main.lean) |
 
 The page of each result lists what it does not prove.
 
