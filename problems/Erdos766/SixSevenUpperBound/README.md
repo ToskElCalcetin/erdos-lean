@@ -61,6 +61,7 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 - Any lower bound. The best constant for ex(n; B₂) is still open. It is between about 0.518, by [Zhao, Cheng, Chi, Győri, Tompkins and Wang](https://arxiv.org/abs/2604.11366), and 1/√3.
 - Any pair (k, l) other than (6, 7).
 - The second question of the problem, whether f(n; k, l) is strictly increasing in l.
+- The same questions for another function in a paper of Erdős from 1964, the least number of edges that forces some graph with k vertices and l edges.
 
 ## Credits
 
