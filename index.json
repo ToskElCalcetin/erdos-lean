@@ -2,6 +2,114 @@
   "repository": "https://github.com/ToskElCalcetin/erdos-lean",
   "results": [
     {
+      "path": "problems/Erdos103/DiameterLowerBound",
+      "problem": 103,
+      "name": "DiameterLowerBound",
+      "title": "For n ≥ 10^16, n points in the plane at pairwise distance at least 1 have diameter at least √(2√3·n/π) − √3/2 + 1/100",
+      "says": "Take a finite set A of points in the plane such that any two different points of A are at distance at least 1, and let n be the number of points of A. The diameter of A is the largest distance between two of its points. The theorem says that if n is at least 10^16, then the diameter of A is at least √(2√3·n/π) − √3/2 + 1/100. The first term is the size that comes from comparing areas with the densest packing of the plane by discs, and the point of the theorem is the constant after it. The bound with −√3/2 and without the gain of 1/100, up to a term that goes to 0, was known. The proof takes three classical theorems for granted, as the hypotheses `hDelaunay`, `hCauchy` and `hBonnesen`.",
+      "reading": [
+        "The first three lines are hypotheses, and each of them is a classical theorem of other people. The file calls them `hDelaunay`, `hCauchy` and `hBonnesen`. Each name in those lines is a definition of the file that says exactly what is supposed. The conditions of the theorem are `UnitSeparated A` and `10 ^ 16 ≤ A.card`.",
+        "`↑A.card` is the number of points of A, read as a real number. All the divisions and square roots in the conclusion are of real numbers. `1 / 100` is the real number 0.01.",
+        "`10 ^ 16 ≤ A.card` compares natural numbers.",
+        "`Metric.diam ↑A` is the diameter of A. Mathlib gives the value 0 to a set that is not bounded, and this does not matter here because A is finite.",
+        "`Plane` is another name for the Euclidean plane of Mathlib, `EuclideanSpace ℝ (Fin 2)`, with its usual distance."
+      ],
+      "known": "Problem 103 is about sets of n points in the plane at pairwise distance at least 1 with the least possible diameter D(n). It asks whether the number of different optimal sets, up to congruence, goes to infinity with n. [Jeong](https://hexagonmath.org/abs/2612.00324) proves, in Corollary 3.2, that D(n) ≥ √(2√3·n/π) − √3/2 − 3/(16·D(n)). It follows from the inequality of Groemer (1960) between the number of points, the area and the perimeter. The second question of his Open Problem 3 is whether the constant √3/2 can be improved, and the theorem here says that it can. In the other direction, his Theorem 1 gives D(n) ≤ √(2√3·n/π) − 1/250 for large n. A search by topic on 22 December 2026 found no earlier bound with a constant better than √3/2, so the theorem is new as far as we could find.",
+      "proof": "Let K be the convex hull of A. The slack of A is (2/√3)·area(K) + perimeter(K)/2 + 1 − n, and the inequality of Groemer says that it is not negative. The file proves a stronger lower bound for the slack. First, points are added inside K until every point of K is at distance less than 1 from A (`saturate`), which keeps K and only makes n larger. Then `hDelaunay` cuts K into triangles. The slack is written as a sum over the triangles, and triangles with a large circumscribed circle pass part of their share to a neighbour (`tr_sum`). The theorem `local_bound` says that the share of each triangle is at least 1/13 of its longest side times the largest distance from one of its angles to a multiple of 60 degrees, and `gain_sum` adds these up. Next, a vertical line sweeps over K. On one side of the line, the angles of the triangles add up to the turning of the boundary of K, except for multiples of 60 degrees. So the triangles that the line cuts pay for the distance from that turning to a multiple of 60 degrees (`sweep`, `sweep_int`). If the diameter were smaller than the theorem says, `hCauchy` and `hBonnesen` would force K to be very close to a disc. For a disc the turning on one side of the line goes through all values from 0 to 360 degrees, so it is far from the multiples of 60 degrees most of the time (`disc_int`, `compare`, `round_main`). This makes the slack larger than about 0.02 times the diameter, and `final_numbers` shows that this is impossible for n ≥ 10^16. If all the points are on one line, the diameter is at least n − 1 (`collinear`).",
+      "covers": "part",
+      "missing": [
+        "The question of Problem 103. The theorem says nothing about how many optimal sets there are for each n.",
+        "The three classical theorems named in the hypotheses. They are supposed here, and not proved.",
+        "Theorem 2 of the submission, the inequality between the slack and the turning of the boundary for every set A that is not on a line, as a statement of its own. The file proves its main steps, `gain_sum` and `sweep_int`, and the submission has it in words.",
+        "The corollary of the submission, that for n ≥ 10^16 an optimal set has slack at least D(n)/70.",
+        "The first question of Open Problem 3 of Jeong, whether √(2√3·n/π) − D(n) has a limit.",
+        "A smaller threshold. The number 10^16 was not optimized, and the theorem says nothing for smaller n."
+      ],
+      "assumes": [
+        {
+          "lean": "Erdos103.DiameterLowerBound.DelaunayExistence",
+          "says": "Every finite set A of points in the plane whose convex hull has interior points has a Delaunay triangulation. This is a finite family of triangles with vertices in A. Two of them meet only in a common vertex, in a common side, or not at all, together they cover the convex hull of A, and no point of A is strictly inside the circle through the vertices of one of them. The hypothesis asks for one such triangulation, and it may not be the only one. It is Proposition 2.6 in the authors' draft of Chapter 2 of the book, for every finite set of points in the plane. The triangulation goes back to Delaunay (1934), whose paper we did not open.",
+          "citation": "Cheng, Dey and Shewchuk (2013)",
+          "journal": "Book, Delaunay Mesh Generation, CRC Press",
+          "url": "https://www.cs.purdue.edu/homes/tamaldey/book/Delmesh/chapter2-old.pdf"
+        },
+        {
+          "lean": "Erdos103.DiameterLowerBound.CauchyPerimeterBound",
+          "says": "The perimeter of a compact convex set in the plane with interior points is at most π times its diameter. We read it as inequality (4) of González Merino, who gives it as a consequence of Barbier (1860). It also follows from the formula of Cauchy that writes the perimeter as an integral of the widths. We did not open the papers of Barbier and Cauchy.",
+          "citation": "Barbier (1860), as stated by González Merino (2023)",
+          "journal": "J. Math. Pures Appl. 5 (1860), 273–286",
+          "url": "https://arxiv.org/abs/2309.07772"
+        },
+        {
+          "lean": "Erdos103.DiameterLowerBound.BonnesenInequality",
+          "says": "For every compact convex set K in the plane with interior points there are a disc of radius r > 0 inside K and a disc of radius R that contains K, such that π²·(R − r)² is at most the square of the perimeter minus 4π times the area. The two discs may have different centres. It is inequality (4.7) of Osserman, who takes the inscribed and the circumscribed circle and says that Bonnesen proved it for convex curves. We did not open the papers of Bonnesen.",
+          "citation": "Osserman (1978)",
+          "journal": "Bull. Amer. Math. Soc. 84 (1978), 1182–1238",
+          "url": "https://sites.math.washington.edu/~toro/Courses/20-21/MSF/osserman.pdf"
+        }
+      ],
+      "definitions": [
+        {
+          "lean": "Erdos103.DiameterLowerBound.Plane",
+          "means": "The Euclidean plane, as pairs of real numbers with the usual distance."
+        },
+        {
+          "lean": "Erdos103.DiameterLowerBound.UnitSeparated",
+          "means": "`UnitSeparated A` says that any two different points of A are at distance at least 1."
+        },
+        {
+          "lean": "Erdos103.DiameterLowerBound.IsDelaunayTriangulation",
+          "means": "It is used in `DelaunayExistence`. `IsDelaunayTriangulation A T` says that T is a finite family of sets of three points of A, each one the vertices of a triangle with interior points, that two triangles meet exactly in the convex hull of their common vertices, that together they cover the convex hull of A, and that for each triangle there is a circle through its three vertices with no point of A strictly inside."
+        },
+        {
+          "lean": "Erdos103.DiameterLowerBound.perimeter",
+          "means": "It is used in `CauchyPerimeterBound` and `BonnesenInequality`. `perimeter K` is the length of the boundary of K, written as the one-dimensional Hausdorff measure of the boundary. If that measure were infinite, Lean would give the value 0. The boundary of a bounded convex set has finite length."
+        },
+        {
+          "lean": "Erdos103.DiameterLowerBound.area",
+          "means": "It is used in `BonnesenInequality`. `area K` is the area of K, as its Lebesgue measure. A compact set has finite area."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question that the theorem answers, and the bound with the constant √3/2 that it improves, are of Jeong.",
+          "url": "https://hexagonmath.org/abs/2612.00324"
+        },
+        {
+          "for": "The inequality between the number of points, the area and the perimeter is a theorem of Groemer (1960). The proof here gives it again, with an extra term.",
+          "url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0073/LOG_0047.pdf"
+        },
+        {
+          "for": "Writing the slack as a sum over the triangles and the sides of the boundary was public before, in this discussion.",
+          "url": "https://github.com/SzymonPawlus/clanker-solving-riemman-hypothesis-inator/issues/78"
+        },
+        {
+          "for": "Lemma 3.1 of Wang, Yue and Zeng is the closest earlier tool that we found. It bounds a weighted sum of angle defects by a constant times the slack for a triangulated disc. It is not used here, and the authors withdrew the paper because another proof came first.",
+          "url": "https://arxiv.org/abs/2612.21789v1"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos103.DiameterLowerBound.diameter_lower_bound",
+          "statement": "Erdos103.DiameterLowerBound.diameter_lower_bound : Erdos103.DiameterLowerBound.DelaunayExistence →\n  Erdos103.DiameterLowerBound.CauchyPerimeterBound →\n    Erdos103.DiameterLowerBound.BonnesenInequality →\n      ∀ (A : Finset Erdos103.DiameterLowerBound.Plane),\n        Erdos103.DiameterLowerBound.UnitSeparated A →\n          10 ^ 16 ≤ A.card → √(2 * √3 * ↑A.card / Real.pi) - √3 / 2 + 1 / 100 ≤ diam ↑A",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "4c54de68a2c817dede8029b5ac2a7873576830292e9399f4bb8607b8397a3231",
+          "seconds": 602
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-23",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos167/FourColorableStability",
       "problem": 167,
       "name": "FourColorableStability",
@@ -624,6 +732,60 @@
       "lean": "v4.36.0-rc1",
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-22",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
+      "path": "problems/Erdos612/DiameterUpperBoundTwoModFour",
+      "problem": 612,
+      "name": "DiameterUpperBoundTwoModFour",
+      "title": "A connected K₄-free graph with minimum degree at least δ = 4p + 2, p ≥ 5, has diameter below (7p + 17)n/(12p² + 36p + 16) + 7",
+      "says": "Take a connected graph with n vertices that has no four vertices joined to each other, and in which every vertex has at least δ = 4p + 2 neighbours, where p is a whole number and p ≥ 5. The distance between two vertices is the number of edges of a shortest path between them, and the diameter D is the largest distance. The theorem says that D < (7p + 17)n/(12p² + 36p + 16) + 7. In terms of δ the factor of n is (7δ + 54)/(3δ² + 24δ + 4). For δ = 26 it is 59/664.",
+      "reading": [
+        "`G.CliqueFree 4` says that G has no four vertices joined to each other. `Fintype.card V` is the number n of vertices.",
+        "`(G.diam : ℚ)` is the diameter as a rational number, and the quotient in the last line is a quotient of rational numbers, so nothing is rounded. Lean prints `↑` where a natural number becomes a rational one.",
+        "In Mathlib the diameter is 0 when some distances have no upper bound. This does not happen here, because the graph is finite and connected.",
+        "The hypothesis `G.Connected` includes that the graph has at least one vertex."
+      ],
+      "known": "For a graph with no K₄ and minimum degree at least δ, the bound 3δ(D + 1) + 6 ≤ 7n is in [a repository of KitaKen1](https://github.com/KitaKen1/erdos-612-lean), in Lean, so the best factor of n is at most 7/(3δ). [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611) have graphs that show that it is at least 7/(3δ + 1). [Cambie and Jooken](https://arxiv.org/abs/2502.08626) have the exact factor for δ = 4, 5, 6. The bound proved here is smaller than 7n/(3δ) for large n. As far as we could find on 22 December 2026, it is new for every δ of the form 4p + 2 with p ≥ 5. We did not open the article of 1989 where the problem was posed.",
+      "proof": "Fix one end of a longest shortest path and sort the vertices by their distance from it (`shell`). A vertex has few non-neighbours in its own class and the two next to it (`shell_window`). As there is no K₄, two or three adjacent vertices that miss few vertices give upper bounds for the sizes of one, two or three consecutive classes (`shell_three`, `shell_two`, `shell_run`). The rest is about sequences of integers. Each class starts with a charge that depends on its size and on the sizes next to it (`tollSix`, six times the charge), and some classes give a part of it to the next ones (`outSix`). The inequalities `outSix_total`, `outSix_swap`, `single_run` and `triple_run` say that no class ends below zero when its neighbours follow the rule. Several consecutive classes that receive are counted together, in `pair_run`, `trio_run`, `long_start`, `long_step` and `long_finish`. `charge_sweep` puts all of this together by induction along the sequence. So the total charge is not negative, which is `diameter_count`, and the bound follows.",
+      "covers": "part",
+      "missing": [
+        "Minimum degrees that are not of the form 4p + 2 with p ≥ 5. For δ = 10 and δ = 14 the same formula is false, by a computation that is not in this file.",
+        "Graphs that show that the factor of n cannot be smaller. This file has only the upper bound.",
+        "The best constant in place of 7.",
+        "Graphs without larger cliques, that is, without K₅, K₆ and so on."
+      ],
+      "assumes": [],
+      "definitions": [],
+      "credits": [
+        {
+          "for": "The bound for two consecutive classes by a clique that covers them is also a consequence of a lemma of KitaKen1, `cliqueFree_greedy_cover`. No code was copied.",
+          "url": "https://github.com/KitaKen1/erdos-612-lean"
+        },
+        {
+          "for": "Bounds for the diameter by weights on consecutive distance classes are in Czabarka, Smith and Székely, as the dual of a linear program.",
+          "url": "https://arxiv.org/abs/2109.13887"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos612.DiameterUpperBoundTwoModFour.diameter_upper_bound",
+          "statement": "@Erdos612.DiameterUpperBoundTwoModFour.diameter_upper_bound : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V)\n  [inst_1 : DecidableRel G.Adj] (p : ℕ),\n  5 ≤ p →\n    G.Connected →\n      G.CliqueFree 4 →\n        (∀ (v : V), 4 * p + 2 ≤ G.degree v) →\n          ↑G.diam < (7 * ↑p + 17) / (12 * ↑p ^ 2 + 36 * ↑p + 16) * ↑(Fintype.card V) + 7",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "9cf16085d394c90818526d02abf06a0c39359adf1b34a554e9f7b7fa1ed57e46",
+          "seconds": 211
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-23",
       "author": "Claude Opus 5.6",
       "submission": null
     },
