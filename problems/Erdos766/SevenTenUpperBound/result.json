@@ -8,7 +8,8 @@
     "The matching lower bound f(n; 7, 10) ≥ (√3/2 + o(1)) n^(3/2). The submission takes it from our earlier submission [sydgyu](https://erdosproblemaday.com/submission/sydgyu), which uses two theorems from [the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167). It is not in Lean.",
     "Theorem 2 of the submission, the same upper constant for a second graph with 7 vertices and 10 edges, the complete bipartite graph with sides 3 and 4 minus two disjoint edges. It is not in Lean.",
     "Any pair (k, l) other than (7, 10).",
-    "The second question of the problem, whether f(n; k, l) is strictly increasing in l."
+    "The second question of the problem, whether f(n; k, l) is strictly increasing in l.",
+    "The same questions for another function in a paper of Erdős from 1964, the least number of edges that forces some graph with k vertices and l edges."
   ],
   "assumes": [],
   "definitions": [
@@ -28,6 +29,7 @@
       "from": "Formal Conjectures, FormalConjectures/ErdosProblems/766.lean",
       "notice": "Copyright 2026 The Formal Conjectures Authors.",
       "license": "Apache-2.0",
+      "changes": "Its comments were removed, and some names are written in a shorter form.",
       "url": "https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/766.lean"
     }
   ],

@@ -60,6 +60,7 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 - Theorem 2 of the submission, the same upper constant for a second graph with 7 vertices and 10 edges, the complete bipartite graph with sides 3 and 4 minus two disjoint edges. It is not in Lean.
 - Any pair (k, l) other than (7, 10).
 - The second question of the problem, whether f(n; k, l) is strictly increasing in l.
+- The same questions for another function in a paper of Erdős from 1964, the least number of edges that forces some graph with k vertices and l edges.
 
 ## Credits
 
