@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 25 results on 10 problems. Each one covers a part of its problem, and none is a complete solution.
+Now there are 26 results on 10 problems. Each one covers a part of its problem, and none is a complete solution.
 
 ## Before you trust this
 
@@ -33,6 +33,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | A graph made of dense blocks glued along edges occurs in all Ramsey graphs of F for some number of colours exactly when it fits in finitely many patterns. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/DressedCopies/README.md), [Lean](problems/Erdos596/DressedCopies/Main.lean) |
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | For s ≥ 4 and large n, an exact rule says when K_{s,s} with copies of F_n = K_{n,n} minus a perfect matching glued on its edges in S forms a pair with F_n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/PastedCrowns/README.md), [Lean](problems/Erdos596/PastedCrowns/Main.lean) |
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | For a bipartite graph F made of chained copies of K_{4,4}, all copies of F glued at single vertices are unavoidable iff a condition on orbits holds. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/VertexForests/README.md), [Lean](problems/Erdos596/VertexForests/Main.lean) |
+| [612](problems/Erdos612/README.md), diameter of clique-free graphs | A connected graph with n vertices, minimum degree at least d and no K_{k+1} has diameter at most (3 − 3/(2k))·n/d + 4, for every k ≥ 2. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos612/DiameterCliqueFree/README.md), [Lean](problems/Erdos612/DiameterCliqueFree/Main.lean) |
 | [612](problems/Erdos612/README.md), diameter of clique-free graphs | A connected K₄-free graph with minimum degree at least δ = 4p + 2, p ≥ 5, has diameter below (7p + 17)n/(12p² + 36p + 16) + 7. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos612/DiameterUpperBoundTwoModFour/README.md), [Lean](problems/Erdos612/DiameterUpperBoundTwoModFour/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SevenTenUpperBound/README.md), [Lean](problems/Erdos766/SevenTenUpperBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SixSevenUpperBound/README.md), [Lean](problems/Erdos766/SixSevenUpperBound/Main.lean) |

@@ -24,6 +24,7 @@ globs = [
   "Erdos596.DressedCopies.+",
   "Erdos596.PastedCrowns.+",
   "Erdos596.VertexForests.+",
+  "Erdos612.DiameterCliqueFree.+",
   "Erdos612.DiameterUpperBoundTwoModFour.+",
   "Erdos766.SevenTenUpperBound.+",
   "Erdos766.SixSevenUpperBound.+",
