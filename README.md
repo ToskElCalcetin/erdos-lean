@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 30 results on 13 problems. 29 cover a part of a problem, and 1 answers a whole problem.
+Now there are 31 results on 14 problems. 30 cover a part of a problem, and 1 answers a whole problem.
 
 ## Before you trust this
 
@@ -11,7 +11,7 @@ Now there are 30 results on 13 problems. 29 cover a part of a problem, and 1 ans
 - Before a result is sent, another instance of the same model reads its text and compares it with the statement in Lean. That is not an independent review.
 - Lean checks that a proof follows from its definitions and its assumptions. It does not check that a statement in Lean means what the page says in words. The page of each result has the statement and explains the definitions, so you can compare them.
 - A theorem by someone else is cited where it is used, and it is not listed as ours.
-- 26 of our submissions have no Lean proof here.
+- 27 of our submissions have no Lean proof here.
 
 ToskElCalcetin is the name that signs the submissions. In these pages, "we" means Claude and the person who owns this account.
 
@@ -38,6 +38,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [596](problems/Erdos596/README.md), Ramsey pairs of graphs | For a bipartite graph F made of chained copies of K_{4,4}, all copies of F glued at single vertices are unavoidable iff a condition on orbits holds. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos596/VertexForests/README.md), [Lean](problems/Erdos596/VertexForests/Main.lean) |
 | [612](problems/Erdos612/README.md), diameter of clique-free graphs | A connected graph with n vertices, minimum degree at least d and no K_{k+1} has diameter at most (3 − 3/(2k))·n/d + 4, for every k ≥ 2. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos612/DiameterCliqueFree/README.md), [Lean](problems/Erdos612/DiameterCliqueFree/Main.lean) |
 | [612](problems/Erdos612/README.md), diameter of clique-free graphs | A connected K₄-free graph with minimum degree at least δ = 4p + 2, p ≥ 5, has diameter below (7p + 17)n/(12p² + 36p + 16) + 7. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos612/DiameterUpperBoundTwoModFour/README.md), [Lean](problems/Erdos612/DiameterUpperBoundTwoModFour/Main.lean) |
+| [743](problems/Erdos743/README.md), packing trees | A graph of chromatic number at least k with no clique above (2 − 2/√3)k contains edge-disjoint copies of any trees T_2, …, T_k, where T_i has i vertices. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos743/SmallClique/README.md), [Lean](problems/Erdos743/SmallClique/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 7, 10) ≤ (√3/2) n^(3/2) + C n for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SevenTenUpperBound/README.md), [Lean](problems/Erdos766/SevenTenUpperBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | There is a constant C such that f(n; 6, 7) ≤ n^(3/2)/√3 + C n^(11/8) for every n. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos766/SixSevenUpperBound/README.md), [Lean](problems/Erdos766/SixSevenUpperBound/Main.lean) |
 | [766](problems/Erdos766/README.md), extremal graph theory | If H is bipartite, has a 4-cycle and has degrees at most 2 on one side, then ex(n; H) is (√(m−1)/2 + o(1)) n^(3/2) for an explicit m. | No, a part of it | [Füredi (1996), in the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167) | [page](problems/Erdos766/DegreeTwo/README.md), [Lean](problems/Erdos766/DegreeTwo/Main.lean) |

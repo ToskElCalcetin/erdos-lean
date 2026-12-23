@@ -29,6 +29,7 @@ globs = [
   "Erdos596.VertexForests.+",
   "Erdos612.DiameterCliqueFree.+",
   "Erdos612.DiameterUpperBoundTwoModFour.+",
+  "Erdos743.SmallClique.+",
   "Erdos766.SevenTenUpperBound.+",
   "Erdos766.SixSevenUpperBound.+",
   "Erdos766.DegreeTwo.+",
