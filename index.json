@@ -206,6 +206,63 @@
       "submission": "2y8jgy"
     },
     {
+      "path": "problems/Erdos128/OddGirthSeven",
+      "problem": 128,
+      "name": "OddGirthSeven",
+      "title": "A graph on n vertices without triangles or pentagons has a half with at most n²/85 edges, and at most n²/98 if some vertex has degree at least 2n/7",
+      "says": "Let G be a finite graph with n vertices that has no triangle and no cycle of length 5. A half is a set S of n/2 vertices, rounded down, and we count the edges of G with both ends in S. The theorem has two parts. First, if some vertex of G has at least 2n/7 neighbours, then there is a half with at most n²/98 edges. Second, with no further condition, there is a half with at most n²/85 edges. No other theorem is taken for granted.",
+      "reading": [
+        "`G.CliqueFree 3` says that G has no triangle, and `(SimpleGraph.cycleGraph 5).Free G` says that G has no cycle of length 5, induced or not.",
+        "`Fintype.card V` is n, the number of vertices. In `Fintype.card V / 2` the division is of natural numbers, so it is rounded down.",
+        "`2 * Fintype.card V ≤ 7 * G.degree v` says that v has degree at least 2n/7.",
+        "`(G.induce ↑S).edgeSet.ncard` is the number of edges of G with both ends in S. The bounds are multiplied out, so `98 * e ≤ n ^ 2` says that e is at most n²/98."
+      ],
+      "known": "[Bedenknecht, Mota, Reiher and Schacht](https://arxiv.org/abs/1609.05712) asked whether every graph without odd cycles of length at most 2k − 1 has a half with at most n²/(2(2k+1)²) edges. For k = 3 this is n²/98 for graphs without triangles or pentagons. They proved it for graphs homomorphic to a generalised Andrásfai graph, and for k = 3 when the minimum degree is above n/5. Balanced blow-ups of the cycle of length 7 show that 98 cannot be improved. [Razborov](https://arxiv.org/abs/2104.09406) proved the bound n²/50 for triangle-free graphs with one vertex of degree at least 2n/5 (Corollary 3.7). The first part here is the twin of that corollary and uses his method. Both parts are new as far as we could find.",
+      "proof": "Take a vertex v of maximum degree. Its neighbours form an independent set A. The set B with v and the vertices at distance 2 is also independent, because there are no pentagons. Let C be the rest. The lemma `halves` builds two weighted halves, one with A and a share of C, the other with B and the complementary share of C. If the first one is bad, the second one is good. The lemma `thin` finds the share of C for the first part. It takes the neighbourhood of a vertex w of C chosen by averaging, and changes the weight there. `frac_large` puts this together with Mantel's theorem, proved as `mantel`, and gets n²/98. For the second part, `frac_all` goes by induction on the number of vertices and applies the result to C, with one inequality in two variables, `key_two`. The lemma `round` turns weights into a set of vertices, and `two_mul_edges` counts its edges.",
+      "covers": "part",
+      "missing": [
+        "Problem 128 itself, for triangle-free graphs that contain pentagons.",
+        "The bound n²/98 for graphs without triangles or pentagons in which every degree is below 2n/7.",
+        "That 98 is best possible, which is a remark of Bedenknecht, Mota, Reiher and Schacht."
+      ],
+      "assumes": [],
+      "definitions": [],
+      "credits": [
+        {
+          "for": "The question answered in the first part, the constant 98 and the remark that it is best possible are of Bedenknecht, Mota, Reiher and Schacht.",
+          "url": "https://arxiv.org/abs/1609.05712"
+        },
+        {
+          "for": "The method is of Razborov, who takes part of it from Krivelevich. Weighted halves are in his Section 2, two halves with complementary shares are in his Section 4.2, and the use of one vertex of large degree with an average over the neighbourhood of a second vertex is in the proof of his Theorem 3.6. We did not open the paper of Krivelevich.",
+          "url": "https://arxiv.org/abs/2104.09406"
+        },
+        {
+          "for": "The passage from weights to a set of vertices, the lemma `round`, is also Lemma 2.1 of Norin and Yepremyan.",
+          "url": "https://arxiv.org/abs/1311.5818"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos128.OddGirthSeven.sparse_halves",
+          "statement": "@Erdos128.OddGirthSeven.sparse_halves : ∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V)\n  [inst_1 : DecidableRel G.Adj],\n  G.CliqueFree 3 →\n    (SimpleGraph.cycleGraph 5).Free G →\n      ((∃ v, 2 * Fintype.card V ≤ 7 * G.degree v) →\n          ∃ S, S.card = Fintype.card V / 2 ∧ 98 * (SimpleGraph.induce (↑S) G).edgeSet.ncard ≤ Fintype.card V ^ 2) ∧\n        ∃ S, S.card = Fintype.card V / 2 ∧ 85 * (SimpleGraph.induce (↑S) G).edgeSet.ncard ≤ Fintype.card V ^ 2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "ac561902ead0a553427c95759003629699558df09f3211f2927352ebc735b67f",
+          "seconds": 260
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos151/ClawFreeGraphs",
       "problem": 151,
       "name": "ClawFreeGraphs",
@@ -295,6 +352,73 @@
       "checked": "2026-12-23",
       "author": "Claude Opus 5.6",
       "submission": "cmse6a"
+    },
+    {
+      "path": "problems/Erdos165/CliqueFreeAverage",
+      "problem": 165,
+      "name": "CliqueFreeAverage",
+      "title": "In a graph with no K_r, the largest independent set exceeds the mean size of a random one by a factor 1 + 1/r, if it is large enough or the degrees are small",
+      "says": "Let G be a finite simple graph with n ≥ 1 vertices and no clique of r vertices, where r ≥ 2. Let a be the size of its largest independent set. For a number λ > 0, choose an independent set I of G with probability proportional to λ to the power |I|, with the empty set allowed, and let m(λ) be the mean of |I|. For λ = 1 this is a uniform random independent set, with mean m. The theorem has four parts. First, a ≥ m + 2m²/(n + (r − 2)m). Second, if a ≥ (r + 1)n/(r(r + 2)), then a ≥ (1 + 1/r)m. Third, the same conclusion holds if every vertex has at most r + 1 neighbours. Fourth, for every λ > 0, with m = m(λ) and X = λ(n − m)/m, we have X ≥ 1 and a ≥ m + (m/λ)/P, where P is the product of 1 + log X/(j log(1 + λ)) over j from 1 to r − 2.",
+      "reading": [
+        "`meanSize G 1` is the mean size of a uniform random independent set of G, and `meanSize G lam` is the mean m(λ). The mean in the statement is over all independent sets, the empty one too.",
+        "`G.CliqueFree r` says that G has no r vertices that are all adjacent to each other. `G.indepNum` is the size of the largest independent set.",
+        "The arrows ↑ turn whole numbers into real numbers, and all the divisions are of real numbers. `↑r - 2` is a subtraction of real numbers. In `range (r - 2)` the subtraction is of natural numbers, and it is exact because 2 ≤ r.",
+        "The index j of the product runs from 0 to r − 3, and the factor uses j + 1. So this is the product over 1, …, r − 2. For r = 2 the product is empty and equals 1.",
+        "`(G.neighborSet v).ncard` is the number of neighbours of the vertex v. `Real.log` is the natural logarithm."
+      ],
+      "known": "[Davies, Jenssen, Perkins and Roberts](https://arxiv.org/pdf/1606.01043v2) conjectured that a ≥ (1 + 1/r)m for every graph with no K_r (the first half of their Conjecture 4), and their Theorem 6 gives it when a ≥ n/r. For r = 3, a [note of 1337isnot1337](https://github.com/1337isnot1337/solved-conjectures/pull/1934) proves the conjecture when a/n ≥ 4/35 by the same method, and a [follow-up of Clear1nsight](https://github.com/1337isnot1337/solved-conjectures/issues/1919#issuecomment-7985884413) announces a/n ≥ 1/10. Both are better than the second part here for r = 3, which needs a/n ≥ 4/15. For r ≥ 4 the four parts are new as far as we could find.",
+      "proof": "Take a random independent set I, and look at the vertices that can still be added to it. Two exact counts (`insert_sum` and `avoid_sum`) give the mean number of these vertices and the mean of the weighted number of independent sets among the available neighbours of such a vertex. The bound of Caro and Wei (`caro_wei`) finds a large independent set among the available vertices, and adding it to I gives `base_bound`. The available neighbours of a vertex contain no clique of size r − 1. So they have many independent sets, by a direct induction (`two_mul_card`) for the first part, and by the bound of Erdős and Szekeres (`erdos_szekeres`) for the fourth. The first part then follows with a tangent line (`quadratic`), and the fourth with the inequality of Jensen (`jensen_bound`). The second part is a computation from the first, and the third uses a bound of Fajtlowicz (`fajtlowicz`), which is also proved in the file.",
+      "covers": "related",
+      "missing": [
+        "The question of the problem, the size of R(3, k). The theorem improves no bound on R(3, k). Only the case r = 3 of the conjecture is known to have consequences for it, and for r = 3 the ranges of others are better.",
+        "The first half of Conjecture 4 for all graphs with no K_r. It stays open when a/n is below (r + 1)/(r(r + 2)).",
+        "The comparisons with other work and the example of the Paley graph on 13 vertices, which are in the submission."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos165.CliqueFreeAverage.indepSets",
+          "means": "`indepSets G` is the collection of all independent sets of G, that is, the sets of vertices with no two adjacent. The empty set is one of them."
+        },
+        {
+          "lean": "Erdos165.CliqueFreeAverage.meanSize",
+          "means": "`meanSize G lam` is the sum of lam^|I| · |I| divided by the sum of lam^|I|, both over the independent sets I of G. For lam = 1 it is the sum of the sizes divided by the number of independent sets."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The method. For graphs with no triangle, the note of 1337isnot1337 has the two counts and the step of adding a second independent set to the random one.",
+          "url": "https://github.com/1337isnot1337/solved-conjectures/pull/1934"
+        },
+        {
+          "for": "The conjecture, and the general bound that the second part is compared with, are of Davies, Jenssen, Perkins and Roberts.",
+          "url": "https://arxiv.org/pdf/1606.01043v2"
+        },
+        {
+          "for": "Counting independent sets in a clique-free neighbourhood through a Ramsey bound is a known step in work of Davies, Kang, Pirot and Sereni. We read about it in Section 2.2 of this paper of Dhawan.",
+          "url": "https://arxiv.org/abs/2403.03054"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos165.CliqueFreeAverage.max_vs_mean",
+          "statement": "@Erdos165.CliqueFreeAverage.max_vs_mean : ∀ {V : Type u} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V) (r : ℕ),\n  2 ≤ r →\n    G.CliqueFree r →\n      Erdos165.CliqueFreeAverage.meanSize G 1 +\n            2 * Erdos165.CliqueFreeAverage.meanSize G 1 ^ 2 /\n              (↑(Fintype.card V) + (↑r - 2) * Erdos165.CliqueFreeAverage.meanSize G 1) ≤\n          ↑G.indepNum ∧\n        ((↑r + 1) / (↑r * (↑r + 2)) * ↑(Fintype.card V) ≤ ↑G.indepNum →\n            (1 + 1 / ↑r) * Erdos165.CliqueFreeAverage.meanSize G 1 ≤ ↑G.indepNum) ∧\n          ((∀ (v : V), (G.neighborSet v).ncard ≤ r + 1) →\n              (1 + 1 / ↑r) * Erdos165.CliqueFreeAverage.meanSize G 1 ≤ ↑G.indepNum) ∧\n            ∀ (lam : ℝ),\n              0 < lam →\n                1 ≤\n                    lam * (↑(Fintype.card V) - Erdos165.CliqueFreeAverage.meanSize G lam) /\n                      Erdos165.CliqueFreeAverage.meanSize G lam ∧\n                  Erdos165.CliqueFreeAverage.meanSize G lam +\n                      Erdos165.CliqueFreeAverage.meanSize G lam / lam *\n                        (∏ j ∈ range (r - 2),\n                            (1 +\n                              Real.log\n                                  (lam * (↑(Fintype.card V) - Erdos165.CliqueFreeAverage.meanSize G lam) /\n                                    Erdos165.CliqueFreeAverage.meanSize G lam) /\n                                ((↑j + 1) * Real.log (1 + lam))))⁻¹ ≤\n                    ↑G.indepNum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "f72ebe6955cdd2c72a8dbb630d7aac42068e2b75ed04ffa49d1a17352a45b9b5",
+          "seconds": 480
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
     },
     {
       "path": "problems/Erdos167/FourColorableStability",
@@ -575,7 +699,7 @@
         "All the numbers are natural numbers. The bound is written with j added on the left side, so there is no subtraction in the statement.",
         "`completeBipartiteGraph (Fin 2) (Fin (t + 1))` is K_{2,t+1}."
       ],
-      "known": "[Chung and Graham](https://mathweb.ucsd.edu/~ronspubs/75_05_multicolor.pdf) proved the bound tk² + k + 2 in 1975, and the [survey of Radziszowski](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1) gives it as the general upper bound. [A public Lean proof](https://github.com/theslyprofessor/erdos558-k2t-lean4) of December 2026 has tk² + k + 1, which is the case j = 0. We read its description and did not compile it. For t = 1, where the graph is the cycle with four vertices, [a public proof](https://github.com/nik190799/math-proofs/blob/main/erdos-555/proof-quadrilaterals-even-two-thirds.md) gives a stronger bound for even k. For odd t ≥ 3 the theorem is new as far as we could find. It is a short consequence of known methods.",
+      "known": "[Chung and Graham](https://mathweb.ucsd.edu/~ronspubs/75_05_multicolor.pdf) proved the bound tk² + k + 2 in 1975, and the [survey of Radziszowski](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1) gives it as the general upper bound. [A public Lean proof](https://github.com/theslyprofessor/erdos558-k2t-lean4) of December 2026 has tk² + k + 1, which is the case j = 0. We read its description and did not compile it. For t = 1, where the graph is the cycle with four vertices, [a public proof](https://github.com/nik190799/math-proofs/blob/main/erdos-555/proof-quadrilaterals-even-two-thirds.md) gives a stronger bound for even k ≥ 404. For odd t ≥ 3 the theorem is new as far as we could find. It is a short consequence of known methods.",
       "proof": "Suppose that there is a colouring without such a copy. Then in every colour two vertices have at most t common neighbours, and some colour has degrees whose sum of tk + 1 − d(v) is at most j(tk+1) (`even_colours`). In that colour, a vertex of odd degree has a neighbour with fewer than t common neighbours with it (`two_path_lt`), because a graph with all degrees t odd has an even number of vertices (`even_sum`). Adding this over the vertices of degree at least tk + 1 gives many vertices of low degree (`step_two`). Counting the pairs of the other vertices with their common neighbours shows that there are few (`step_three`). The two do not fit together (`extremal`).",
       "covers": "part",
       "missing": [
