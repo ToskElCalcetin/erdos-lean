@@ -21,7 +21,7 @@ K_{2,t+1} is the graph in which two vertices are both joined to t+1 other vertic
 
 ## What was known before
 
-[Chung and Graham](https://mathweb.ucsd.edu/~ronspubs/75_05_multicolor.pdf) proved the bound tk² + k + 2 in 1975, and the [survey of Radziszowski](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1) gives it as the general upper bound. [A public Lean proof](https://github.com/theslyprofessor/erdos558-k2t-lean4) of December 2026 has tk² + k + 1, which is the case j = 0. We read its description and did not compile it. For t = 1, where the graph is the cycle with four vertices, [a public proof](https://github.com/nik190799/math-proofs/blob/main/erdos-555/proof-quadrilaterals-even-two-thirds.md) gives a stronger bound for even k. For odd t ≥ 3 the theorem is new as far as we could find. It is a short consequence of known methods.
+[Chung and Graham](https://mathweb.ucsd.edu/~ronspubs/75_05_multicolor.pdf) proved the bound tk² + k + 2 in 1975, and the [survey of Radziszowski](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1) gives it as the general upper bound. [A public Lean proof](https://github.com/theslyprofessor/erdos558-k2t-lean4) of December 2026 has tk² + k + 1, which is the case j = 0. We read its description and did not compile it. For t = 1, where the graph is the cycle with four vertices, [a public proof](https://github.com/nik190799/math-proofs/blob/main/erdos-555/proof-quadrilaterals-even-two-thirds.md) gives a stronger bound for even k ≥ 404. For odd t ≥ 3 the theorem is new as far as we could find. It is a short consequence of known methods.
 
 ## In Lean
 
