@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 38 results on 21 problems. 24 cover a part of a problem, 1 answers a whole problem, and 13 are about related questions and decide no part of their problems.
+Now there are 39 results on 22 problems. 25 cover a part of a problem, 1 answers a whole problem, and 13 are about related questions and decide no part of their problems.
 
 ## Before you trust this
 
@@ -24,6 +24,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | [151](problems/Erdos151/README.md), clique transversals | In every claw-free graph with n vertices, some set of at most 3n/5 vertices meets every maximal clique with at least two vertices, and 3n/5 is sharp. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos151/ClawFreeGraphs/README.md), [Lean](problems/Erdos151/ClawFreeGraphs/Main.lean) |
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ(G) ≤ 2ν(G) − c(ν(G) − κ(G)) whenever χ(G) ≤ 4, given a theorem from a PhD thesis. | No, a part of it | [Szestopalow, Matchings and Covers in Hypergraphs, PhD thesis, University of Waterloo (2016)](https://uwspace.uwaterloo.ca/handle/10012/10497), not in a journal | [page](problems/Erdos167/FourColorableStability/README.md), [Lean](problems/Erdos167/FourColorableStability/Main.lean) |
 | [167](problems/Erdos167/README.md), triangles in graphs | One constant c > 0 gives τ_w ≤ 2ν_w − c(ν_w − κ_w) for every weighted graph with χ ≤ 4, from a theorem about 3-partite hypergraphs. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos167/WeightedFourColorableStability/README.md), [Lean](problems/Erdos167/WeightedFourColorableStability/Main.lean) |
+| [558](problems/Erdos558/README.md), complete bipartite Ramsey numbers | For odd t and even k ≥ tj² + 2j + 1 with j ≥ 1, the k-colour Ramsey number of K_{2,t+1} is at most tk² + k + 1 − j. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos558/EvenColours/README.md), [Lean](problems/Erdos558/EvenColours/Main.lean) |
 | [567](problems/Erdos567/README.md), Ramsey numbers of graphs | If F has m edges, no isolated vertices, and e edges left after deleting s vertices and an independent set, then r(H₅, F) ≤ C(m + s^{5/2} + e^{5/4}). | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos567/FewEdgesOutside/README.md), [Lean](problems/Erdos567/FewEdgesOutside/Main.lean) |
 | [579](problems/Erdos579/README.md), Ramsey-Turán theory | The statement of Erdős Problem 579 is false, because dense graphs without K_{2,2,2} can have only small independent sets. | **Yes** | Nothing beyond Mathlib | [page](problems/Erdos579/OctahedronFree/README.md), [Lean](problems/Erdos579/OctahedronFree/Main.lean) |
 | [580](problems/Erdos580/README.md), Trees in dense graphs | If n ≥ Ca, any 2a − 1 vertices of degree at least ⌊n/2⌋ − 1 force every tree on at most n/2 vertices with a colour class of size a, and 2a − 2 are not enough. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos580/SmallColourClass/README.md), [Lean](problems/Erdos580/SmallColourClass/Main.lean) |

@@ -566,6 +566,65 @@
       "submission": "vdvuj3"
     },
     {
+      "path": "problems/Erdos558/EvenColours",
+      "problem": 558,
+      "name": "EvenColours",
+      "title": "For odd t and even k ≥ tj² + 2j + 1 with j ≥ 1, the k-colour Ramsey number of K_{2,t+1} is at most tk² + k + 1 − j",
+      "says": "K_{2,t+1} is the graph in which two vertices are both joined to t+1 other vertices, and there are no other edges. The k-colour Ramsey number of a graph is the least N such that, however the edges of the complete graph on N vertices are coloured with k colours, some colour contains a copy of the graph. Let t be odd, let k be even, and let j ≥ 1 be a whole number with tj² + 2j + 1 ≤ k. Then the k-colour Ramsey number of K_{2,t+1} is at most tk² + k + 1 − j.",
+      "reading": [
+        "All the numbers are natural numbers. The bound is written with j added on the left side, so there is no subtraction in the statement.",
+        "`completeBipartiteGraph (Fin 2) (Fin (t + 1))` is K_{2,t+1}."
+      ],
+      "known": "[Chung and Graham](https://mathweb.ucsd.edu/~ronspubs/75_05_multicolor.pdf) proved the bound tk² + k + 2 in 1975, and the [survey of Radziszowski](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1) gives it as the general upper bound. [A public Lean proof](https://github.com/theslyprofessor/erdos558-k2t-lean4) of December 2026 has tk² + k + 1, which is the case j = 0. We read its description and did not compile it. For t = 1, where the graph is the cycle with four vertices, [a public proof](https://github.com/nik190799/math-proofs/blob/main/erdos-555/proof-quadrilaterals-even-two-thirds.md) gives a stronger bound for even k. For odd t ≥ 3 the theorem is new as far as we could find. It is a short consequence of known methods.",
+      "proof": "Suppose that there is a colouring without such a copy. Then in every colour two vertices have at most t common neighbours, and some colour has degrees whose sum of tk + 1 − d(v) is at most j(tk+1) (`even_colours`). In that colour, a vertex of odd degree has a neighbour with fewer than t common neighbours with it (`two_path_lt`), because a graph with all degrees t odd has an even number of vertices (`even_sum`). Adding this over the vertices of degree at least tk + 1 gives many vertices of low degree (`step_two`). Counting the pairs of the other vertices with their common neighbours shows that there are few (`step_three`). The two do not fit together (`extremal`).",
+      "covers": "part",
+      "missing": [
+        "The value of the Ramsey number, which is what the problem asks. The theorem is an upper bound in the case s = 2.",
+        "Any lower bound, and any bound for t even or for an odd number of colours."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos558.EvenColours.colourGraph",
+          "means": "`colourGraph c i` is the graph of the edges that have colour i in the colouring c of the complete graph on N vertices. Two vertices are joined when they are different and their pair has colour i."
+        },
+        {
+          "lean": "Erdos558.EvenColours.ramseyNumber",
+          "means": "`ramseyNumber k H` is the least N such that every colouring of the edges of the complete graph on N vertices with k colours has a copy of H in one colour. Lean gives 0 when no such N exists. That does not happen here, because the proof shows that the bound itself is such an N."
+        }
+      ],
+      "credits": [
+        {
+          "for": "Counting tk + 1 − d(v) over the neighbours of a vertex is, for t = 1, in Ma and Yang.",
+          "url": "https://arxiv.org/abs/2107.11601"
+        },
+        {
+          "for": "The parity step is, for t = 1 and j = 1, in Firke, Kosek, Nash and Williford.",
+          "url": "https://arxiv.org/abs/1201.4912"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos558.EvenColours.even_colours",
+          "statement": "Erdos558.EvenColours.even_colours : ∀ (t k j : ℕ),\n  Odd t →\n    Even k →\n      1 ≤ j →\n        t * j ^ 2 + 2 * j + 1 ≤ k →\n          Erdos558.EvenColours.ramseyNumber k (completeBipartiteGraph (Fin 2) (Fin (t + 1))) + j ≤ t * k ^ 2 + k + 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "bb39bcfce7986d4d2456226073a4973ccd4b30e3129aae6fc51956acb4e0b25d",
+          "seconds": 140
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-25",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos567/FewEdgesOutside",
       "problem": 567,
       "name": "FewEdgesOutside",

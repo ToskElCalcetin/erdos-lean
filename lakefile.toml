@@ -15,6 +15,7 @@ globs = [
   "Erdos151.ClawFreeGraphs.+",
   "Erdos167.FourColorableStability.+",
   "Erdos167.WeightedFourColorableStability.+",
+  "Erdos558.EvenColours.+",
   "Erdos567.FewEdgesOutside.+",
   "Erdos579.OctahedronFree.+",
   "Erdos580.SmallColourClass.+",
