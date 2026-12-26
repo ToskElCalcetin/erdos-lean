@@ -1,0 +1,5 @@
+{
+  "topic": "edge-disjoint triangles",
+  "question": "Is it true that for every c > 0 there is a number f(c) such that every graph with n vertices and at least ⌊n²/4⌋ + k edges, where k < cn, has at least k − f(c) triangles with no common edge?",
+  "open": "Nothing. Győri proved in 1988 that the answer is yes."
+}
