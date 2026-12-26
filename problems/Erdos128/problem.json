@@ -1,0 +1,5 @@
+{
+  "topic": "sparse halves",
+  "question": "Let G be a graph with n vertices such that every set of at least n/2 vertices, rounded down, contains more than n²/50 edges. Must G contain a triangle?",
+  "open": "The question is open. The best published bound that we opened is that of [Razborov](https://arxiv.org/abs/2104.09406), who proved that every triangle-free graph has a half with at most 27n²/1024 edges. The conjecture asks for n²/50."
+}
