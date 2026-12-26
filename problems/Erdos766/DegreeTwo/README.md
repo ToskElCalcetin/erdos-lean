@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Solves problem 766? | No, a part of it |
+| Solves problem 766? | No. It is about a related question and decides no part of the problem |
 | What it takes for granted | [Füredi (1996), in the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167) |
 | Theorem in Lean | `Erdos766.DegreeTwo.main_theorem` in [Main.lean](Main.lean) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound`, the usual ones of Lean and Mathlib |
