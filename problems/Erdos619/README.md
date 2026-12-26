@@ -12,7 +12,7 @@ This result is about a related question. It decides no part of the problem.
 
 | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|
-| A connected triangle-free graph with n vertices and k ≥ 2 colors can be made of diameter 4, still triangle-free, by adding fewer than (1 − 1/k)n edges. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](DiameterFour/README.md), [Lean](DiameterFour/Main.lean) |
+| A connected triangle-free graph with n vertices and k ≥ 2 colors can be made of diameter at most 4, still triangle-free, by adding fewer than (1 − 1/k)n edges. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](DiameterFour/README.md), [Lean](DiameterFour/Main.lean) |
 
 The page of each result lists what it does not prove.
 
