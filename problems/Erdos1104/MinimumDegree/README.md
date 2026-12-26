@@ -13,7 +13,7 @@
 | Checked by Lean | 25 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 289 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [m9xk42](https://erdosproblemaday.com/submission/m9xk42) |
 
 ## In words
 
@@ -80,6 +80,8 @@ The lemma `glue_exists` is Hajnal's construction with a general triangle-free gr
 
 - The construction in the lemma `glue_exists` is Hajnal's. He used it with a Kneser graph. We read it in Łuczak and Thomassé. See https://arxiv.org/abs/1007.1670
 - The question of how the largest chromatic number depends on n and d is Problem 1.7 of Cames van Batenburg, de Joannis de Verclos, Kang and Pirot. See https://arxiv.org/abs/1808.02512
+- Replacing the core of Hajnal's construction by a graph that maps to it, has the same chromatic number and has no short cycles is known. It is in Section 8 of Łuczak and Thomassé, and in Theorem 12 and Definition 13 of Allen, Böttcher, Griffiths, Kohayakawa and Morris. See https://arxiv.org/abs/1108.1746
+- Mohar and Wu bound the size of such a graph and apply it to Kneser graphs, in Theorem 13 and Corollary 17. The lemma `pair_not_colorable` is another proof of a step of this kind. See https://arxiv.org/abs/1808.01605
 
 ## How to check it
 
