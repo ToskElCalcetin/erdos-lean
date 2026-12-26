@@ -8,11 +8,11 @@ Let T_2, …, T_k be trees, where T_i has i vertices. Can the edges of the compl
 
 ## What is proved here
 
-This result proves a part of the problem. It does not answer the whole question.
+This result is about a related question. It decides no part of the problem.
 
 | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|
-| A graph of chromatic number at least k with no clique above (2 − 2/√3)k contains edge-disjoint copies of any trees T_2, …, T_k, where T_i has i vertices. | No, a part of it | Nothing beyond Mathlib | [page](SmallClique/README.md), [Lean](SmallClique/Main.lean) |
+| A graph of chromatic number at least k with no clique above (2 − 2/√3)k contains edge-disjoint copies of any trees T_2, …, T_k, where T_i has i vertices. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](SmallClique/README.md), [Lean](SmallClique/Main.lean) |
 
 The page of each result lists what it does not prove.
 
