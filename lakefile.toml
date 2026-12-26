@@ -38,6 +38,7 @@ globs = [
   "Erdos766.EightVertices.+",
   "Erdos766.DegreeTwo.+",
   "Erdos778.CliqueGameLargeCliqueNumber.+",
+  "Erdos811.LongCycle.+",
   "Erdos837.MixedJumps.+",
   "Erdos902.TripleExcess.+",
   "Erdos917.FourBelowFive.+",

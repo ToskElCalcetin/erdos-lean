@@ -2698,6 +2698,68 @@
       "submission": "bx9bt3"
     },
     {
+      "path": "problems/Erdos811/LongCycle",
+      "problem": 811,
+      "name": "LongCycle",
+      "title": "A long cycle with all colours different appears in every balanced colouring that has at least three more colours than the cycle has edges",
+      "says": "Colour every edge of the complete graph on n vertices with one of m colours. The colouring is balanced if every vertex has the same number t of edges of each colour, so n = mt + 1. A copy of a graph in it is rainbow if its edges all have different colours. The first part says that if k ≥ 1200, m ≥ k + 3 and t ≥ m²k², every balanced colouring with m colours contains a rainbow cycle of length k. The second part is about a finite graph H that has exactly one cycle, of length at least 1200, and at least 3 edges that are not on the cycle. Let m be the number of edges of H. Then every balanced colouring with m colours of a large enough complete graph contains a rainbow copy of H.",
+      "reading": [
+        "`c : Sym2 (Fin n) → Fin m` gives a colour to every unordered pair of the n vertices. It also gives a colour to the pairs {v, v}, which are not edges. The definitions never look at those colours.",
+        "`H.edgeSet.ncard` is the number of edges of H.",
+        "`p` is the cycle of H, and `p.length` is its length. The last condition of the second part says that every cycle of H uses only edges of p, so H has no other cycle.",
+        "In `(n - 1) / H.edgeSet.ncard` the division is of natural numbers. It is exact, because n leaves remainder 1 when divided by the number of edges."
+      ],
+      "known": "[6l5uar](https://github.com/6l5uar/erdos-811/blob/main/paper/erdos811.tex) proved the first part for m ≥ 2k − 6 and every k ≥ 7, and for about m ≥ 1.385k when k is large, and asked if 1.385 can go down toward 1. The first part here answers yes. The step from the cycle to the graph H is also in that paper. For cycles of length 6 and exactly 6 colours there are proofs by [Fraser](https://github.com/samsonmaximus/c6-proof) and by [OurGoldbachProofs](https://github.com/OurGoldbachProofs/erdos-811-rainbow-cycle). The two parts are new as far as we could find.",
+      "proof": "For a word w of colours, `W c t u w y` is the number of walks from y to u with the colours of w, divided by t to the length of w. The lemma `W_bad` bounds the walks that repeat a vertex, so `cycle_of_W` gets a rainbow cycle from a word of k different colours with enough closed walks. The main tool is `pool`. It goes through p new colours, chosen one by one, and adds up the words that skip exactly 1 or exactly 2 of them. The next colour is always one with few collisions, and the sum of all the colour matrices shows that such a colour exists. The results are `pool_two` and `pool_one`. In `few_colors`, for k + 3 ≤ m ≤ 2k − 3, one end of the cycle skips 2 colours and the other skips 1, and `overlap` shows that both ends meet. The case m ≥ 2k − 2 is `many_colors`, a direct count with three free colours. The lemma `extend` adds the other vertices of H one by one.",
+      "covers": "part",
+      "missing": [
+        "The question of the problem, which asks for all graphs with this property. The theorem gives it for graphs with one long cycle and at least 3 other edges.",
+        "Graphs with one long cycle and 0, 1 or 2 other edges.",
+        "Cycles shorter than 1200. The number 1200 was not optimised."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos811.LongCycle.BalancedColouring",
+          "means": "`BalancedColouring c t` says that for every vertex v and every colour a there are exactly t vertices w, different from v, such that the edge vw has colour a."
+        },
+        {
+          "lean": "Erdos811.LongCycle.RainbowCopy",
+          "means": "`RainbowCopy H c` says that the vertices of H can be placed on different vertices of the complete graph in such a way that different edges of H get different colours."
+        },
+        {
+          "lean": "Erdos811.LongCycle.RainbowProperty",
+          "means": "`RainbowProperty H` is the property of the problem. Let m be the number of edges of H. For all large n that leave remainder 1 when divided by m, every balanced colouring with m colours of the complete graph on n vertices contains a rainbow copy of H."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question if the slope 1.385 can go down toward 1, the use of the colour matrices divided by t, and the lemma that adds vertices of degree at most 1 are in Paper I of 6l5uar. The range m ≥ 2k − 2 of the first part is also proved there, in another way. The proofs in this file were written for this result.",
+          "url": "https://github.com/6l5uar/erdos-811/blob/main/paper/erdos811.tex"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos811.LongCycle.long_cycle",
+          "statement": "Erdos811.LongCycle.long_cycle : (∀ (k m t : ℕ),\n    1200 ≤ k →\n      k + 3 ≤ m →\n        m ^ 2 * k ^ 2 ≤ t →\n          ∀ (c : Sym2 (Fin (m * t + 1)) → Fin m),\n            Erdos811.LongCycle.BalancedColouring c t → Erdos811.LongCycle.RainbowCopy (SimpleGraph.cycleGraph k) c) ∧\n  ∀ (W : Type u) [Finite W] (H : SimpleGraph W) (v : W) (p : H.Walk v v),\n    p.IsCycle →\n      1200 ≤ p.length →\n        p.length + 3 ≤ H.edgeSet.ncard →\n          (∀ (w : W) (q : H.Walk w w), q.IsCycle → ∀ e ∈ q.edges, e ∈ p.edges) → Erdos811.LongCycle.RainbowProperty H",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "7191b59e974f911800e94a82317fab335e016d2487c0e74cb21cb47cc508e6a5",
+          "seconds": 254
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-25",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos837/MixedJumps",
       "problem": 837,
       "name": "MixedJumps",
@@ -3289,6 +3351,14 @@
         {
           "for": "The question of how the largest chromatic number depends on n and d is Problem 1.7 of Cames van Batenburg, de Joannis de Verclos, Kang and Pirot.",
           "url": "https://arxiv.org/abs/1808.02512"
+        },
+        {
+          "for": "Replacing the core of Hajnal's construction by a graph that maps to it, has the same chromatic number and has no short cycles is known. It is in Section 8 of Łuczak and Thomassé, and in Theorem 12 and Definition 13 of Allen, Böttcher, Griffiths, Kohayakawa and Morris.",
+          "url": "https://arxiv.org/abs/1108.1746"
+        },
+        {
+          "for": "Mohar and Wu bound the size of such a graph and apply it to Kneser graphs, in Theorem 13 and Corollary 17. The lemma `pair_not_colorable` is another proof of a step of this kind.",
+          "url": "https://arxiv.org/abs/1808.01605"
         }
       ],
       "borrowed": [],
@@ -3310,7 +3380,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-25",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "m9xk42"
     },
     {
       "path": "problems/Erdos1178/FixedSizeDensity",
