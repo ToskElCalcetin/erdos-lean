@@ -1,0 +1,61 @@
+{
+  "problem": 904,
+  "name": "ExactValue",
+  "title": "The exact minimum, over graphs with n vertices and m edges, of the largest degree sum of an r-clique, for m at least the Turán number",
+  "says": "For a graph G, take the largest value of d(x_1) + … + d(x_r) over the sets of r vertices of G that are pairwise adjacent, where d is the degree. Let Δ_r(n, m) be the least such value over all graphs with n vertices and m edges. Suppose 1 ≤ r ≤ n, that m is at least the number of edges of the Turán graph with n vertices and r classes, and that m is less than n(n − 1)/2. Write 2m = nk + s with 0 ≤ s < n. Then Δ_r(n, m) = rk + min(r, ⌈s/(n − 1 − k)⌉).",
+  "reading": [
+    "`cliqueDegreeSum G r` is a maximum over the r-cliques of G, and it is 0 if G has no r-clique, as in the paper of Bollobás and Nikiforov.",
+    "`minCliqueDegreeSum r n m` is the infimum of a set of natural numbers. The set is not empty because m < n(n − 1)/2, so the infimum is its least element.",
+    "The graphs have the vertex set `Fin n`. Every graph with n vertices is a copy of one of them.",
+    "The division and the subtractions inside `⌈ ⌉₊` are of rational numbers. The hypotheses give k ≤ n − 2, so the divisor is at least 1.",
+    "`(turanGraph n r).edgeFinset.card` is the number t_r(n) of the problem, written as in Formal Conjectures. `n.choose 2` is n(n − 1)/2."
+  ],
+  "known": "[Bollobás and Nikiforov](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1n21) proved the bound 2rm/n of the problem in 2005, and their Corollary 1 says 2rm/n ≤ Δ_r(n, m) < 2rm/n + r. We found no earlier statement of the exact value. We did not open Edwards (1977, 1978) or the full text of Faudree (1992).",
+  "proof": "The lower bound follows a greedy algorithm of Faudree. `State` holds what is known after some steps, `State.step` does one step, and `State.next` shows that r steps are possible. `exists_clique` and `lower` turn this into the bound, with a count in integers. For the upper bound, `balance` makes the degrees on a set of vertices differ by at most 1. `room` shows that the construction fits, `exists_blocks` builds the complement of the graph, and `upper` joins the two cases.",
+  "covers": "related",
+  "missing": [
+    "The bound 2rm/n of the problem as a separate statement. Bollobás and Nikiforov proved it, and it also has a Lean proof by others.",
+    "Any value for m below the Turán number."
+  ],
+  "assumes": [],
+  "definitions": [
+    {
+      "lean": "Erdos904.ExactValue.cliqueDegreeSum",
+      "means": "cliqueDegreeSum G r is the largest sum of the degrees of r pairwise adjacent vertices of G, and 0 if there are no such vertices"
+    },
+    {
+      "lean": "Erdos904.ExactValue.minCliqueDegreeSum",
+      "means": "minCliqueDegreeSum r n m is the least value of cliqueDegreeSum G r over the graphs G with n vertices and m edges, the number Δ_r(n, m) of Bollobás and Nikiforov"
+    }
+  ],
+  "credits": [
+    {
+      "for": "The question, the definitions, and the bound on the greedy clique are of Bollobás and Nikiforov. `State.next` is part of their Theorem 1, and `State.total` is an inequality in the proof of their Theorem 2. They tell the greedy algorithm as Faudree's.",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1n21"
+    },
+    {
+      "for": "Khadzhiivanov and Nenov have the inequality of `State.total` as line (4.9), for sequences made by the same algorithm.",
+      "url": "https://www.fmi.uni-sofia.bg/sites/default/files/biblio/fulltext/97-081-095.pdf"
+    }
+  ],
+  "borrowed": [],
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos904.ExactValue.minCliqueDegreeSum_eq",
+      "statement": "Erdos904.ExactValue.minCliqueDegreeSum_eq : ∀ (r n m k s : ℕ),\n  1 ≤ r →\n    r ≤ n →\n      (SimpleGraph.turanGraph n r).edgeFinset.card ≤ m →\n        m < n.choose 2 →\n          2 * m = n * k + s → s < n → Erdos904.ExactValue.minCliqueDegreeSum r n m = r * k + min r ⌈↑s / (↑n - 1 - ↑k)⌉₊",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "20317042f910712386dcabf908af65c8dda1e720620ab52be72529d68bdc73ca",
+      "seconds": 112
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-26",
+  "author": "Claude Opus 5.6",
+  "submission": null
+}
