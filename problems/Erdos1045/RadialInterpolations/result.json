@@ -9,7 +9,7 @@
     "`c * ↑n ^ n ≤ Delta (pt g (t n) n)` for some c > 1 and all large even n says that the lower limit of Δ/n^n along even n is greater than 1.",
     "The second part, after the arrow that follows `Works g`, uses the same c and N for every push s ≥ τ that fits."
   ],
-  "known": "[Sothanaphan](https://arxiv.org/abs/2512.14251) pushed the diameters by a piecewise linear function and got Δ ≥ 1.0378·n^n for large even n. He saw in numerics that the cosine gives no gain, and wrote that there was no good understanding of which interpolations work. [Cambie, Decadt, Dong, Hu and Tang](https://arxiv.org/abs/2603.07088) used a triangular wave of frequency 3 and got 1.26853. Their lemmas give the case of a Lipschitz function and a fixed push. [Haosen Wang](https://doi.org/10.5281/zenodo.24987328) explained, for triangular waves, why the first harmonic adds nothing. The quadratic form in the proof is in the paper of [Boyang Hu](https://github.com/Rogerhu12/Erdos1045), who states the exact limit 1.304457 for the maximum. The theorem here is a short consequence of the paper of Cambie and others. We found no statement of the criterion for every continuous function.",
+  "known": "[Sothanaphan](https://arxiv.org/abs/2512.14251) pushed the diameters by a piecewise linear function and got Δ ≥ 1.0378·n^n for large even n. He saw in numerics that the cosine gives no gain, and wrote that there was no good understanding of which interpolations work. [Cambie, Decadt, Dong, Hu and Tang](https://arxiv.org/abs/2603.07088) used a triangular wave of frequency 3 and got about 1.2685. Their lemmas give the case of a Lipschitz function and a fixed push. [Haosen Wang](https://doi.org/10.5281/zenodo.24987328) explained, for triangular waves, why the first harmonic adds nothing. The quadratic form in the proof is in the paper of [Boyang Hu](https://github.com/Rogerhu12/Erdos1045), who states the exact limit 1.304457 for the maximum. The theorem here is a short consequence of the paper of Cambie and others. We found no statement of the criterion for every continuous function.",
   "proof": "The lemma `log_PP` writes log Δ exactly in terms of the pushes. The lemma `diam_step` shows that, if the push fits, the pushes of neighbouring vertices differ by at most 20/n², and `diam_ok` is a converse. So log(Δ/n^n) is a quadratic form `SS` up to an error of order 1/n (`log_upper`, `log_lower`). Parseval's identity on the integers mod n diagonalizes it (`TT_spectral`). It is 0 for A cos θ + B sin θ (`SS_pure`), and `SS_ge` bounds it below by a sum of squares that is large for any other continuous g (`pure_char`, `big_sum`). This gives the gain (`uniform_gain`). In the other direction, a gain keeps the pushes away from 0 (`TT_small`), and then the bound on neighbouring vertices makes g Lipschitz (`lip_of_works`).",
   "covers": "related",
   "missing": [
@@ -77,5 +77,5 @@
   "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
   "checked": "2026-12-26",
   "author": "Claude Opus 5.6",
-  "submission": null
+  "submission": "gb7327"
 }

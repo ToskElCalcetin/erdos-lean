@@ -13,7 +13,7 @@
 | Checked by Lean | 26 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 166 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [gb7327](https://erdosproblemaday.com/submission/gb7327) |
 
 ## In words
 
@@ -21,7 +21,7 @@ Take a regular polygon with an even number n of vertices on the unit circle, and
 
 ## What was known before
 
-[Sothanaphan](https://arxiv.org/abs/2512.14251) pushed the diameters by a piecewise linear function and got Δ ≥ 1.0378·n^n for large even n. He saw in numerics that the cosine gives no gain, and wrote that there was no good understanding of which interpolations work. [Cambie, Decadt, Dong, Hu and Tang](https://arxiv.org/abs/2603.07088) used a triangular wave of frequency 3 and got 1.26853. Their lemmas give the case of a Lipschitz function and a fixed push. [Haosen Wang](https://doi.org/10.5281/zenodo.24987328) explained, for triangular waves, why the first harmonic adds nothing. The quadratic form in the proof is in the paper of [Boyang Hu](https://github.com/Rogerhu12/Erdos1045), who states the exact limit 1.304457 for the maximum. The theorem here is a short consequence of the paper of Cambie and others. We found no statement of the criterion for every continuous function.
+[Sothanaphan](https://arxiv.org/abs/2512.14251) pushed the diameters by a piecewise linear function and got Δ ≥ 1.0378·n^n for large even n. He saw in numerics that the cosine gives no gain, and wrote that there was no good understanding of which interpolations work. [Cambie, Decadt, Dong, Hu and Tang](https://arxiv.org/abs/2603.07088) used a triangular wave of frequency 3 and got about 1.2685. Their lemmas give the case of a Lipschitz function and a fixed push. [Haosen Wang](https://doi.org/10.5281/zenodo.24987328) explained, for triangular waves, why the first harmonic adds nothing. The quadratic form in the proof is in the paper of [Boyang Hu](https://github.com/Rogerhu12/Erdos1045), who states the exact limit 1.304457 for the maximum. The theorem here is a short consequence of the paper of Cambie and others. We found no statement of the criterion for every continuous function.
 
 ## In Lean
 
