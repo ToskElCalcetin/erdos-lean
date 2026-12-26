@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Solves problem 103? | No, a part of it |
+| Solves problem 103? | No. It is about a related question and decides no part of the problem |
 | What it takes for granted | [Cheng, Dey and Shewchuk (2013)](https://www.cs.purdue.edu/homes/tamaldey/book/Delmesh/chapter2-old.pdf), [Barbier (1860), as stated by González Merino (2023)](https://arxiv.org/abs/2309.07772), [Osserman (1978)](https://sites.math.washington.edu/~toro/Courses/20-21/MSF/osserman.pdf) |
 | Theorem in Lean | `Erdos103.DiameterLowerBound.diameter_lower_bound` in [Main.lean](Main.lean) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound`, the usual ones of Lean and Mathlib |
