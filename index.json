@@ -1015,7 +1015,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "uhxfbv"
     },
     {
       "path": "problems/Erdos558/EvenColours",
@@ -2573,7 +2573,7 @@
       "path": "problems/Erdos619/DiameterFour",
       "problem": 619,
       "name": "DiameterFour",
-      "title": "A connected triangle-free graph with n vertices and k ≥ 2 colors can be made of diameter 4, still triangle-free, by adding fewer than (1 − 1/k)n edges",
+      "title": "A connected triangle-free graph with n vertices and k ≥ 2 colors can be made of diameter at most 4, still triangle-free, by adding fewer than (1 − 1/k)n edges",
       "says": "Take a connected graph G with n vertices and no triangle. Add edges to G, on the same vertices, so that the new graph has no triangle and any two vertices are joined by a path of at most 4 edges. Let h be the smallest number of new edges that is enough. The theorem has three parts. First, such a new graph exists, and one with exactly h new edges exists. Second, suppose k ≥ 2 and G has a proper coloring with k colors. Then h < (1 − 1/k)n, and if n ≥ 2 the sharper bound h ≤ n − ⌈n/k⌉ − 1 holds, where ⌈n/k⌉ is n/k rounded up. Third, with no condition on colors, h ≤ n + 1 − 2√n.",
       "reading": [
         "`minNewEdges 4 G` is the number h.",
@@ -2643,7 +2643,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "7z4b7q"
     },
     {
       "path": "problems/Erdos667/LogarithmicWindow",
@@ -2825,6 +2825,146 @@
       "checked": "2026-12-23",
       "author": "Claude Opus 5.6",
       "submission": "tdxqe9"
+    },
+    {
+      "path": "problems/Erdos753/ExactOrder",
+      "problem": 753,
+      "name": "ExactOrder",
+      "title": "The least sum of the list chromatic numbers of a graph with n vertices and of its complement is between 2√n and 512√n",
+      "says": "The list chromatic number of a graph is the least k such that, however each vertex is given a list of k colours, the graph has a proper colouring that takes the colour of each vertex from its list. For every n ≥ 1 there is a graph G with n vertices for which the list chromatic numbers of G and of its complement add up to at most 512√n. For every graph G with n vertices they add up to at least 2√n.",
+      "reading": [
+        "`Gᶜ` is the complement of G, and `√n` is the real square root of n. The list chromatic numbers are natural numbers, and they are added as real numbers.",
+        "The graphs have the vertex set `Fin n`. Every graph with n vertices is a copy of one of them.",
+        "`IsKChoosable G k` speaks of lists with exactly k colours, and the colours are natural numbers.",
+        "`listChromaticNumber G` is the infimum of a set of natural numbers. For a finite graph the set is not empty, which is `isKChoosable_card`, so the infimum is its least element."
+      ],
+      "known": "[Alon](https://web.math.princeton.edu/~nalon/PDFS/choice.pdf) proved in 1992 that some graph with n vertices has a sum of at most a constant times √(n log n), and this answered the problem. The lower bound is the argument of Nordhaus and Gaddum. We found no earlier statement of an upper bound of order √n. We did not open Erdős, Rubin and Taylor (1979) or Dantas, Gravier and Maffray (2004).",
+      "proof": "The file proves the same for the ways to split the edges of the complete graph into k graphs, in `exists_decomposition` and `le_sum_of_isDecomposition`, and the theorem is the case k = 2. `exists_split` is Alon's random split of the colours between two groups of lists, with its error written out. `double` takes two copies of the k graphs and puts all the edges between the copies in one of them. `one_round` does this once for each of the k graphs, and `build` repeats the round. `size_cond` shows that the errors are small enough.",
+      "covers": "related",
+      "missing": [
+        "The best constant. It is between 2 and 512.",
+        "The answer to the problem as a separate statement. Alon proved it, and it also has a Lean proof by others."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos753.ExactOrder.IsKChoosable",
+          "means": "IsKChoosable G k says that, for every assignment of a list of k colours to each vertex of G, there is a proper colouring of G in which every vertex has a colour of its list"
+        },
+        {
+          "lean": "Erdos753.ExactOrder.listChromaticNumber",
+          "means": "listChromaticNumber G is the least k for which G is k-choosable, the number χ_L(G) of the problem"
+        }
+      ],
+      "credits": [
+        {
+          "for": "The random split of the colours between two halves of a graph, and its repetition with a total loss of a constant factor, are in Case 2 of Alon's Proposition 2.1. The bound √(n log n) is his Corollary 1.2.",
+          "url": "https://web.math.princeton.edu/~nalon/PDFS/choice.pdf"
+        },
+        {
+          "for": "Füredi, Kostochka, Škrekovski, Stiebitz and West define the least sum over the decompositions into k graphs, and give the lower bound for the chromatic number, extending the argument of Nordhaus and Gaddum.",
+          "url": "https://kostochk.web.illinois.edu/docs/2008/jgt05fssw.pdf"
+        }
+      ],
+      "borrowed": [
+        {
+          "lean": "Erdos753.ExactOrder.IsKChoosable",
+          "from": "Formal Conjectures, file FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean",
+          "notice": "Copyright 2026 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean"
+        },
+        {
+          "lean": "Erdos753.ExactOrder.listChromaticNumber",
+          "from": "Formal Conjectures, file FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean",
+          "notice": "Copyright 2026 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean"
+        }
+      ],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos753.ExactOrder.listChromaticNumber_add_compl",
+          "statement": "Erdos753.ExactOrder.listChromaticNumber_add_compl : ∀ (n : ℕ),\n  1 ≤ n →\n    (∃ G, ↑(Erdos753.ExactOrder.listChromaticNumber G) + ↑(Erdos753.ExactOrder.listChromaticNumber Gᶜ) ≤ 512 * √↑n) ∧\n      ∀ (G : SimpleGraph (Fin n)),\n        2 * √↑n ≤ ↑(Erdos753.ExactOrder.listChromaticNumber G) + ↑(Erdos753.ExactOrder.listChromaticNumber Gᶜ)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "c4f7f677c52293755d0713ff8877a352135652264b92a5504e8e9843caf57f69",
+          "seconds": 151
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
+      "path": "problems/Erdos760/CochromaticHalf",
+      "problem": 760,
+      "name": "CochromaticHalf",
+      "title": "Every graph with chromatic number m has a subgraph with cochromatic number at least m/(2 log₂ m + 6√(log₂ m) + 16)",
+      "says": "The cochromatic number of a graph H is the least number of classes in a partition of its vertices in which every class is a clique (all its vertices are pairwise adjacent) or an independent set (no two of its vertices are adjacent). Let G be a finite graph with chromatic number m ≥ 2. Then some of the edges of G can be deleted so that the graph H that is left has cochromatic number at least m/(2 log₂ m + 6√(log₂ m) + 16). For large m this is close to m/(2 log₂ m). A second theorem in the file, `cochromatic_half_asymptotic`, says it with a limit. For every ε > 0 and every large enough m, some H has cochromatic number at least (1/2 − ε)·m/log₂ m.",
+      "reading": [
+        "`H ≤ G` means that H has the same vertices as G and that every edge of H is an edge of G. So H is a subgraph with all the vertices.",
+        "`G.chromaticNumber = ↑m` says that the chromatic number is finite and equal to the natural number m.",
+        "The division, the square root and the inequality are of real numbers. `Real.logb 2 ↑m` is the logarithm of m in base 2.",
+        "`cochromaticNumber H` is the infimum of a set of natural numbers. The set is not empty because the graph is finite, so the infimum is its least element.",
+        "For m ≤ 40 the lower bound is below 1 and says nothing."
+      ],
+      "known": "The question of the problem was already answered, with yes, by Alon, Krivelevich and Sudakov ([Subgraphs with a large cochromatic number](https://web.math.princeton.edu/~nalon/PDFS/cochrom2.pdf), J. Graph Theory 25 (1997), 295–297), with the constant 1/4 + o(1) in front of m/log₂ m. The theorem here is a short consequence of their paper. It changes the constant to 1/2 − o(1), and we found no earlier statement of that. [Gimbel, Kündgen and Molloy](https://arxiv.org/abs/1906.05504) have a fractional version, also with 1/4. Del Vecchio and Aristotle have a [Lean proof](https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos760.lean) with another constant. We did not open the survey of Gimbel, Some of my favorite coloring problems for graphs and digraphs (2016), which cites the 1997 paper.",
+      "proof": "Suppose that every H ≤ G has a partition into z classes, with z too small. The lemma `round` deletes edges at random so that, inside a given set W of vertices, the cliques that are left are small and every set that becomes independent needed few colors in G. Its probability part is `bad_lt`, a count over functions from the pairs of vertices to `Fin Q`, which uses `count` and `edges_card`. The coloring part is `col_of_sparse`. The lemma `split` takes a partition of H into z classes, pays for the independent ones with few colors, and keeps only the cliques, which cover few vertices. `core` does this three times. First nothing is deleted, and at most m²/4 vertices are left. Then each edge is deleted with the small probability 2^(−t), where t is about √(log₂ m), and m^(1+o(1)) vertices are left. Last, each edge is deleted with probability 1/2, and now cliques and independent sets both cost about 2 log₂ m colors. The sum is less than m, a contradiction. `cochromatic_half` chooses the numbers.",
+      "covers": "whole",
+      "missing": [
+        "The remark of the submission that, for complete graphs, the best constant is the upper limit of (log₂ R(k,k))/k, where R(k,k) is the diagonal Ramsey number. It is proved there only in words.",
+        "The best constant in front of m/log₂ m. It is not known, and it lies between 1/2 and 2."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos760.CochromaticHalf.Cocolorable",
+          "means": "Cocolorable H k says that the vertices of H can be put in k classes, some of them maybe empty, so that every class is a clique or an independent set of H"
+        },
+        {
+          "lean": "Erdos760.CochromaticHalf.cochromaticNumber",
+          "means": "cochromaticNumber H is the least k with Cocolorable H k, the number ζ(H) of the problem"
+        }
+      ],
+      "credits": [
+        {
+          "for": "The first and the last of the three rounds are Lemma 2.1 and Lemma 2.2 of Alon, Krivelevich and Sudakov. The first keeps only the cliques of a partition. The second deletes each edge with probability 1/2 and bounds the independent sets through subgraphs of large minimum degree. The round in the middle uses the same two ideas with a small probability.",
+          "url": "https://web.math.princeton.edu/~nalon/PDFS/cochrom2.pdf"
+        },
+        {
+          "for": "Bukh, Krivelevich and Narayanan, in their Proposition 3.1, already use the argument for independent sets with any probability p.",
+          "url": "https://arxiv.org/abs/2312.08340"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos760.CochromaticHalf.cochromatic_half",
+          "statement": "@Erdos760.CochromaticHalf.cochromatic_half : ∀ {V : Type u} [Finite V] (G : SimpleGraph V) (m : ℕ),\n  2 ≤ m →\n    G.chromaticNumber = ↑m →\n      ∃ H ≤ G, ↑m / (2 * Real.logb 2 ↑m + 6 * √(Real.logb 2 ↑m) + 16) ≤ ↑(Erdos760.CochromaticHalf.cochromaticNumber H)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "9dd7386d99a38fb87ee6b229abecf349fa796c9993e6010245b180daac147a52",
+          "seconds": 146
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
     },
     {
       "path": "problems/Erdos766/SevenTenUpperBound",
@@ -3590,7 +3730,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "jjv5nd"
     },
     {
       "path": "problems/Erdos917/FourBelowFive",
@@ -3678,6 +3818,75 @@
       "checked": "2026-12-23",
       "author": "Claude Opus 5.6",
       "submission": "ktagf5"
+    },
+    {
+      "path": "problems/Erdos1009/GreedyPartitionPacking",
+      "problem": 1009,
+      "name": "GreedyPartitionPacking",
+      "title": "A graph without K₄ that has n vertices, e edges and a greedy partition into r cliques has a fractional triangle packing of value at least e − r(n − r)",
+      "says": "G is a finite graph with n vertices and e edges, and no four of its vertices are all joined to each other. Its vertices are split into r cliques in a greedy way. This means that for every l ≥ 1 the cliques with at most l vertices, taken together, contain no clique with l + 1 vertices. A fractional triangle packing gives each triangle a weight that is not negative, so that the triangles on any one edge have total weight at most 1. The theorem gives a fractional triangle packing with total weight at least e − r(n − r). No other theorem is taken for granted. The file has two corollaries. By `triangle_free_subgraph`, every triangle-free subgraph of G has at most r(n − r) edges. By `edge_disjoint_triangles`, if the theorem of Haxell and Rödl for triangles is assumed, G has at least e − r(n − r) − εn² triangles with no common edge once n is large enough for ε.",
+      "reading": [
+        "`Finpartition univ` is a partition of the whole vertex set into nonempty parts, and `P.parts.card` is r.",
+        "`G.CliqueFree 4` says that G has no four vertices joined to each other, and `G.cliqueFinset 3` is the set of its triangles, each one a set of three vertices.",
+        "The subtraction e − r(n − r) is between real numbers, so it is not cut at 0.",
+        "w is defined on every finite set of vertices, but only its values on triangles of G are used."
+      ],
+      "known": "The bound for whole triangles is a part of Conjecture 2 of [Győri and Keszegh](https://arxiv.org/abs/1506.03306), who proved e − ⌊n²/4⌋. [He, Ma, Wang and Zu](https://arxiv.org/abs/2509.12100) showed that the other part, about the number of triangles, is false, and asked if this part holds. It is still open. [Jialin He](https://github.com/jeffreyhe2048/edge-disjoint-clique-packings) proved a bound for whole triangles that depends only on n and e, and says that the one with the partition remains open. [He and Ma](https://arxiv.org/abs/2611.41062) proved e − ⌊n²/4⌋ for fractional packings of graphs without K₄. The bound here is larger than that one when n and 2r differ by at least 2. We found no earlier statement of it.",
+      "proof": "By duality (`packing_of_cover`, proved with a separating hyperplane) and `cover_bound`, it is enough to bound by r(n − r) the sum of a function z on the edges, with values in [0,1] and sum at most 2 on each triangle (`greedy_bound`). Parts with one vertex are handled with the greedy condition. For the others, `exists_best` picks the partition into cliques of the same sizes with the largest sum of z inside the parts. `pair_bound` shows that between two parts P and Q the sum is at most |P| + |Q| − 2. If it were larger, `exists_pair` finds x in P and y in Q, not adjacent, each joined to the rest of the other part. Two uses of `star_bound` and the exchange of x and y (`innerSum_swap`) then give the bound.",
+      "covers": "related",
+      "missing": [
+        "The question of He, Ma, Wang and Zu for whole triangles, without the error εn².",
+        "The statement of problem 1009, which is about all graphs and was proved by Győri in 1988. This file does not prove it again."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos1009.GreedyPartitionPacking.IsGreedyPartition",
+          "means": "`IsGreedyPartition G P` says that every part of P is a clique of G and that, for every l ≥ 1, the union of the parts with at most l vertices contains no clique of G with l + 1 vertices. It is Definition 3 of Győri and Keszegh"
+        },
+        {
+          "lean": "Erdos1009.GreedyPartitionPacking.IsFractionalPacking",
+          "means": "`IsFractionalPacking G w` says that w is not negative on the triangles of G and that, for every edge ab, the sum of w over the triangles that contain a and b is at most 1"
+        }
+      ],
+      "credits": [
+        {
+          "for": "The conjecture, the greedy partitions, and counting the edges between two cliques of the partition through the pairs that are not adjacent (Lemma 6 and Claims 11 and 12) are of Ervin Győri and Balázs Keszegh.",
+          "url": "https://arxiv.org/abs/1506.03306"
+        },
+        {
+          "for": "The open question is of Jialin He, Jie Ma, Yan Wang and Chunlei Zu.",
+          "url": "https://arxiv.org/abs/2509.12100"
+        },
+        {
+          "for": "The theorem that is a hypothesis of the second corollary is of Haxell and Rödl (Combinatorica, 2001). It was read as Theorem 1.7 of Balogh and Wigal.",
+          "url": "https://arxiv.org/abs/2502.16683"
+        },
+        {
+          "for": "Jialin He and Fuhong Ma use fractional covers and duality for bounds of this kind.",
+          "url": "https://arxiv.org/abs/2611.41062"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos1009.GreedyPartitionPacking.fractional_packing",
+          "statement": "@Erdos1009.GreedyPartitionPacking.fractional_packing : ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V]\n  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  G.CliqueFree 4 →\n    ∀ (P : Finpartition univ),\n      Erdos1009.GreedyPartitionPacking.IsGreedyPartition G P →\n        ∃ w,\n          Erdos1009.GreedyPartitionPacking.IsFractionalPacking G w ∧\n            ↑G.edgeFinset.card - ↑P.parts.card * (↑(Fintype.card V) - ↑P.parts.card) ≤ ∑ T ∈ G.cliqueFinset 3, w T",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "6e849c72dbd79474b712ba2bdb43d5ff5b727d8c0220da2bef87b965ffe38979",
+          "seconds": 270
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
     },
     {
       "path": "problems/Erdos1017/CliquePartitionExactValue",
@@ -3983,11 +4192,11 @@
       ],
       "credits": [
         {
-          "for": "Extra roots at −1 that pay for the discretization on the right are the idea of Cristian Budala, in (8.5) of his preprint.",
+          "for": "Cristian Budala, in (8.5) of his preprint, puts in extra roots at −1, in a number that depends on n, to pay for the discretization on the right, and gets a rate.",
           "url": "https://github.com/CristianBudala/erdos-1038-proof"
         },
         {
-          "for": "Shouqiao Wang also uses extra mass at −1 as a buffer before passing to polynomials.",
+          "for": "Shouqiao Wang uses extra mass at −1 as a buffer before passing to polynomials. His version of July 14, 2026 has it before Budala's preprint.",
           "url": "https://github.com/ShouqiaoW/erdos"
         },
         {
@@ -4014,7 +4223,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "wj7kx7"
     },
     {
       "path": "problems/Erdos1045/RadialInterpolations",
@@ -4028,7 +4237,7 @@
         "`c * ↑n ^ n ≤ Delta (pt g (t n) n)` for some c > 1 and all large even n says that the lower limit of Δ/n^n along even n is greater than 1.",
         "The second part, after the arrow that follows `Works g`, uses the same c and N for every push s ≥ τ that fits."
       ],
-      "known": "[Sothanaphan](https://arxiv.org/abs/2512.14251) pushed the diameters by a piecewise linear function and got Δ ≥ 1.0378·n^n for large even n. He saw in numerics that the cosine gives no gain, and wrote that there was no good understanding of which interpolations work. [Cambie, Decadt, Dong, Hu and Tang](https://arxiv.org/abs/2603.07088) used a triangular wave of frequency 3 and got 1.26853. Their lemmas give the case of a Lipschitz function and a fixed push. [Haosen Wang](https://doi.org/10.5281/zenodo.24987328) explained, for triangular waves, why the first harmonic adds nothing. The quadratic form in the proof is in the paper of [Boyang Hu](https://github.com/Rogerhu12/Erdos1045), who states the exact limit 1.304457 for the maximum. The theorem here is a short consequence of the paper of Cambie and others. We found no statement of the criterion for every continuous function.",
+      "known": "[Sothanaphan](https://arxiv.org/abs/2512.14251) pushed the diameters by a piecewise linear function and got Δ ≥ 1.0378·n^n for large even n. He saw in numerics that the cosine gives no gain, and wrote that there was no good understanding of which interpolations work. [Cambie, Decadt, Dong, Hu and Tang](https://arxiv.org/abs/2603.07088) used a triangular wave of frequency 3 and got about 1.2685. Their lemmas give the case of a Lipschitz function and a fixed push. [Haosen Wang](https://doi.org/10.5281/zenodo.24987328) explained, for triangular waves, why the first harmonic adds nothing. The quadratic form in the proof is in the paper of [Boyang Hu](https://github.com/Rogerhu12/Erdos1045), who states the exact limit 1.304457 for the maximum. The theorem here is a short consequence of the paper of Cambie and others. We found no statement of the criterion for every continuous function.",
       "proof": "The lemma `log_PP` writes log Δ exactly in terms of the pushes. The lemma `diam_step` shows that, if the push fits, the pushes of neighbouring vertices differ by at most 20/n², and `diam_ok` is a converse. So log(Δ/n^n) is a quadratic form `SS` up to an error of order 1/n (`log_upper`, `log_lower`). Parseval's identity on the integers mod n diagonalizes it (`TT_spectral`). It is 0 for A cos θ + B sin θ (`SS_pure`), and `SS_ge` bounds it below by a sum of squares that is large for any other continuous g (`pure_char`, `big_sum`). This gives the gain (`uniform_gain`). In the other direction, a gain keeps the pushes away from 0 (`TT_small`), and then the bound on neighbouring vertices makes g Lipschitz (`lip_of_works`).",
       "covers": "related",
       "missing": [
@@ -4096,7 +4305,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "gb7327"
     },
     {
       "path": "problems/Erdos1066/NormedPlanes",

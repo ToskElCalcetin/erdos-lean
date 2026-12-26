@@ -101,6 +101,22 @@ problems/Erdos667/LogarithmicWindow
   Licensed under the Apache License, Version 2.0.
   Copied into another namespace. Its comments were removed.
 
+problems/Erdos753/ExactOrder
+  Erdos753.ExactOrder.IsKChoosable
+  From Formal Conjectures, file FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.
+
+problems/Erdos753/ExactOrder
+  Erdos753.ExactOrder.listChromaticNumber
+  From Formal Conjectures, file FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.
+
 problems/Erdos766/SevenTenUpperBound
   Erdos766.minExtremalNumber
   From Formal Conjectures, FormalConjectures/ErdosProblems/766.lean
