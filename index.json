@@ -1018,6 +1018,105 @@
       "submission": "uhxfbv"
     },
     {
+      "path": "problems/Erdos426/HypergraphUpperBound",
+      "problem": 426,
+      "name": "HypergraphUpperBound",
+      "title": "For every k ≥ 3, no k-uniform hypergraph has more than a proportion 1/e + o(1) of all k-uniform hypergraphs as unique subhypergraphs",
+      "says": "A k-graph is a hypergraph in which every edge has k vertices. A k-graph G is a unique subhypergraph of a k-graph H if H contains exactly one subhypergraph isomorphic to G. For H with n vertices, count the k-graphs with at most n vertices, up to isomorphism, that are unique subhypergraphs of H, and divide by 2^C(n,k)/n!, which is close to the number of all k-graphs with n vertices. Let f_k(n) be the largest value of this ratio over all H. The theorem has two parts. First, let k ≥ 1 and n ≥ 2, let H be a k-graph with vertices 0, 1, …, n − 1, and pick a k-graph G on the same vertices uniformly at random. The probability that exactly one permutation of the vertices sends G into H is at most r(m), where m is (n − 1)/k rounded up and r(m) = (1 + 1/√m)/(e(1 − e^(−√m))). Second, for every k ≥ 3 and every ε > 0, f_k(n) ≤ 1/e + ε for every large enough n. The theorem `limsup_maxRatio_le` in the same file says the second part as limsup f_k(n) ≤ 1/e.",
+      "reading": [
+        "A k-graph on n vertices is a set of k-element subsets of `Fin n`. `H ⊆ allEdges k n` says that every edge of H has k elements.",
+        "`⌈((n : ℝ) - 1) / k⌉₊` is the real number (n − 1)/k rounded up to a natural number.",
+        "The square root, the divisions and `Real.exp` are of real numbers, and `Real.exp 1` is e.",
+        "For n = 1 the first part would be false, because m = 0 and Lean gives r(0) = 0. For k = 1 the second part would be false.",
+        "A k-graph with fewer than n vertices is also counted, and its isolated vertices are part of it."
+      ],
+      "known": "The question of the problem, which is the case k = 2, was already answered, with no, by [Bradač and Christoph](https://arxiv.org/abs/2410.16233) in 2024. [Shu, Wu and Xue](https://arxiv.org/abs/2606.02546), in a preprint of 2026, proved that liminf f_k(n) ≥ 2/9 for every k ≥ 3, and wrote that a Poisson heuristic suggests that the best constant may be 1/e. They give no upper bound, and we found none elsewhere. The theorem here proves the upper half. It is a short consequence of Lemma 3.4 of [Fox, Kwan and Sauermann](https://arxiv.org/abs/1905.12142), which used directly gives 1/2.",
+      "proof": "Let F be the set of k-sets that are not edges of H, and R the set of k-sets that are not edges of G. A permutation sends G into H exactly when its inverse sends F into R (`subset_iff`, `count_eq`). If F has fewer than (n − 1)/k edges, two vertices are in none of them, and swapping them gives a second embedding (`many_edges`). The lemma `one_round` is Lemma 3.4 of Fox, Kwan and Sauermann as a weighted sum. The lemma `two_rounds` keeps each element of R with probability close to 1. The only copy of F inside R is then lost almost surely, and what is still to be seen is random with a small probability, where `one_round` gives almost 1/e. This is `finite_bound`. To pass to f_k(n), `fixed_le` bounds the k-graphs fixed by a permutation, `symmetric_classes` bounds the classes with a nontrivial automorphism, `top_classes` and `ratio_le` compare f_k with the probability, and `error_tendsto` shows that the difference tends to 0 for k ≥ 3.",
+      "covers": "related",
+      "missing": [
+        "The question of the problem, which is about graphs, the case k = 2. The second part of the theorem is only for k ≥ 3.",
+        "Whether f_k(n) has a limit for k ≥ 3, and its value if it does. It is not known.",
+        "The Observation of the submission. If Proposition 5 of Shu, Wu and Xue is correct, then for k ≥ 3 the liminf of f_k(n) is at least (ln 2)/2 and the limsup is exactly 1/e. It is proved there only in words."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos426.HypergraphUpperBound.allEdges",
+          "means": "allEdges k n is the set of all subsets with k elements of the n vertices, so its subsets are the k-graphs on n vertices"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.push",
+          "means": "push φ G is the hypergraph whose edges are the images under φ of the edges of G"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.IsCopy",
+          "means": "IsCopy G W E says that the subhypergraph with vertex set W and edge set E is isomorphic to G, by an injective map from the vertices of G onto W that sends the edges of G onto E"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.UniqueSub",
+          "means": "UniqueSub G H says that H contains exactly one subhypergraph isomorphic to G, that is, exactly one pair (W, E) with E inside H that is a copy of G"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.isoClass",
+          "means": "isoClass G is the set of all the hypergraphs on the same vertices that are isomorphic to G, so two of them are isomorphic exactly when their classes are equal"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.uniqueClasses",
+          "means": "uniqueClasses k H a is the number of isomorphism classes of k-graphs with a vertices that are unique subhypergraphs of H"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.ratio",
+          "means": "ratio k H is f_k(H), the sum of uniqueClasses k H a for a from 0 to n, divided by 2^C(n,k)/n!"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.maxRatio",
+          "means": "maxRatio k n is f_k(n), the largest value of ratio k H over all the k-graphs H on n vertices"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.uniqueProb",
+          "means": "uniqueProb k H is the probability that a uniform random k-graph G on the n vertices of H is sent into H by exactly one permutation of the vertices"
+        },
+        {
+          "lean": "Erdos426.HypergraphUpperBound.bound",
+          "means": "bound m is r(m) = (1 + 1/√m)/(e(1 − e^(−√m))), which tends to 1/e"
+        }
+      ],
+      "credits": [
+        {
+          "for": "The lemma `one_round` is Lemma 3.4 of Fox, Kwan and Sauermann, with their induction, written as a weighted sum. They also expose random variables in two rounds, in the proof of their Proposition 1.9.",
+          "url": "https://arxiv.org/abs/1905.12142"
+        },
+        {
+          "for": "The definition of f_k(n), the change from G inside H to F inside the complement of G, and the comparison of f_k(H) with a probability, their Lemma 4, are in Shu, Wu and Xue. They cite a count of unlabelled hypergraphs, and the file proves the bound it needs directly.",
+          "url": "https://arxiv.org/abs/2606.02546"
+        },
+        {
+          "for": "For graphs, the comparison with a probability is Lemma 2.1 of Bradač and Christoph. Their Lemma 2.2 adds random edges to a graph that has exactly one embedding.",
+          "url": "https://arxiv.org/abs/2410.16233"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos426.HypergraphUpperBound.unique_subhypergraphs",
+          "statement": "Erdos426.HypergraphUpperBound.unique_subhypergraphs : (∀ (k n : ℕ),\n    1 ≤ k →\n      2 ≤ n →\n        ∀ H ⊆ Erdos426.HypergraphUpperBound.allEdges k n,\n          Erdos426.HypergraphUpperBound.uniqueProb k H ≤ Erdos426.HypergraphUpperBound.bound ⌈(↑n - 1) / ↑k⌉₊) ∧\n  ∀ (k : ℕ), 3 ≤ k → ∀ (ε : ℝ), 0 < ε → ∃ n₀, ∀ n ≥ n₀, Erdos426.HypergraphUpperBound.maxRatio k n ≤ 1 / Real.exp 1 + ε",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "fb09f88b90e69c382115cc268e340033773f6b43e3de6d51be44a683c0940fe9",
+          "seconds": 148
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos558/EvenColours",
       "problem": 558,
       "name": "EvenColours",
@@ -3855,6 +3954,71 @@
           ],
           "sha256": "1464ddede701c2ad8cc9c805a5f58d1c675215b6a380e3cfe6dd5fe333a1f1f6",
           "seconds": 126
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
+      "path": "problems/Erdos914/EquitableUpToOne",
+      "problem": 914,
+      "name": "EquitableUpToOne",
+      "title": "Every graph of maximum degree at most Δ with nonnegative vertex weights has a k-coloring balanced up to one vertex, for all k ≥ 2Δ",
+      "says": "Let G be a finite graph in which every degree is at most Δ, with a real weight w(v) ≥ 0 on each vertex, and let k ≥ 1 with k ≥ 2Δ. Then G has a proper coloring with k colors such that, for any two colors i and j, if some vertex has color i, then the vertices of color i without a suitable one of them weigh at most as much as the vertices of color j. No theorem is taken for granted.",
+      "reading": [
+        "`C : G.Coloring (Fin k)` is a proper coloring with the k colors 0, ..., k − 1. A color may have no vertices, and then its weight is 0.",
+        "`∑ u with C u = i, w u` is the total weight of the vertices of color i. It is a real number, and so is the difference.",
+        "`∃ v, C v = i` says that color i is used. The vertex v taken out may depend on j.",
+        "`1 ≤ k` matters only when Δ = 0."
+      ],
+      "known": "[Barman and Viswanathan](https://arxiv.org/abs/2605.09320) defined these colorings, called EQ1, and asked for a constant c such that one exists for all k ≥ cΔ. [Haviv](https://arxiv.org/abs/2607.01059) proved it for k ≥ 3Δ − 1, and for k ≥ 2Δ if the strong colorability conjecture is true. By his method, bounds of Haxell (2008) and of [Peng and Wu](https://zenodo.org/records/25139413), a preprint without peer review, give (11/4 + ε)Δ and 249Δ/100 for very large Δ. We found no earlier proof of 2Δ for all graphs. We did not open the papers of Haxell.",
+      "proof": "Among all colorings take one whose lightest class is as heavy as possible, then with the fewest lightest classes, then with the fewest vertices in classes that break the condition (`exists_best`). If the condition fails for a class, `push` moves a vertex into a lightest class and sends its neighbors there to other classes, and `no_gain` says that this never helps. `swap_gain` allows a first move of a vertex x of the bad class. So each vertex in any class without neighbors of x weighs at most as much as its neighbors in the lightest class. `sum_near` adds this up, and `no_bad_class` reaches the contradiction.",
+      "covers": "related",
+      "missing": [
+        "The statement of the problem, disjoint copies of a complete graph, which is the case of equal weights with Δ + 1 colors or more. It was proved by Hajnal and Szemerédi in 1970, and it also has Lean proofs by others.",
+        "The best constant. Barman and Viswanathan show that no constant below 3/2 works, and that is not in this file.",
+        "A polynomial algorithm, and weights of mixed sign."
+      ],
+      "assumes": [],
+      "definitions": [],
+      "credits": [
+        {
+          "for": "The question and the definition of EQ1 are of Barman and Viswanathan.",
+          "url": "https://arxiv.org/abs/2605.09320"
+        },
+        {
+          "for": "Haviv gave the first constant, and 2Δ under the strong colorability conjecture.",
+          "url": "https://arxiv.org/abs/2607.01059"
+        },
+        {
+          "for": "Switching a vertex with its neighbor in another class, and counting edges between classes, are in the proof of the Hajnal and Szemerédi theorem in Section 2 of Kierstead, Kostochka and Xiang.",
+          "url": "https://arxiv.org/abs/2504.14711"
+        },
+        {
+          "for": "DeBiasio proves the Hajnal and Szemerédi theorem with a cut that maximizes a potential function, and credits Lovász and Catlin for the method.",
+          "url": "https://arxiv.org/abs/2612.15724"
+        },
+        {
+          "for": "Kim and Xiang choose a coloring that maximizes one quantity and then minimizes another.",
+          "url": "https://arxiv.org/abs/2612.29071"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos914.EquitableUpToOne.equitable_up_to_one",
+          "statement": "@Erdos914.EquitableUpToOne.equitable_up_to_one : ∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V)\n  [inst_1 : DecidableRel G.Adj] (w : V → ℝ),\n  (∀ (v : V), 0 ≤ w v) →\n    ∀ (Δ k : ℕ),\n      (∀ (v : V), G.degree v ≤ Δ) →\n        1 ≤ k →\n          2 * Δ ≤ k →\n            ∃ C, ∀ (i j : Fin k), (∃ v, C v = i) → ∃ v, C v = i ∧ ∑ u with C u = i, w u - w v ≤ ∑ u with C u = j, w u",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "29769ce72fda5e140892f54679a1098a368d314b57ae4e08f3d73e87f2ce952e",
+          "seconds": 127
         }
       ],
       "lean": "v4.36.0-rc1",
