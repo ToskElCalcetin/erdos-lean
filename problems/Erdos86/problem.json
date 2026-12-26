@@ -1,0 +1,5 @@
+{
+  "topic": "4-cycles in the cube",
+  "question": "Let Q_n be the graph of the n-dimensional cube, which has n·2^(n−1) edges. Does every subgraph of Q_n with at least (1/2 + o(1))·n·2^(n−1) edges contain a 4-cycle?",
+  "open": "The question is open. [Left to Solve](https://lefttosolve.com/api/problems?q=erdos%2086&limit=20) listed it as open on 26 December 2026."
+}
