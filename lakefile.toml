@@ -11,6 +11,7 @@ name = "Results"
 srcDir = "problems"
 globs = [
   "Erdos62.BipartitePlusEdge.+",
+  "Erdos86.ExactRuns.+",
   "Erdos103.DiameterLowerBound.+",
   "Erdos128.OddGirthSeven.+",
   "Erdos151.ClawFreeGraphs.+",

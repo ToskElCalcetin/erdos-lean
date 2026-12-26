@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 41 results on 24 problems. 26 cover a part of a problem, 1 answers a whole problem, and 14 are about related questions and decide no part of their problems.
+Now there are 42 results on 25 problems. 26 cover a part of a problem, 1 answers a whole problem, and 15 are about related questions and decide no part of their problems.
 
 ## Before you trust this
 
@@ -20,6 +20,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | Problem | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|---|
 | [62](problems/Erdos62/README.md), subgraphs common to ℵ₁-chromatic graphs | One graph with chromatic number ℵ₁ omits, for every g, a 3-chromatic bipartite graph plus one edge, of girth at least g and bounded degree. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos62/BipartitePlusEdge/README.md), [Lean](problems/Erdos62/BipartitePlusEdge/Main.lean) |
+| [86](problems/Erdos86/README.md), 4-cycles in the cube | Exact size of the largest color class in a 2-coloring of the cube Q_n with no one-colored 4-cycle, for long runs of dimensions n. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos86/ExactRuns/README.md), [Lean](problems/Erdos86/ExactRuns/Main.lean) |
 | [103](problems/Erdos103/README.md), Distances in the plane | For n ≥ 10^16, n points in the plane at pairwise distance at least 1 have diameter at least √(2√3·n/π) − √3/2 + 1/100. | No. It is about a related question and decides no part of the problem | [Cheng, Dey and Shewchuk (2013)](https://www.cs.purdue.edu/homes/tamaldey/book/Delmesh/chapter2-old.pdf), [Barbier (1860), as stated by González Merino (2023)](https://arxiv.org/abs/2309.07772), [Osserman (1978)](https://sites.math.washington.edu/~toro/Courses/20-21/MSF/osserman.pdf) | [page](problems/Erdos103/DiameterLowerBound/README.md), [Lean](problems/Erdos103/DiameterLowerBound/Main.lean) |
 | [128](problems/Erdos128/README.md), sparse halves | A graph on n vertices without triangles or pentagons has a half with at most n²/85 edges, and at most n²/98 if some vertex has degree at least 2n/7. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos128/OddGirthSeven/README.md), [Lean](problems/Erdos128/OddGirthSeven/Main.lean) |
 | [151](problems/Erdos151/README.md), clique transversals | In every claw-free graph with n vertices, some set of at most 3n/5 vertices meets every maximal clique with at least two vertices, and 3n/5 is sharp. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos151/ClawFreeGraphs/README.md), [Lean](problems/Erdos151/ClawFreeGraphs/Main.lean) |
