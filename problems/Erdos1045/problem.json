@@ -1,0 +1,5 @@
+{
+  "topic": "Products of distances",
+  "question": "Let z_1, …, z_n be points of the plane with all distances at most 2. What is the largest possible value of the product of |z_i − z_j| over all pairs i ≠ j, and is it attained by a regular polygon?",
+  "open": "The regular polygon is not the best for even n ≥ 4. Recent preprints, which we did not check, give the maximum for odd n and describe it for very large even n. The other even n are open."
+}
