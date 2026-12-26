@@ -48,6 +48,7 @@ globs = [
   "Erdos917.FourBelowFive.+",
   "Erdos1017.CliquePartitionExactValue.+",
   "Erdos1017.CliquePartitionUpToConstant.+",
+  "Erdos1066.NormedPlanes.+",
   "Erdos1104.MinimumDegree.+",
   "Erdos1178.FixedSizeDensity.+",
   "Erdos1178.UniformDensityAllHypergraphs.+",

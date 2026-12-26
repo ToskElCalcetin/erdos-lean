@@ -204,3 +204,11 @@ problems/Erdos1017/CliquePartitionUpToConstant
   Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Juan Pablo Traverso Gianini
   Licensed under the Apache License, Version 2.0.
   Its comments were removed, and the statement of the theorem was turned into a definition with a new name.
+
+problems/Erdos1066/NormedPlanes
+  Erdos1066.NormedPlanes.AdaptedFromDeGroot.Frame.independent
+  From Independence in penny graphs, the Lean project of Tom de Groot, folder Penny/Lower
+  https://github.com/Tomodovodoo/Erdosproblems/tree/11be3dac9f0399bd7b3943d1bdcba2fcfbc899a3
+  The author is Tom de Groot. His files carry no copyright line. His README says: "Tom de Groot directed the project. AI agents contributed to the mathematics, Lean development, calculations and manuscript." It also says: "This repository is licensed under the Apache License, Version 2.0 (SPDX identifier Apache-2.0)."
+  Licensed under the Apache License, Version 2.0.
+  This theorem and everything else in the namespace AdaptedFromDeGroot come from 16 files of his folder Penny/Lower, which are Average, Boundary, Clearance, Coordinates, Cut, Incoming, Interface, Interleave, Middle, Order, Passage, Plot, Steps, Sweep, Tracks and Transition. We modified them. They were joined in one file, without their comments, and the namespace has another name. The structure Frame was rewritten. It had two coordinates and two conditions for the Euclidean distance, and now it has two coordinates, a width k, the relations Touch and Step, and the list of properties that the rest of the argument uses. The short lemmas of Steps now read those properties from the structure, and the Euclidean computations of Coordinates, Steps, Clearance and Middle were removed. In Tracks, Plot, Middle, Incoming, Sweep and Cut the width 1/2 became k or strict inequalities became non-strict. The points may be in a type of any universe. The proof of OnTrace.apart is another one. The proof of Tracks.no_middle is also another one, and it calls a lemma that is outside this namespace and is ours.
