@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Solves problem 837? | No, a part of it |
+| Solves problem 837? | No. It is about a related question and decides no part of the problem |
 | What it takes for granted | [Li and Liu (2026)](https://arxiv.org/abs/2610.07049v2), not in a journal |
 | Theorem in Lean | `Erdos837.MixedJumps.mixed_jumps` in [Main.lean](Main.lean) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound`, the usual ones of Lean and Mathlib |
