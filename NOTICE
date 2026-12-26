@@ -117,6 +117,22 @@ problems/Erdos753/ExactOrder
   Licensed under the Apache License, Version 2.0.
   The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.
 
+problems/Erdos762/CochromaticGap
+  Erdos762.CochromaticGap.Cocolorable
+  From Formal Conjectures, file FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.
+
+problems/Erdos762/CochromaticGap
+  Erdos762.CochromaticGap.cochromaticNumber
+  From Formal Conjectures, file FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.
+
 problems/Erdos766/SevenTenUpperBound
   Erdos766.minExtremalNumber
   From Formal Conjectures, FormalConjectures/ErdosProblems/766.lean

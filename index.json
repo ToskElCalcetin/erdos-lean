@@ -2921,7 +2921,7 @@
       "proof": "Suppose that every H ≤ G has a partition into z classes, with z too small. The lemma `round` deletes edges at random so that, inside a given set W of vertices, the cliques that are left are small and every set that becomes independent needed few colors in G. Its probability part is `bad_lt`, a count over functions from the pairs of vertices to `Fin Q`, which uses `count` and `edges_card`. The coloring part is `col_of_sparse`. The lemma `split` takes a partition of H into z classes, pays for the independent ones with few colors, and keeps only the cliques, which cover few vertices. `core` does this three times. First nothing is deleted, and at most m²/4 vertices are left. Then each edge is deleted with the small probability 2^(−t), where t is about √(log₂ m), and m^(1+o(1)) vertices are left. Last, each edge is deleted with probability 1/2, and now cliques and independent sets both cost about 2 log₂ m colors. The sum is less than m, a contradiction. `cochromatic_half` chooses the numbers.",
       "covers": "whole",
       "missing": [
-        "The remark of the submission that, for complete graphs, the best constant is the upper limit of (log₂ R(k,k))/k, where R(k,k) is the diagonal Ramsey number. It is proved there only in words.",
+        "The Observation of the submission, limsup f(m) log₂ m/m = limsup (log₂ R(k,k))/k, where f(m) is the largest cochromatic number over the graphs with m vertices and R(k,k) is the diagonal Ramsey number. It is proved there only in words.",
         "The best constant in front of m/log₂ m. It is not known, and it lies between 1/2 and 2."
       ],
       "assumes": [],
@@ -2958,6 +2958,79 @@
           ],
           "sha256": "9dd7386d99a38fb87ee6b229abecf349fa796c9993e6010245b180daac147a52",
           "seconds": 146
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
+      "path": "problems/Erdos762/CochromaticGap",
+      "problem": 762,
+      "name": "CochromaticGap",
+      "title": "For every k ≥ 4 there are arbitrarily large graphs with clique number 4, cochromatic number k and chromatic number k + 3",
+      "says": "The cochromatic number of a graph G is the least number of classes in a partition of its vertices in which every class is a clique (all its vertices are pairwise adjacent) or an independent set (no two of its vertices are adjacent). The chromatic number is the same with independent sets only. The clique number is the size of the largest clique. The theorem says that for every k ≥ 4 and every M there is a finite graph with at least M vertices whose clique number is 4, whose cochromatic number is k, and whose chromatic number is k + 3. A second theorem in the file, `gap_general`, says that for all n ≥ 5, k ≥ 4 and M there is a finite graph with at least M vertices, clique number n − 1, cochromatic number k and chromatic number k + ⌊3(n − 3)/2⌋. The first theorem is the case n = 5.",
+      "reading": [
+        "`SimpleGraph (Fin m)` is a graph whose vertices are the numbers 0, 1, ..., m − 1. So `M ≤ m` says that it has at least M vertices.",
+        "`cochromaticNumber G` and `G.chromaticNumber` are natural numbers or infinity, and `↑k` is the natural number k seen there. So the equalities also say that they are finite.",
+        "`G.cliqueNum` is a natural number, the size of the largest clique.",
+        "In `gap_general` the numbers n − 1 and n − 3 are subtractions of natural numbers, which are not cut because n ≥ 5, and the division by 2 rounds down."
+      ],
+      "known": "The question of the problem was already answered, with no, by [Steiner](https://arxiv.org/abs/2408.02400) in 2024. His Theorem 1.4 gives infinitely many graphs with no clique of 5 vertices, cochromatic number 4 and chromatic number 7. That is the case k = 4 of the theorem here. For k ≥ 5 he asks if such graphs exist, in his Problem 1.5, on page 2 of version 2. The theorem answers it with yes, and is a short consequence of his construction. We found no earlier answer. The case k = 4 also has a [Lean proof](https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos762.lean) by Aristotle, ChatGPT and Alexeev. We did not open the journal version of Steiner's paper (SIAM Journal on Discrete Mathematics, 2025), which could comment on Problem 1.5, or the papers of Erdős, Gimbel and Straight (1990) and of Erdős and Gimbel (1993).",
+      "proof": "`Rich G p a b N` is a property of a graph G. Split the vertices into cliques and independent sets, with q < N cliques. Then there is a set X of vertices that can be colored with p colors (`PartColorable`), that misses those cliques, that meets at least a − q of the independent classes, and that meets at least b of them if q = 0. `addLayer` adds to G, for every set of vertices that can be colored with p colors, N new vertices joined to that set. The new vertices are not adjacent to each other. The main step is `layer_step`, and `addLayer_rich` states it as Rich G p a b N → Rich (addLayer G p N) p (a + 1) (b + 1) N. It trades the vertices of X one by one for new vertices of the same class, until a new vertex has a class that X does not meet. The start is the graph `steiner` with 11 vertices, two 5-cycles with all the edges between them and one more vertex. `steiner_rich` proves the property for it with p = 3, a = 3 and b = 6, by means of `pentagon_two`, a fact on colorings of the 5-cycle. For larger n, `joined_rich` and `exists_base` join more 5-cycles, and one vertex if n is even. `exists_layers` puts k − 3 layers on top. The lower bounds are `rich_lower` for the cochromatic number and `rich_colorable` for the chromatic number, and the upper bounds come from the construction.",
+      "covers": "whole",
+      "missing": [
+        "The value of the function f(n) of Erdős, Gimbel and Straight, the largest possible difference between the chromatic and the cochromatic number for graphs other than the complete graph on n − 1 vertices and with no clique of n vertices. It is not known for n ≥ 5, as Steiner says."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos762.CochromaticGap.Cocolorable",
+          "means": "Cocolorable G n says that the vertices of G can be put in n classes, some of them maybe empty, so that every class is an independent set or a clique of G"
+        },
+        {
+          "lean": "Erdos762.CochromaticGap.cochromaticNumber",
+          "means": "cochromaticNumber G is the least n with Cocolorable G n, or infinity if there is none. It is the number ζ(G) of the problem"
+        }
+      ],
+      "credits": [
+        {
+          "for": "The graph with 11 vertices, the sets that can be colored with 3 colors and show 6 colors, and the new independent vertices joined to every such set are from Steiner, Lemma 3.1, Observation 3.2 and the proof of Theorem 1.4. New here are the colorings with any number of colors, the exchange of vertices that allows more than one layer, and the bound for the cochromatic number.",
+          "url": "https://arxiv.org/abs/2408.02400"
+        }
+      ],
+      "borrowed": [
+        {
+          "lean": "Erdos762.CochromaticGap.Cocolorable",
+          "from": "Formal Conjectures, file FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean",
+          "notice": "Copyright 2025 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean"
+        },
+        {
+          "lean": "Erdos762.CochromaticGap.cochromaticNumber",
+          "from": "Formal Conjectures, file FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean",
+          "notice": "Copyright 2025 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The definition was copied into another namespace. Its comment was removed, and the universe of its vertex type has a name.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean"
+        }
+      ],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos762.CochromaticGap.gap_three",
+          "statement": "Erdos762.CochromaticGap.gap_three : ∀ (k M : ℕ),\n  4 ≤ k → ∃ m G, M ≤ m ∧ G.cliqueNum = 4 ∧ Erdos762.CochromaticGap.cochromaticNumber G = ↑k ∧ G.chromaticNumber = ↑k + 3",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "25c9e20bfebbed2fa65673cfabc0d82b98c0c5e1e1dded1373d8004df65a04b4",
+          "seconds": 133
         }
       ],
       "lean": "v4.36.0-rc1",
@@ -3731,6 +3804,64 @@
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
       "submission": "jjv5nd"
+    },
+    {
+      "path": "problems/Erdos905/BoundedBook",
+      "problem": 905,
+      "name": "BoundedBook",
+      "title": "The exact least number of triangles with ⌊n²/4⌋ + 1 edges when every edge is in at most b triangles, for b at least half of ⌊n/2⌋ + 1",
+      "says": "Let h = ⌊n/2⌋. First part. If 0 ≤ b ≤ h, and a graph with n vertices has at least ⌊n²/4⌋ + 1 edges and no edge in more than b triangles, then it has at least b(h + 1 − b) triangles. Second part. If n ≥ 6 and (h + 1)/2 ≤ b ≤ h, there is a graph with n vertices and exactly ⌊n²/4⌋ + 1 edges in which no edge is in more than b triangles, some edge is in exactly b, and there are exactly b(h + 1 − b) triangles. No theorem is taken for granted.",
+      "reading": [
+        "`n / 2` and `n ^ 2 / 4` are divisions of natural numbers, so they round down.",
+        "The subtraction in `n / 2 + 1 - b` is of natural numbers. It is never cut off, because b ≤ n / 2 in both parts.",
+        "`n / 2 + 1 ≤ 2 * b` says that b is at least (h + 1)/2.",
+        "`G.cliqueFinset 3` is the set of triangles of G, each as a set of 3 vertices. The triangles T with u ∈ T and v ∈ T are those with the edge uv.",
+        "The graphs have the vertex set `Fin n`. Every graph with n vertices is a copy of one of them.",
+        "For b below (h + 1)/2 the first part is true and is not claimed to be the best bound."
+      ],
+      "known": "[Mubayi](https://arxiv.org/abs/1002.1492) proved in 2010 that for fixed α in (1/2, 1) and large n, a graph with at least ⌊n²/4⌋ + 1 edges and every edge in fewer than αn/2 triangles has more than (α(1 − α) − ε)n²/4 triangles, and gave the construction of the second part for n even. He asked how the count changes near α = 1 and α = 1/2. Lemma 2.1 of [Conlon, Fox and Sudakov](https://arxiv.org/abs/1905.05312) and a short count give the first part for b ≥ 2h/3. With b = h it is Rademacher's theorem. We found no earlier statement of the exact value. We did not open Lovász and Simonovits (1983) or the journal version of Mubayi's paper.",
+      "proof": "The plan is Mubayi's. Take a cut with the fewest edges inside its two sides, and compare them with the missing pairs across it. `pay` counts the triangles with one inside edge, `few_inner` ends the case of at most b inside edges, and `average` with `many_inner` is the lemma of Conlon, Fox and Sudakov. `loaded` and `rest_le` show that one missing pair meets almost all inside edges, `ends_count` counts the triangles at both ends of that pair, and `two_ends` closes the inequality. `lower` is the first part and `sharp` is the second.",
+      "covers": "related",
+      "missing": [
+        "The statement of the problem, an edge in at least n/6 triangles. It was proved by Edwards and by Khadžiivanov and Nikiforov, and it also has a Lean proof by others.",
+        "The least number of triangles for b below (h + 1)/2."
+      ],
+      "assumes": [],
+      "definitions": [],
+      "credits": [
+        {
+          "for": "The question, the construction of the second part and the plan of the proof are of Mubayi, in his Theorems 1 and 5 and his Section 4.",
+          "url": "https://arxiv.org/abs/1002.1492"
+        },
+        {
+          "for": "`average` and `many_inner` follow Lemma 2.1 of Conlon, Fox and Sudakov.",
+          "url": "https://arxiv.org/abs/1905.05312"
+        },
+        {
+          "for": "Li, Feng and Peng prove the same lemma as their Theorem 3.5, credit it to Balogh, Bushaw, Collares, Liu, Morris and Sharifzadeh, and use it in place of the triangle removal lemma.",
+          "url": "https://arxiv.org/abs/2408.01709"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos905.BoundedBook.triangles_of_bounded_book",
+          "statement": "Erdos905.BoundedBook.triangles_of_bounded_book : ∀ (n : ℕ),\n  (∀ (G : SimpleGraph (Fin n)),\n      ∀ b ≤ n / 2,\n        n ^ 2 / 4 + 1 ≤ G.edgeFinset.card →\n          (∀ (u v : Fin n), G.Adj u v → {T ∈ G.cliqueFinset 3 | u ∈ T ∧ v ∈ T}.card ≤ b) →\n            b * (n / 2 + 1 - b) ≤ (G.cliqueFinset 3).card) ∧\n    (6 ≤ n →\n      ∀ (b : ℕ),\n        n / 2 + 1 ≤ 2 * b →\n          b ≤ n / 2 →\n            ∃ G,\n              G.edgeFinset.card = n ^ 2 / 4 + 1 ∧\n                (∀ (u v : Fin n), G.Adj u v → {T ∈ G.cliqueFinset 3 | u ∈ T ∧ v ∈ T}.card ≤ b) ∧\n                  (∃ u v, G.Adj u v ∧ {T ∈ G.cliqueFinset 3 | u ∈ T ∧ v ∈ T}.card = b) ∧\n                    (G.cliqueFinset 3).card = b * (n / 2 + 1 - b))",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "1464ddede701c2ad8cc9c805a5f58d1c675215b6a380e3cfe6dd5fe333a1f1f6",
+          "seconds": 126
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
     },
     {
       "path": "problems/Erdos917/FourBelowFive",
