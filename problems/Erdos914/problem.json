@@ -1,0 +1,5 @@
+{
+  "topic": "disjoint cliques",
+  "question": "Let r ≥ 2 and m ≥ 1. Does every graph with rm vertices and minimum degree at least m(r − 1) contain m vertex-disjoint copies of the complete graph on r vertices?",
+  "open": "Nothing. The answer is yes, and it was proved by Corrádi and Hajnal for r = 3 in 1963 and by Hajnal and Szemerédi for r ≥ 4 in 1970."
+}
