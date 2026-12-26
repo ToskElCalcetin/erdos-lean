@@ -1,0 +1,5 @@
+{
+  "topic": "independent sets in penny graphs",
+  "question": "Let g(n) be the largest number such that any n points in the plane, with all distances at least 1, include g(n) points with no two at distance exactly 1. Estimate g(n), and in particular the limit of g(n)/n.",
+  "open": "The value of the limit of g(n)/n is open. The article of Tom de Groot of December 2026 places it between (5 − √5)/10 and 69/221."
+}
