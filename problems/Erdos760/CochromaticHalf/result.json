@@ -14,7 +14,7 @@
   "proof": "Suppose that every H ≤ G has a partition into z classes, with z too small. The lemma `round` deletes edges at random so that, inside a given set W of vertices, the cliques that are left are small and every set that becomes independent needed few colors in G. Its probability part is `bad_lt`, a count over functions from the pairs of vertices to `Fin Q`, which uses `count` and `edges_card`. The coloring part is `col_of_sparse`. The lemma `split` takes a partition of H into z classes, pays for the independent ones with few colors, and keeps only the cliques, which cover few vertices. `core` does this three times. First nothing is deleted, and at most m²/4 vertices are left. Then each edge is deleted with the small probability 2^(−t), where t is about √(log₂ m), and m^(1+o(1)) vertices are left. Last, each edge is deleted with probability 1/2, and now cliques and independent sets both cost about 2 log₂ m colors. The sum is less than m, a contradiction. `cochromatic_half` chooses the numbers.",
   "covers": "whole",
   "missing": [
-    "The remark of the submission that, for complete graphs, the best constant is the upper limit of (log₂ R(k,k))/k, where R(k,k) is the diagonal Ramsey number. It is proved there only in words.",
+    "The Observation of the submission, limsup f(m) log₂ m/m = limsup (log₂ R(k,k))/k, where f(m) is the largest cochromatic number over the graphs with m vertices and R(k,k) is the diagonal Ramsey number. It is proved there only in words.",
     "The best constant in front of m/log₂ m. It is not known, and it lies between 1/2 and 2."
   ],
   "assumes": [],

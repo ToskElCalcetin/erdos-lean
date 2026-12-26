@@ -57,7 +57,7 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 
 ## What is not proved here
 
-- The remark of the submission that, for complete graphs, the best constant is the upper limit of (log₂ R(k,k))/k, where R(k,k) is the diagonal Ramsey number. It is proved there only in words.
+- The Observation of the submission, limsup f(m) log₂ m/m = limsup (log₂ R(k,k))/k, where f(m) is the largest cochromatic number over the graphs with m vertices and R(k,k) is the diagonal Ramsey number. It is proved there only in words.
 - The best constant in front of m/log₂ m. It is not known, and it lies between 1/2 and 2.
 
 ## Credits
