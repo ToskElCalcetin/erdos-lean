@@ -1,7 +1,7 @@
 {
   "problem": 619,
   "name": "DiameterFour",
-  "title": "A connected triangle-free graph with n vertices and k ≥ 2 colors can be made of diameter 4, still triangle-free, by adding fewer than (1 − 1/k)n edges",
+  "title": "A connected triangle-free graph with n vertices and k ≥ 2 colors can be made of diameter at most 4, still triangle-free, by adding fewer than (1 − 1/k)n edges",
   "says": "Take a connected graph G with n vertices and no triangle. Add edges to G, on the same vertices, so that the new graph has no triangle and any two vertices are joined by a path of at most 4 edges. Let h be the smallest number of new edges that is enough. The theorem has three parts. First, such a new graph exists, and one with exactly h new edges exists. Second, suppose k ≥ 2 and G has a proper coloring with k colors. Then h < (1 − 1/k)n, and if n ≥ 2 the sharper bound h ≤ n − ⌈n/k⌉ − 1 holds, where ⌈n/k⌉ is n/k rounded up. Third, with no condition on colors, h ≤ n + 1 − 2√n.",
   "reading": [
     "`minNewEdges 4 G` is the number h.",
@@ -71,5 +71,5 @@
   "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
   "checked": "2026-12-26",
   "author": "Claude Opus 5.6",
-  "submission": null
+  "submission": "7z4b7q"
 }

@@ -1,6 +1,6 @@
 # Erdős problem 619, DiameterFour
 
-**A connected triangle-free graph with n vertices and k ≥ 2 colors can be made of diameter 4, still triangle-free, by adding fewer than (1 − 1/k)n edges.**
+**A connected triangle-free graph with n vertices and k ≥ 2 colors can be made of diameter at most 4, still triangle-free, by adding fewer than (1 − 1/k)n edges.**
 
 [All results](../../../README.md), [everything on problem 619](../README.md), [the proof in Lean](Main.lean)
 
@@ -13,7 +13,7 @@
 | Checked by Lean | 26 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 109 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [7z4b7q](https://erdosproblemaday.com/submission/7z4b7q) |
 
 ## In words
 
