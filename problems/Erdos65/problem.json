@@ -1,0 +1,5 @@
+{
+  "topic": "cycle lengths",
+  "question": "Let G be a graph with n vertices and kn edges, and let a₁ < a₂ < … be the lengths of its cycles. Is the sum of 1/aᵢ at least a constant times log k? Is the sum smallest, among all graphs with n vertices and kn edges, when G is a complete bipartite graph?",
+  "open": "The first question has a positive answer, by Gyárfás, Komlós and Szemerédi. The second is open. [Milojević, Montgomery, Pokrovskiy and Sudakov](https://arxiv.org/abs/2609.26401) proved a form of it for large k, where the graph is compared with the complete bipartite graph with parts of sizes k and n − k."
+}
