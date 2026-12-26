@@ -1,0 +1,5 @@
+{
+  "topic": "Ramsey numbers R(3, k)",
+  "question": "R(3, k) is the least n such that every graph with n vertices contains a triangle or an independent set of k vertices. Give an asymptotic formula for R(3, k).",
+  "open": "The question is open. [Left to Solve](https://lefttosolve.com/api/problems/Erdos165.erdos_165) listed it as open, with no accepted solution, on 26 December 2026."
+}
