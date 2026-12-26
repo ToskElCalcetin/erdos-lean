@@ -1,0 +1,5 @@
+{
+  "topic": "partitions of groups into cosets",
+  "question": "If a group is partitioned into finitely many, and at least two, cosets of subgroups, must two of the subgroups have the same index? This is the conjecture of Herzog and Schönheim.",
+  "open": "The question is open for general groups. It is settled for finite nilpotent groups, abelian ones included, by [Berger, Felzenbaum and Fraenkel](https://doi.org/10.4153/cmb-1986-050-0)."
+}
