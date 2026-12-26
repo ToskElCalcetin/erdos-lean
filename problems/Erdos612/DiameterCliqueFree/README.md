@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Solves problem 612? | No, a part of it |
+| Solves problem 612? | No. It is about a related question and decides no part of the problem |
 | What it takes for granted | Nothing beyond Mathlib |
 | Theorem in Lean | `Erdos612.DiameterCliqueFree.diameter_cliqueFree_upper_bound` in [Main.lean](Main.lean) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound`, the usual ones of Lean and Mathlib |
