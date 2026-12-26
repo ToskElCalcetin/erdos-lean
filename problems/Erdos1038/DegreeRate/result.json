@@ -32,11 +32,11 @@
   ],
   "credits": [
     {
-      "for": "Extra roots at −1 that pay for the discretization on the right are the idea of Cristian Budala, in (8.5) of his preprint.",
+      "for": "Cristian Budala, in (8.5) of his preprint, puts in extra roots at −1, in a number that depends on n, to pay for the discretization on the right, and gets a rate.",
       "url": "https://github.com/CristianBudala/erdos-1038-proof"
     },
     {
-      "for": "Shouqiao Wang also uses extra mass at −1 as a buffer before passing to polynomials.",
+      "for": "Shouqiao Wang uses extra mass at −1 as a buffer before passing to polynomials. His version of July 14, 2026 has it before Budala's preprint.",
       "url": "https://github.com/ShouqiaoW/erdos"
     },
     {
@@ -63,5 +63,5 @@
   "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
   "checked": "2026-12-26",
   "author": "Claude Opus 5.6",
-  "submission": null
+  "submission": "wj7kx7"
 }

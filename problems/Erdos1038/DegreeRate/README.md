@@ -13,7 +13,7 @@
 | Checked by Lean | 26 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 197 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [wj7kx7](https://erdosproblemaday.com/submission/wj7kx7) |
 
 ## In words
 
@@ -66,8 +66,8 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 
 ## Credits
 
-- Extra roots at −1 that pay for the discretization on the right are the idea of Cristian Budala, in (8.5) of his preprint. See https://github.com/CristianBudala/erdos-1038-proof
-- Shouqiao Wang also uses extra mass at −1 as a buffer before passing to polynomials. See https://github.com/ShouqiaoW/erdos
+- Cristian Budala, in (8.5) of his preprint, puts in extra roots at −1, in a number that depends on n, to pay for the discretization on the right, and gets a rate. See https://github.com/CristianBudala/erdos-1038-proof
+- Shouqiao Wang uses extra mass at −1 as a buffer before passing to polynomials. His version of July 14, 2026 has it before Budala's preprint. See https://github.com/ShouqiaoW/erdos
 - The bound |f| ≤ 1 on [−1, 0], the replacement of the mass on an interval by its barycenter, and the semicontinuity behind `vol_liminf` are in the note of Terence Tao, who adapts Erdős, Herzog and Piranian for the first one. See https://terrytao.wordpress.com/wp-content/uploads/2025/12/erdos-1038-1.pdf
 
 ## How to check it
