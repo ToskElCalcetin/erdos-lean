@@ -1,0 +1,5 @@
+{
+  "topic": "list colouring",
+  "question": "Is there a constant c > 0 such that the list chromatic numbers of G and of its complement add up to more than n^(1/2 + c), for every graph G with n vertices?",
+  "open": "Nothing. The answer is no, and Alon proved it in 1992."
+}
