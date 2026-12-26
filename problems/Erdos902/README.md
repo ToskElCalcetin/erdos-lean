@@ -8,11 +8,11 @@ In a tournament every two players play once and there are no draws. How many pla
 
 ## What is proved here
 
-This result proves a part of the problem. It does not answer the whole question.
+This result is about a related question. It decides no part of the problem.
 
 | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|
-| If any n ≥ 3 of the N ≥ n vertices of a tournament have at least K ≥ 1 common dominators, then N ≤ (16(N − 2^n(K + 1) + 8))³. | No, a part of it | Nothing beyond Mathlib | [page](TripleExcess/README.md), [Lean](TripleExcess/Main.lean) |
+| If any n ≥ 3 of the N ≥ n vertices of a tournament have at least K ≥ 1 common dominators, then N ≤ (16(N − 2^n(K + 1) + 8))³. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](TripleExcess/README.md), [Lean](TripleExcess/Main.lean) |
 
 The page of each result lists what it does not prove.
 
