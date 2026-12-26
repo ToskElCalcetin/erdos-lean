@@ -1,0 +1,5 @@
+{
+  "topic": "cliques in dense graphs",
+  "question": "Fix whole numbers p and q, both at least 1. Let H(n) be the largest m such that every graph on n points, in which any p points have at least q edges among them, contains a complete graph on m points. Let c(p, q) be the lower limit of log H(n) / log n as n grows. Is c(p, q) strictly increasing in q for q from 1 to C(p − 1, 2) + 1? The question is due to Erdős, Faudree, Rousseau and Schelp.",
+  "open": "The question is open. It is known that c(p, q) never goes down as q grows, and that it rises at some steps."
+}
