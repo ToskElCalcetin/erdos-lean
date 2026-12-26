@@ -1,0 +1,5 @@
+{
+  "topic": "progressions in permutations",
+  "question": "What is the largest k such that every bijection from the natural numbers to the integers contains a monotone k-term arithmetic progression?",
+  "open": "The question is open. The answer is 3 or 4. Three terms always appear, and Adenwalla gave a list with a beginning that avoids five terms."
+}
