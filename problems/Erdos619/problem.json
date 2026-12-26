@@ -1,0 +1,5 @@
+{
+  "topic": "diameter of triangle-free graphs",
+  "question": "For a triangle-free graph G, let h_4(G) be the smallest number of edges that must be added to G so that it has diameter at most 4 and is still triangle-free. Is there a constant c > 0 such that h_4(G) < (1 − c)n for every connected triangle-free graph G with n vertices?",
+  "open": "Nothing is open in the question. It was solved in 2026, and the answer is no."
+}
