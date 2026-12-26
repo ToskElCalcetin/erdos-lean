@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Solves problem 1178? | No, a part of it |
+| Solves problem 1178? | No. It is about a related question and decides no part of the problem |
 | What it takes for granted | Nothing beyond Mathlib |
 | Theorem in Lean | `Erdos1178.UniformDensityThreshold.card_le_of_not_hasConfiguration` in [Main.lean](Main.lean) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound`, the usual ones of Lean and Mathlib |
