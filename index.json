@@ -2,6 +2,102 @@
   "repository": "https://github.com/ToskElCalcetin/erdos-lean",
   "results": [
     {
+      "path": "problems/Erdos62/BipartitePlusEdge",
+      "problem": 62,
+      "name": "BipartitePlusEdge",
+      "title": "One graph with chromatic number ℵ₁ omits, for every g, a 3-chromatic bipartite graph plus one edge, of girth at least g and bounded degree",
+      "says": "There are a graph G with chromatic number exactly ℵ₁ and a number D with the following property. For every number g there are a finite bipartite graph B and two vertices u and v of B such that the graph B + uv, which is B with the edge uv added, has chromatic number 3, girth at least g and maximum degree at most D, and G does not contain B + uv. To contain a graph means to have a copy of it, which is an injective map that sends edges to edges. The copy does not have to be induced. The girth is the length of a shortest cycle. The graph G and the number D are chosen before g.",
+      "reading": [
+        "`¬B ⊔ edge u v ⊑ G` means that G does not contain B ⊔ edge u v. The union is read first, then `⊑`, and the negation applies to all of it.",
+        "`H ⊑ G` means that there is an injective map from the vertices of H to those of G that sends edges to edges. The copy need not be induced.",
+        "`edge u v` is the graph whose only edge is uv, and it has no edge when u = v. If u = v, or if uv is already an edge of B, then B ⊔ edge u v is B. That cannot happen here, because B has chromatic number at most 2 and the union has chromatic number 3.",
+        "In Mathlib the `girth` of a graph with no cycle is 0. That cannot happen here either, because a graph with no cycle can be coloured with 2 colours.",
+        "`ℵ_ 1` is the cardinal ℵ₁. The types of V, G, n, B, u and v are not printed. V is a type in the lowest universe, B is a graph on the vertices 0, ..., n − 1, and D and n are natural numbers."
+      ],
+      "known": "The theorem is new, as far as we could find. The comparison with a paper of Hajnal and Komjáth of 1984, which we could not open and know only through other papers, is the weakest point of that claim. According to [the notes of Juan Rusakiewicz](https://github.com/jrusakie/erdos62-partial-results/blob/main/RESEARCH.md), page 48 of that paper has a conjecture on obligatory families. We have not read it, and it could be the very question answered here. Erdős and Hajnal proved in 1966 that a finite graph is contained in every graph of uncountable chromatic number if and only if it is bipartite, as quoted in [the survey of Reiher](https://arxiv.org/abs/2403.13571), Corollary 3.18. So one added edge is the least possible. Erdős wrote in 1987 that every graph with chromatic number ℵ₁ probably contains all graphs with chromatic number 4 and sufficiently large girth. We know this from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/62.lean). His next sentence, which we saw only as copied in those notes, is \"An old result of Hajnal, Shelah and myself shows this for three-chromatic graphs.\" It can be read in two ways. If it is about the critical graphs with chromatic number 3, which are the odd cycles, it is true. That every graph of uncountable chromatic number contains all long odd cycles is what the survey of Reiher (Theorem 3.19) and a survey of Komjáth (Discrete Math. 311 (2011), p. 1449) credit to those three authors. If it is about all finite graphs with chromatic number 3 and large girth, it is false by this theorem. We do not know which he meant, and we do not claim to refute a published result. On 17 December 2026 [Scott Brown](https://github.com/Presencis-com/erdos-62-large-girth-disproof) refuted the prediction about chromatic number 4 in Lean, with one graph with chromatic number ℵ₁ that omits, for every g, some finite graph with chromatic number 4 and girth at least g. His graph contains every finite graph that can be coloured with 3 colours, so it does not give this theorem. On 18 December 2026 [Lean4Human](https://github.com/lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth), in its pull request 2, gave the same refutation in Lean with another graph. With three parts in place of four, its argument also omits some finite graph with chromatic number 3 and girth at least g, for every g. So the number 3 alone is not new. Nor is the bounded degree, since the constructions in both of those proofs already cap the degrees by a constant that does not depend on g, though neither theorem states it. What is new, as far as we could find, is that one edge added to a bipartite graph is enough. The graph of Lean4Human contains all the graphs B + uv of this theorem that have girth at least 5, so it does not give this theorem either.",
+      "proof": "The vertices of G are the ordered pairs of distinct functions x, y from a well-ordered set of size 2^ℵ₀ to a set K of size ℵ₁. The tag of (x, y) is the value of x at the first place where x and y differ. Two pairs are adjacent if the end of one is the start of the other and their tags differ (`host`). The tags colour G with ℵ₁ colours. A recursion on the well-order (`diagonal`) shows that countably many colours are not enough (`host_no_nat`). A copy of a graph H in G gives two maps a and d on the vertices of H with a(w) ≠ d(w), with distinct pairs (a(w), d(w)), and with d(w) = a(w') or d(w') = a(w) for each edge ww' (`ArcRep`). The graph B has large girth, bounded degree and an edge between any two large sets on opposite sides (`exists_base`). In such a graph the values of d on one side and of a on the other are mostly equal to one point x (`dominant`). The exceptions form a small set in which every vertex has at most one neighbour outside the set (`no_rep_of_dominant`). The union of all small sets of that kind is again small (`closed_slight` and `exists_largest`), and it does not depend on the copy. If u and v are on the same side and outside that union, the edge uv cannot be represented (`no_rep`). They can also be chosen far apart, which keeps the girth large (`exists_pair`).",
+      "covers": "related",
+      "missing": [
+        "Both questions of the problem. The theorem is about the finite subgraphs of one graph, and the problem asks for a common subgraph of two graphs.",
+        "The value of D. The statement says only that some D exists. The proof in this file uses 11985409. The smaller value 86401 in the submission is not in Lean.",
+        "The remarks of the submission, on the graphs of Scott Brown and of Lean4Human, on how the theorem of Scott Brown follows from this one, and on larger cardinals."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos62.BipartitePlusEdge.chromaticCardinal",
+          "means": "The chromatic number of G as a cardinal, which is the least cardinality of a set of colours with which G has a proper colouring. The number `chromaticNumber` of Mathlib does not tell infinite cardinals apart."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The graph G is a variant of the graph of Scott Brown, whose vertices are ordered pairs of distinct points with a free tag. Here the tag is a function of the pair. Three more ideas are his: the set of the colours of the pairs that start at a point (his `host_no_nat`), an edge between any two large sets in different parts (his `Full`), and the plan of turning a copy into two maps a and d and using the same obstruction for the chromatic number (his `no_arcs`).",
+          "url": "https://github.com/Presencis-com/erdos-62-large-girth-disproof"
+        },
+        {
+          "for": "Lean4Human refuted the same sentence of Erdős with another graph, whose vertices are increasing pairs with a free tag. Nothing here is taken from it.",
+          "url": "https://github.com/lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth"
+        },
+        {
+          "for": "The definition of `chromaticCardinal` follows the one in Formal Conjectures.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean"
+        }
+      ],
+      "borrowed": [
+        {
+          "lean": "Erdos62.BipartitePlusEdge.ScottBrown.construct",
+          "from": "erdos-62-large-girth-disproof, PresencisProofs/Erdos62LargeGirth.lean, by Scott Brown (Presencis Ltd)",
+          "notice": "License: Apache-2.0 — Scott Brown (Presencis Ltd), as its README says. The file itself has no copyright line.",
+          "license": "Apache-2.0",
+          "changes": "This covers every definition and lemma in the namespace Erdos62.BipartitePlusEdge.ScottBrown from Full to construct, which is the greedy construction of a graph with large girth. Its comments were removed. The set of parts was Fin 4 and is now any type. The lemma construct now also states the bound on the degrees. Some definitions are marked noncomputable, two names of lemmas of Lean were updated, and two lemmas no longer assume that the graph is finite.",
+          "url": "https://github.com/Presencis-com/erdos-62-large-girth-disproof/blob/49bf5c0e320d6b2c9448c1fc641db7c1556da615/PresencisProofs/Erdos62LargeGirth.lean"
+        },
+        {
+          "lean": "Erdos62.BipartitePlusEdge.ScottBrown.split",
+          "from": "erdos-62-large-girth-disproof, PresencisProofs/Erdos62LargeGirth.lean, by Scott Brown (Presencis Ltd)",
+          "notice": "License: Apache-2.0 — Scott Brown (Presencis Ltd), as its README says. The file itself has no copyright line.",
+          "license": "Apache-2.0",
+          "changes": "This is his lemma split_eq. The constants 4 and 4 became 3 and 2, the conclusion is now a choice between a common value and two sets with no common value, and the cases of the proof were put in another order.",
+          "url": "https://github.com/Presencis-com/erdos-62-large-girth-disproof/blob/49bf5c0e320d6b2c9448c1fc641db7c1556da615/PresencisProofs/Erdos62LargeGirth.lean"
+        },
+        {
+          "lean": "Erdos62.BipartitePlusEdge.ScottBrown.chromaticCardinal_eq",
+          "from": "erdos-62-large-girth-disproof, PresencisProofs/Erdos62LargeGirth.lean, by Scott Brown (Presencis Ltd)",
+          "notice": "License: Apache-2.0 — Scott Brown (Presencis Ltd), as its README says. The file itself has no copyright line.",
+          "license": "Apache-2.0",
+          "changes": "This is his lemma host_chromatic, stated for any graph that has a colouring with ℵ₁ colours and none with countably many.",
+          "url": "https://github.com/Presencis-com/erdos-62-large-girth-disproof/blob/49bf5c0e320d6b2c9448c1fc641db7c1556da615/PresencisProofs/Erdos62LargeGirth.lean"
+        },
+        {
+          "lean": "Erdos62.BipartitePlusEdge.ScottBrown.girth_of_clean",
+          "from": "erdos-62-large-girth-disproof, PresencisProofs/Erdos62LargeGirth.lean, by Scott Brown (Presencis Ltd)",
+          "notice": "License: Apache-2.0 — Scott Brown (Presencis Ltd), as its README says. The file itself has no copyright line.",
+          "license": "Apache-2.0",
+          "changes": "This is his lemma clean_girth, with 2 colours instead of 3. It uses a theorem of Mathlib on graphs without cycles instead of his lemma forest_color.",
+          "url": "https://github.com/Presencis-com/erdos-62-large-girth-disproof/blob/49bf5c0e320d6b2c9448c1fc641db7c1556da615/PresencisProofs/Erdos62LargeGirth.lean"
+        }
+      ],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos62.BipartitePlusEdge.omits_bipartite_plus_edge",
+          "statement": "Erdos62.BipartitePlusEdge.omits_bipartite_plus_edge : ∃ V G,\n  Erdos62.BipartitePlusEdge.chromaticCardinal G = aleph 1 ∧\n    ∃ D,\n      ∀ (g : ℕ),\n        ∃ n B u v,\n          B.IsBipartite ∧\n            (B ⊔ edge u v).chromaticNumber = 3 ∧\n              g ≤ (B ⊔ edge u v).girth ∧ (B ⊔ edge u v).maxDegree ≤ D ∧ ¬(B ⊔ edge u v).IsContained G",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "2e6035dd4e9f6b493ebf6e8d601351558be27076c95951bae0ae1b495a22d3dd",
+          "seconds": 205
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-24",
+      "author": "Claude Opus 5.6",
+      "submission": "tu533c"
+    },
+    {
       "path": "problems/Erdos103/DiameterLowerBound",
       "problem": 103,
       "name": "DiameterLowerBound",
@@ -16,7 +112,7 @@
       ],
       "known": "Problem 103 is about sets of n points in the plane at pairwise distance at least 1 with the least possible diameter D(n). It asks whether the number of different optimal sets, up to congruence, goes to infinity with n. [Jeong](https://hexagonmath.org/abs/2612.00324) proves, in Corollary 3.2, that D(n) ≥ √(2√3·n/π) − √3/2 − 3/(16·D(n)). It follows from the inequality of Groemer (1960) between the number of points, the area and the perimeter. The second question of his Open Problem 3 is whether the constant √3/2 can be improved, and the theorem here says that it can. In the other direction, his Theorem 1 gives D(n) ≤ √(2√3·n/π) − 1/250 for large n. A search by topic on 22 December 2026 found no earlier bound with a constant better than √3/2, so the theorem is new as far as we could find.",
       "proof": "Let K be the convex hull of A. The slack of A is (2/√3)·area(K) + perimeter(K)/2 + 1 − n, and the inequality of Groemer says that it is not negative. The file proves a stronger lower bound for the slack. First, points are added inside K until every point of K is at distance less than 1 from A (`saturate`), which keeps K and only makes n larger. Then `hDelaunay` cuts K into triangles. The slack is written as a sum over the triangles, and triangles with a large circumscribed circle pass part of their share to a neighbour (`tr_sum`). The theorem `local_bound` says that the share of each triangle is at least 1/13 of its longest side times the largest distance from one of its angles to a multiple of 60 degrees, and `gain_sum` adds these up. Next, a vertical line sweeps over K. On one side of the line, the angles of the triangles add up to the turning of the boundary of K, except for multiples of 60 degrees. So the triangles that the line cuts pay for the distance from that turning to a multiple of 60 degrees (`sweep`, `sweep_int`). If the diameter were smaller than the theorem says, `hCauchy` and `hBonnesen` would force K to be very close to a disc. For a disc the turning on one side of the line goes through all values from 0 to 360 degrees, so it is far from the multiples of 60 degrees most of the time (`disc_int`, `compare`, `round_main`). This makes the slack larger than about 0.02 times the diameter, and `final_numbers` shows that this is impossible for n ≥ 10^16. If all the points are on one line, the diameter is at least n − 1 (`collinear`).",
-      "covers": "part",
+      "covers": "related",
       "missing": [
         "The question of Problem 103. The theorem says nothing about how many optimal sets there are for each n.",
         "The three classical theorems named in the hypotheses. They are supposed here, and not proved.",
@@ -198,7 +294,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-23",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "cmse6a"
     },
     {
       "path": "problems/Erdos167/FourColorableStability",
@@ -1248,103 +1344,6 @@
       "submission": "q2aez2"
     },
     {
-      "path": "problems/Erdos596/DoubleExponentialChromaticBound",
-      "problem": 596,
-      "name": "DoubleExponentialChromaticBound",
-      "title": "If R colours force a one-coloured K_{n,n} minus a perfect matching in H, and no two copies share just an edge, then χ(H) is at least doubly exponential in R",
-      "says": "All graphs here are finite. Take a whole number n ≥ 4. The graph F_n has vertices a_1, …, a_n and b_1, …, b_n, and a_i is joined to b_j exactly when i ≠ j. It is the complete bipartite graph K_{n,n} with a perfect matching removed, and F_4 is the graph of the cube. A copy of F_n in a graph H is a part of H with this shape, and H may have more edges between its vertices. Two copies are glued along an edge if they have one edge and its two ends in common, and no other vertex. The chromatic number χ(H) is the smallest number of colours for the vertices of H such that joined vertices always get different colours. The theorem says that for every n ≥ 4 there are a real number c > 0 and a number R₀ that work for all R ≥ R₀ and all finite graphs H with these two properties. First, H has no two copies of F_n glued along an edge. Second, however the edges of H are coloured with R colours, some copy of F_n in H has all its edges in one colour. For such H the theorem gives χ(H) ≥ 2^(2^(c·R·log R)), where log is the natural logarithm. Without the first property nothing like this is true, because a large enough complete bipartite graph has the second property and its chromatic number is 2. The file has only this lower bound. The proof takes one theorem of OpenAI for granted, as the hypothesis `openai`.",
-      "reading": [
-        "The large parenthesis in the first two lines is the hypothesis, which the file calls `openai`. All the rest is proved from it.",
-        "`H.Colorable k` says that the vertices of H can be coloured with k colours so that joined vertices get different colours. So the last line says that every such k is at least 2^(2^(c·R·log R)), which is the same as χ(H) ≥ 2^(2^(c·R·log R)).",
-        "`2 ^ 2 ^ (c * ↑R * Real.log ↑R)` is read from the right, as 2^(2^(c·R·log R)). The two numbers 2 and both exponents are real numbers.",
-        "In `(1 / 3)` the number `1 / 3` is a real number, one third. The division by `Real.log ↑r` is also a division of real numbers.",
-        "`Real.log` is the natural logarithm. The hypothesis uses it only for r ≥ 2, where it is positive.",
-        "`↑` turns a natural number into a real number. The numbers n, r, R, R₀ and k are natural numbers, and c is a real number. The c of the hypothesis and the c of the conclusion are different numbers.",
-        "`¬` means not, and `[Finite V]` says that H has finitely many vertices."
-      ],
-      "known": "Problem 596 is about pairs of graphs G₁ and G₂. One of its two conditions asks for graphs H without G₁ that force a one-coloured G₂, one such H for every number of colours. Here G₂ is F_n and G₁ is two glued copies of F_n, and the theorem says that such graphs H need a very large chromatic number. If two glued copies are allowed, the smallest possible χ(H) is a version for R colours of the chromatic Ramsey number of Burr, Erdős and Lovász, which we read about in [Axenovich, Gaa and Liu](https://arxiv.org/abs/2409.07535). For F_n it is 2, because of the large complete bipartite graphs. [Reiher, Rödl and Schacht](https://arxiv.org/abs/2502.09830) study which unions of copies of a graph F must appear in every graph that forces a one-coloured F for many colours. Their Theorem 1.3 covers n = 3, where F_3 is the cycle with 6 vertices. There two glued copies always appear when R is large, and this is why the theorem here starts at n = 4. Their Theorem 1.4 says that for some other graphs F two glued copies can be avoided. We found no bound on the chromatic number in that paper. A search by topic on 22 December 2026 found no earlier bound of this kind, so the theorem is new as far as we could find.",
-      "proof": "The main step is the theorem `core`, which has no hypothesis taken from elsewhere. It says that for every n ≥ 4 there is a number C with this property. Suppose that the edges of the complete graph on M vertices can be coloured with r ≥ 1 colours without a one-coloured triangle. Then the edges of every finite graph H with χ(H) ≤ 2^M and no two glued copies of F_n can be coloured with C·r colours without a one-coloured F_n. To prove it, fix an edge e of H. Any two copies of F_n through e have a common vertex outside e, because H has no two glued copies. The lemma `kernel` gives a set of vertices of bounded size such that any two of these copies have a common vertex inside that set. A first colouring of the edges, from the lemma `dig`, gives e a different colour from every other edge inside that set and e together. After this, all the one-coloured copies through e contain one and the same extra vertex s(e), which in the copy is not joined to an end of e (`exists_s`). Now give the vertices of H numbers below 2^M, with different numbers at the two ends of every edge. A few more colours make sure that, in a one-coloured copy, the number of s(e) lies between the numbers of the ends of e (`low`). So each edge of the copy gives three numbers in order. The lemma `fork` finds the same pattern of four such triples in every copy, and it needs n ≥ 4. The colouring of the complete graph without a one-coloured triangle gives a colouring of the triples of numbers below 2^M, by the stepping-up argument of Erdős and Hajnal, and the pattern cannot have only one colour (`delta`, `ne_delta`, `no_fork`). The theorem `lower` then takes from `openai` a large M that `core` can use for a given r, and `growth` is the estimate with logarithms. The submission has the same proof in words. The file proves `kernel` in another way and gets a different C.",
-      "covers": "part",
-      "missing": [
-        "The theorem of OpenAI. It is a hypothesis here.",
-        "The upper bound. The submission says that the bound here has the right size. For every n ≥ 4 there is C > 0 such that, for all large R, some graph H with the two properties has χ(H) ≤ 2^(2^(C·R·log R)). That half rests on another result of ours about this problem, which has its own submission. It is not proved in this file, and the lower bound does not use it.",
-        "That graphs H with the two properties exist. This also comes from that other result. If there were none for some n and R, the theorem here would still be true for them, but it would say nothing.",
-        "The weaker bound of the submission that needs no theorem of OpenAI, which has 2^(2^m) with m equal to R divided by a constant and rounded down. It follows from `core` in a few lines, and those lines are not in Lean.",
-        "The remark in the submission that the same proof works for some other graphs in place of F_n. The file is only about F_n.",
-        "Values for c and R₀. The theorem only says that they exist.",
-        "The question of Erdős and Hajnal itself. The theorem does not decide any pair of graphs."
-      ],
-      "assumes": [
-        {
-          "lean": "(c * ↑r ^ (1 / 3) / Real.log ↑r) ^ r ≤ ↑(Erdos596Five.triangleRamsey r)",
-          "says": "The hypothesis, called `openai` in the file, says that there is a real number c > 0 for which this inequality holds for every whole number r ≥ 2. The number on the right is the smallest M such that every colouring of the edges of the complete graph on M vertices with r colours has a triangle with its three edges in one colour. The source is Theorem 1.1 in Chapter 9 of \"Ten Advances in Mathematics and Theoretical Computer Science\", a collection that OpenAI published on its own site in August 2026. It says that its results were obtained by an internal model of OpenAI. OpenAI also gives a Lean proof, the theorem `erdos_problem_183_explicit` in [MulticolorTriangleRamsey.lean](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean), which gives a value for c. The hypothesis here only asks that some c exists, so it is weaker. We compared the statements, and a search of that file found no `sorry` and no `axiom`. We did not compile it and we did not check its proof.",
-          "citation": "OpenAI (2026)",
-          "journal": "none",
-          "url": "https://cdn.openai.com/pdf/ten-proofs-oai.pdf"
-        }
-      ],
-      "definitions": [
-        {
-          "lean": "Erdos596Five.HasGluedPair",
-          "means": "`HasGluedPair n H` says that H has two copies of `F n` glued along an edge. The two copies share an edge between two vertices u and v, and the vertices that are in both copies are exactly u and v."
-        },
-        {
-          "lean": "Erdos596Five.Forces",
-          "means": "`Forces n R H` says that in every colouring of the edges of H with R colours there is a copy of `F n` with all its edges in one colour."
-        },
-        {
-          "lean": "Erdos596Five.F",
-          "means": "It is used in `HasGluedPair` and `Forces`. `F n` is the graph F_n. A vertex is a number from 0 to n − 1 together with one of two sides, and two vertices are joined when their numbers are different and their sides are different."
-        },
-        {
-          "lean": "Erdos596Five.triangleRamsey",
-          "means": "It is used in the hypothesis. `triangleRamsey r` is the smallest M for which `TriangleFreeColourable M r` is false. If there were no such M, Lean would give it the value 0. The hypothesis rules this out for r ≥ 2, because its left side is positive."
-        },
-        {
-          "lean": "Erdos596Five.TriangleFreeColourable",
-          "means": "It is used in `triangleRamsey`. `TriangleFreeColourable M r` says that the edges of the complete graph on M vertices can be coloured with r colours so that no triangle has its three edges in one colour."
-        }
-      ],
-      "credits": [
-        {
-          "for": "The hypothesis `openai` is a theorem of OpenAI, and this is OpenAI's own Lean proof of it. No code was copied from that file.",
-          "url": "https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean"
-        },
-        {
-          "for": "The way to colour triples of numbers in `core` is from the proof of Theorem 6 of Axenovich, Gyárfás, Liu and Mubayi. It uses the stepping-up argument of Erdős and Hajnal, whose original paper we did not open.",
-          "url": "https://arxiv.org/abs/1302.5304"
-        },
-        {
-          "for": "Giving each edge a bounded set of vertices, and a colour different from the edges inside it, is the method of Section 4 of Reiher, Rödl and Schacht. The lemma `dig` is the finite case of a theorem of de Bruijn and Erdős, which we read there as Theorem 4.1.",
-          "url": "https://arxiv.org/abs/2502.09830"
-        },
-        {
-          "for": "The fact behind `kernel` is a theorem of Calczyńska-Karłowicz (1964). We did not open that paper and read about it in Alon and Füredi. The file proves a version for two families of sets.",
-          "url": "https://web.math.princeton.edu/~nalon/PDFS/Publications/On%20the%20kernel%20of%20intersecting%20families.pdf"
-        }
-      ],
-      "borrowed": [],
-      "files": [
-        {
-          "file": "Main.lean",
-          "theorem": "Erdos596Five.lower",
-          "statement": "Erdos596Five.lower : (∃ c,\n    0 < c ∧ ∀ (r : ℕ), 2 ≤ r → (c * ↑r ^ (1 / 3) / Real.log ↑r) ^ r ≤ ↑(Erdos596Five.triangleRamsey r)) →\n  ∀ (n : ℕ),\n    4 ≤ n →\n      ∃ c,\n        0 < c ∧\n          ∃ R₀,\n            ∀ (R : ℕ),\n              R₀ ≤ R →\n                ∀ (V : Type) [Finite V] (H : SimpleGraph V),\n                  ¬Erdos596Five.HasGluedPair n H →\n                    Erdos596Five.Forces n R H → ∀ (k : ℕ), H.Colorable k → 2 ^ 2 ^ (c * ↑R * Real.log ↑R) ≤ ↑k",
-          "axioms": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "sha256": "67ca7b98cbbabe082d97fc4fced2566722dc71750182f3479374444d12f06c4c",
-          "seconds": 731
-        }
-      ],
-      "lean": "v4.36.0-rc1",
-      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
-      "checked": "2026-12-22",
-      "author": "Claude Opus 5.6",
-      "submission": "wvtdca"
-    },
-    {
       "path": "problems/Erdos596/CellRamsey",
       "problem": 596,
       "name": "CellRamsey",
@@ -1845,68 +1844,101 @@
       "submission": "vff3tp"
     },
     {
-      "path": "problems/Erdos612/DiameterCliqueFree",
-      "problem": 612,
-      "name": "DiameterCliqueFree",
-      "title": "A connected graph with n vertices, minimum degree at least d and no K_{k+1} has diameter at most (3 − 3/(2k))·n/d + 4, for every k ≥ 2",
-      "says": "Take a connected graph with n vertices. Let d ≥ 1 and k ≥ 2 be whole numbers. Suppose that every vertex has at least d neighbours and that no k + 1 vertices are all joined to each other, which is what \"no K_{k+1}\" means. The distance between two vertices is the number of edges of a shortest path between them, and the diameter D is the largest distance. The theorem says that D ≤ (3 − 3/(2k))·n/d + 4. The same formula holds for every k, every d and every n.",
+      "path": "problems/Erdos596/DoubleExponentialChromaticBound",
+      "problem": 596,
+      "name": "DoubleExponentialChromaticBound",
+      "title": "If R colours force a one-coloured K_{n,n} minus a perfect matching in H, and no two copies share just an edge, then χ(H) is at least doubly exponential in R",
+      "says": "All graphs here are finite. Take a whole number n ≥ 4. The graph F_n has vertices a_1, …, a_n and b_1, …, b_n, and a_i is joined to b_j exactly when i ≠ j. It is the complete bipartite graph K_{n,n} with a perfect matching removed, and F_4 is the graph of the cube. A copy of F_n in a graph H is a part of H with this shape, and H may have more edges between its vertices. Two copies are glued along an edge if they have one edge and its two ends in common, and no other vertex. The chromatic number χ(H) is the smallest number of colours for the vertices of H such that joined vertices always get different colours. The theorem says that for every n ≥ 4 there are a real number c > 0 and a number R₀ that work for all R ≥ R₀ and all finite graphs H with these two properties. First, H has no two copies of F_n glued along an edge. Second, however the edges of H are coloured with R colours, some copy of F_n in H has all its edges in one colour. For such H the theorem gives χ(H) ≥ 2^(2^(c·R·log R)), where log is the natural logarithm. Without the first property nothing like this is true, because a large enough complete bipartite graph has the second property and its chromatic number is 2. The file has only this lower bound. The proof takes one theorem of OpenAI for granted, as the hypothesis `openai`.",
       "reading": [
-        "`G.CliqueFree (k + 1)` says that G has no k + 1 vertices all joined to each other. `Fintype.card V` is the number n of vertices, and `G.degree v` is the number of neighbours of v.",
-        "`↑` turns a natural number into a real number. All the quotients in the last line are quotients of real numbers, so nothing is rounded.",
-        "In Mathlib the diameter is 0 when some distances have no upper bound. This does not happen here, because the graph is finite and connected.",
-        "The hypothesis `G.Connected` includes that the graph has at least one vertex. With d ≥ 1 there are at least two.",
-        "d is any number that the smallest degree reaches. It does not have to be the smallest degree itself."
+        "The large parenthesis in the first two lines is the hypothesis, which the file calls `openai`. All the rest is proved from it.",
+        "`H.Colorable k` says that the vertices of H can be coloured with k colours so that joined vertices get different colours. So the last line says that every such k is at least 2^(2^(c·R·log R)), which is the same as χ(H) ≥ 2^(2^(c·R·log R)).",
+        "`2 ^ 2 ^ (c * ↑R * Real.log ↑R)` is read from the right, as 2^(2^(c·R·log R)). The two numbers 2 and both exponents are real numbers.",
+        "In `(1 / 3)` the number `1 / 3` is a real number, one third. The division by `Real.log ↑r` is also a division of real numbers.",
+        "`Real.log` is the natural logarithm. The hypothesis uses it only for r ≥ 2, where it is positive.",
+        "`↑` turns a natural number into a real number. The numbers n, r, R, R₀ and k are natural numbers, and c is a real number. The c of the hypothesis and the c of the conclusion are different numbers.",
+        "`¬` means not, and `[Finite V]` says that H has finitely many vertices."
       ],
-      "known": "For k = 2, 3 and 4 there are better bounds. For k = 2 the factor 2 is due to Erdős, Pach, Pollack and Tuza, and [Cambie and Jooken](https://arxiv.org/abs/2502.08626) give a short proof. For k = 3 and 4 they are in Lean in [a repository of KitaKen1](https://github.com/KitaKen1/erdos-612-lean), with 7/3 and 5/2 in place of 3 − 3/(2k). For graphs that can be coloured with k colours, they are due to Czabarka, Dankelmann and Székely for k = 4 and to [Czabarka, Smith and Székely](https://arxiv.org/abs/2109.13887) for both. For graphs that can be coloured with k colours, [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611) have the factor 3 − 1/(k − 1) for every k ≥ 3. By a remark in [an earlier submission of ours](https://erdosproblemaday.com/submission/q7cs6w) it holds for graphs with no K_{k+1} too. The factor here is smaller than that one from k = 4 on, by (k − 3)/(2k(k − 1)), which is never more than 0.05. If d ≤ 2k − 1 the theorem follows from the simple bound D ≤ 3n/(d + 1) + 1. [Ivaj](https://erdosproblemaday.com/submission/0skk0b) has a better bound for twelve pairs of k and d, eleven of them with k ≥ 5. The factor 3 − 2/k, which had been conjectured, is false for k = 5 and 6 by the repository of KitaKen1 and for every k ≥ 7 and large d by [Chen and Chen](https://arxiv.org/abs/2609.03346). [Another submission of ours](https://erdosproblemaday.com/submission/88bpgm) claims the factor 3 − 1/k for every k, and for large k a factor smaller than the one here, without saying from which k on. Its proofs were not checked, and the proof here does not depend on them. As far as we could find on 23 December 2026, nobody had stated the factor 3 − 3/(2k) for all k. For k from 5 to 17 it follows in half a page from the method of KitaKen1. For k ≥ 18 it is new, as far as we could find. We did not open the article of 1989 where the problem was posed.",
-      "proof": "Fix one end of a longest shortest path and sort the vertices by their distance from it (`distLayer`). Divide the size of each class by d. A vertex has few non-neighbours in its own class and the two next to it (`far_count`), and a clique that cannot grow inside two consecutive classes gives a bound for their sizes together (`clique_cover`, `two_layer_ratio`). The rest is about a sequence of real numbers. For k ≤ 17 each class gives its surplus to its two neighbours in proportion to their sizes. The inequality for four consecutive classes is `pair_share`, and `share_sum` adds it along the sequence. For k ≥ 18 the proof uses a cubic function of the sizes of two consecutive classes (`cutPot`) and a weight (`cutWeight`), both equal to 0 when the two sizes add up to more than 6/5. The inequality for three consecutive classes is `local_ineq`, whose main case is `two_light`, and `sum_bound` adds it along the sequence.",
-      "covers": "part",
+      "known": "Problem 596 is about pairs of graphs G₁ and G₂. One of its two conditions asks for graphs H without G₁ that force a one-coloured G₂, one such H for every number of colours. Here G₂ is F_n and G₁ is two glued copies of F_n, and the theorem says that such graphs H need a very large chromatic number. If two glued copies are allowed, the smallest possible χ(H) is a version for R colours of the chromatic Ramsey number of Burr, Erdős and Lovász, which we read about in [Axenovich, Gaa and Liu](https://arxiv.org/abs/2409.07535). For F_n it is 2, because of the large complete bipartite graphs. [Reiher, Rödl and Schacht](https://arxiv.org/abs/2502.09830) study which unions of copies of a graph F must appear in every graph that forces a one-coloured F for many colours. Their Theorem 1.3 covers n = 3, where F_3 is the cycle with 6 vertices. There two glued copies always appear when R is large, and this is why the theorem here starts at n = 4. Their Theorem 1.4 says that for some other graphs F two glued copies can be avoided. We found no bound on the chromatic number in that paper. A search by topic on 22 December 2026 found no earlier bound of this kind, so the theorem is new as far as we could find.",
+      "proof": "The main step is the theorem `core`, which has no hypothesis taken from elsewhere. It says that for every n ≥ 4 there is a number C with this property. Suppose that the edges of the complete graph on M vertices can be coloured with r ≥ 1 colours without a one-coloured triangle. Then the edges of every finite graph H with χ(H) ≤ 2^M and no two glued copies of F_n can be coloured with C·r colours without a one-coloured F_n. To prove it, fix an edge e of H. Any two copies of F_n through e have a common vertex outside e, because H has no two glued copies. The lemma `kernel` gives a set of vertices of bounded size such that any two of these copies have a common vertex inside that set. A first colouring of the edges, from the lemma `dig`, gives e a different colour from every other edge inside that set and e together. After this, all the one-coloured copies through e contain one and the same extra vertex s(e), which in the copy is not joined to an end of e (`exists_s`). Now give the vertices of H numbers below 2^M, with different numbers at the two ends of every edge. A few more colours make sure that, in a one-coloured copy, the number of s(e) lies between the numbers of the ends of e (`low`). So each edge of the copy gives three numbers in order. The lemma `fork` finds the same pattern of four such triples in every copy, and it needs n ≥ 4. The colouring of the complete graph without a one-coloured triangle gives a colouring of the triples of numbers below 2^M, by the stepping-up argument of Erdős and Hajnal, and the pattern cannot have only one colour (`delta`, `ne_delta`, `no_fork`). The theorem `lower` then takes from `openai` a large M that `core` can use for a given r, and `growth` is the estimate with logarithms. The submission has the same proof in words. The file proves `kernel` in another way and gets a different C.",
+      "covers": "related",
       "missing": [
-        "The smallest possible factor of n/d. For k = 2, 3 and 4 smaller ones are known, and for k ≥ 5 nobody knows the best one.",
-        "Graphs that show how large the diameter can be. This file has only the upper bound.",
-        "The best constant in place of 4.",
-        "The two bounds conjectured in 1989. This theorem neither proves nor disproves them.",
-        "The comparison with earlier bounds, and the remark that the theorem is easy when d ≤ 2k − 1. They are only in words."
+        "The theorem of OpenAI. It is a hypothesis here.",
+        "The upper bound. The submission says that the bound here has the right size. For every n ≥ 4 there is C > 0 such that, for all large R, some graph H with the two properties has χ(H) ≤ 2^(2^(C·R·log R)). That half rests on another result of ours about this problem, which has its own submission. It is not proved in this file, and the lower bound does not use it.",
+        "That graphs H with the two properties exist. This also comes from that other result. If there were none for some n and R, the theorem here would still be true for them, but it would say nothing.",
+        "The weaker bound of the submission that needs no theorem of OpenAI, which has 2^(2^m) with m equal to R divided by a constant and rounded down. It follows from `core` in a few lines, and those lines are not in Lean.",
+        "The remark in the submission that the same proof works for some other graphs in place of F_n. The file is only about F_n.",
+        "Values for c and R₀. The theorem only says that they exist.",
+        "The question of Erdős and Hajnal itself. The theorem does not decide any pair of graphs."
       ],
-      "assumes": [],
-      "definitions": [],
+      "assumes": [
+        {
+          "lean": "(c * ↑r ^ (1 / 3) / Real.log ↑r) ^ r ≤ ↑(Erdos596Five.triangleRamsey r)",
+          "says": "The hypothesis, called `openai` in the file, says that there is a real number c > 0 for which this inequality holds for every whole number r ≥ 2. The number on the right is the smallest M such that every colouring of the edges of the complete graph on M vertices with r colours has a triangle with its three edges in one colour. The source is Theorem 1.1 in Chapter 9 of \"Ten Advances in Mathematics and Theoretical Computer Science\", a collection that OpenAI published on its own site in August 2026. It says that its results were obtained by an internal model of OpenAI. OpenAI also gives a Lean proof, the theorem `erdos_problem_183_explicit` in [MulticolorTriangleRamsey.lean](https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean), which gives a value for c. The hypothesis here only asks that some c exists, so it is weaker. We compared the statements, and a search of that file found no `sorry` and no `axiom`. We did not compile it and we did not check its proof.",
+          "citation": "OpenAI (2026)",
+          "journal": "none",
+          "url": "https://cdn.openai.com/pdf/ten-proofs-oai.pdf"
+        }
+      ],
+      "definitions": [
+        {
+          "lean": "Erdos596Five.HasGluedPair",
+          "means": "`HasGluedPair n H` says that H has two copies of `F n` glued along an edge. The two copies share an edge between two vertices u and v, and the vertices that are in both copies are exactly u and v."
+        },
+        {
+          "lean": "Erdos596Five.Forces",
+          "means": "`Forces n R H` says that in every colouring of the edges of H with R colours there is a copy of `F n` with all its edges in one colour."
+        },
+        {
+          "lean": "Erdos596Five.F",
+          "means": "It is used in `HasGluedPair` and `Forces`. `F n` is the graph F_n. A vertex is a number from 0 to n − 1 together with one of two sides, and two vertices are joined when their numbers are different and their sides are different."
+        },
+        {
+          "lean": "Erdos596Five.triangleRamsey",
+          "means": "It is used in the hypothesis. `triangleRamsey r` is the smallest M for which `TriangleFreeColourable M r` is false. If there were no such M, Lean would give it the value 0. The hypothesis rules this out for r ≥ 2, because its left side is positive."
+        },
+        {
+          "lean": "Erdos596Five.TriangleFreeColourable",
+          "means": "It is used in `triangleRamsey`. `TriangleFreeColourable M r` says that the edges of the complete graph on M vertices can be coloured with r colours so that no triangle has its three edges in one colour."
+        }
+      ],
       "credits": [
         {
-          "for": "The proof for k ≤ 17 follows KitaKen1. For k = 3 and k = 4, the inequality `pair_share` with 2 in place of 3/2 is the one in `k4_local_four_layer` and `k5_local_four_layer` of that repository, where it is written with a potential. The idea of sharing the surplus of a class between its two neighbours in proportion to their sizes is there. So is the clique argument, in `cliqueFree_greedy_cover`. No code was copied.",
-          "url": "https://github.com/KitaKen1/erdos-612-lean"
+          "for": "The hypothesis `openai` is a theorem of OpenAI, and this is OpenAI's own Lean proof of it. No code was copied from that file.",
+          "url": "https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/MulticolorTriangleRamsey.lean"
         },
         {
-          "for": "Upper bounds for the diameter by weights on consecutive distance classes are in Czabarka, Singgih and Székely, as the dual of a linear program.",
-          "url": "https://arxiv.org/abs/2009.02611"
+          "for": "The way to colour triples of numbers in `core` is from the proof of Theorem 6 of Axenovich, Gyárfás, Liu and Mubayi. It uses the stepping-up argument of Erdős and Hajnal, whose original paper we did not open.",
+          "url": "https://arxiv.org/abs/1302.5304"
         },
         {
-          "for": "Czabarka, Smith and Székely continue that method for k = 3 and k = 4.",
-          "url": "https://arxiv.org/abs/2109.13887"
+          "for": "Giving each edge a bounded set of vertices, and a colour different from the edges inside it, is the method of Section 4 of Reiher, Rödl and Schacht. The lemma `dig` is the finite case of a theorem of de Bruijn and Erdős, which we read there as Theorem 4.1.",
+          "url": "https://arxiv.org/abs/2502.09830"
         },
         {
-          "for": "The cubic function used for k ≥ 18 is from an earlier submission of ours, whose proofs were not checked. Its inequality is proved here from the start.",
-          "url": "https://erdosproblemaday.com/submission/88bpgm"
+          "for": "The fact behind `kernel` is a theorem of Calczyńska-Karłowicz (1964). We did not open that paper and read about it in Alon and Füredi. The file proves a version for two families of sets.",
+          "url": "https://web.math.princeton.edu/~nalon/PDFS/Publications/On%20the%20kernel%20of%20intersecting%20families.pdf"
         }
       ],
       "borrowed": [],
       "files": [
         {
           "file": "Main.lean",
-          "theorem": "Erdos612.DiameterCliqueFree.diameter_cliqueFree_upper_bound",
-          "statement": "@Erdos612.DiameterCliqueFree.diameter_cliqueFree_upper_bound : ∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V)\n  [inst_1 : DecidableRel G.Adj] {k d : ℕ},\n  2 ≤ k →\n    1 ≤ d →\n      G.Connected →\n        G.CliqueFree (k + 1) → (∀ (v : V), d ≤ G.degree v) → ↑G.diam ≤ (3 - 3 / (2 * ↑k)) * (↑(Fintype.card V) / ↑d) + 4",
+          "theorem": "Erdos596Five.lower",
+          "statement": "Erdos596Five.lower : (∃ c,\n    0 < c ∧ ∀ (r : ℕ), 2 ≤ r → (c * ↑r ^ (1 / 3) / Real.log ↑r) ^ r ≤ ↑(Erdos596Five.triangleRamsey r)) →\n  ∀ (n : ℕ),\n    4 ≤ n →\n      ∃ c,\n        0 < c ∧\n          ∃ R₀,\n            ∀ (R : ℕ),\n              R₀ ≤ R →\n                ∀ (V : Type) [Finite V] (H : SimpleGraph V),\n                  ¬Erdos596Five.HasGluedPair n H →\n                    Erdos596Five.Forces n R H → ∀ (k : ℕ), H.Colorable k → 2 ^ 2 ^ (c * ↑R * Real.log ↑R) ≤ ↑k",
           "axioms": [
             "propext",
             "Classical.choice",
             "Quot.sound"
           ],
-          "sha256": "c10f2bb2d40b1a74954229ec2c6a8ff888ec4a94407534a67ceffd6478d87b17",
-          "seconds": 295
+          "sha256": "67ca7b98cbbabe082d97fc4fced2566722dc71750182f3479374444d12f06c4c",
+          "seconds": 400
         }
       ],
       "lean": "v4.36.0-rc1",
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
-      "checked": "2026-12-23",
+      "checked": "2026-12-22",
       "author": "Claude Opus 5.6",
-      "submission": "udg4pb"
+      "submission": "wvtdca"
     },
     {
       "path": "problems/Erdos612/DiameterUpperBoundTwoModFour",
@@ -1963,6 +1995,185 @@
       "submission": "tyeg2r"
     },
     {
+      "path": "problems/Erdos612/DiameterCliqueFree",
+      "problem": 612,
+      "name": "DiameterCliqueFree",
+      "title": "A connected graph with n vertices, minimum degree at least d and no K_{k+1} has diameter at most (3 − 3/(2k))·n/d + 4, for every k ≥ 2",
+      "says": "Take a connected graph with n vertices. Let d ≥ 1 and k ≥ 2 be whole numbers. Suppose that every vertex has at least d neighbours and that no k + 1 vertices are all joined to each other, which is what \"no K_{k+1}\" means. The distance between two vertices is the number of edges of a shortest path between them, and the diameter D is the largest distance. The theorem says that D ≤ (3 − 3/(2k))·n/d + 4. The same formula holds for every k, every d and every n.",
+      "reading": [
+        "`G.CliqueFree (k + 1)` says that G has no k + 1 vertices all joined to each other. `Fintype.card V` is the number n of vertices, and `G.degree v` is the number of neighbours of v.",
+        "`↑` turns a natural number into a real number. All the quotients in the last line are quotients of real numbers, so nothing is rounded.",
+        "In Mathlib the diameter is 0 when some distances have no upper bound. This does not happen here, because the graph is finite and connected.",
+        "The hypothesis `G.Connected` includes that the graph has at least one vertex. With d ≥ 1 there are at least two.",
+        "d is any number that the smallest degree reaches. It does not have to be the smallest degree itself."
+      ],
+      "known": "For k = 2, 3 and 4 there are better bounds. For k = 2 the factor 2 is due to Erdős, Pach, Pollack and Tuza, and [Cambie and Jooken](https://arxiv.org/abs/2502.08626) give a short proof. For k = 3 and 4 they are in Lean in [a repository of KitaKen1](https://github.com/KitaKen1/erdos-612-lean), with 7/3 and 5/2 in place of 3 − 3/(2k). For graphs that can be coloured with k colours, they are due to Czabarka, Dankelmann and Székely for k = 4 and to [Czabarka, Smith and Székely](https://arxiv.org/abs/2109.13887) for both. For graphs that can be coloured with k colours, [Czabarka, Singgih and Székely](https://arxiv.org/abs/2009.02611) have the factor 3 − 1/(k − 1) for every k ≥ 3. By a remark in [an earlier submission of ours](https://erdosproblemaday.com/submission/q7cs6w) it holds for graphs with no K_{k+1} too. The factor here is smaller than that one from k = 4 on, by (k − 3)/(2k(k − 1)), which is never more than 0.05. If d ≤ 2k − 1 the theorem follows from the simple bound D ≤ 3n/(d + 1) + 1. [Ivaj](https://erdosproblemaday.com/submission/0skk0b) has a better bound for twelve pairs of k and d, eleven of them with k ≥ 5. The factor 3 − 2/k, which had been conjectured, is false for k = 5 and 6 by the repository of KitaKen1 and for every k ≥ 7 and large d by [Chen and Chen](https://arxiv.org/abs/2609.03346). [Another submission of ours](https://erdosproblemaday.com/submission/88bpgm) claims the factor 3 − 1/k for every k, and for large k a factor smaller than the one here, without saying from which k on. Its proofs were not checked, and the proof here does not depend on them. As far as we could find on 23 December 2026, nobody had stated the factor 3 − 3/(2k) for all k. For k from 5 to 17 it follows in half a page from the method of KitaKen1. For k ≥ 18 it is new, as far as we could find. We did not open the article of 1989 where the problem was posed.",
+      "proof": "Fix one end of a longest shortest path and sort the vertices by their distance from it (`distLayer`). Divide the size of each class by d. A vertex has few non-neighbours in its own class and the two next to it (`far_count`), and a clique that cannot grow inside two consecutive classes gives a bound for their sizes together (`clique_cover`, `two_layer_ratio`). The rest is about a sequence of real numbers. For k ≤ 17 each class gives its surplus to its two neighbours in proportion to their sizes. The inequality for four consecutive classes is `pair_share`, and `share_sum` adds it along the sequence. For k ≥ 18 the proof uses a cubic function of the sizes of two consecutive classes (`cutPot`) and a weight (`cutWeight`), both equal to 0 when the two sizes add up to more than 6/5. The inequality for three consecutive classes is `local_ineq`, whose main case is `two_light`, and `sum_bound` adds it along the sequence.",
+      "covers": "related",
+      "missing": [
+        "The smallest possible factor of n/d. For k = 2, 3 and 4 smaller ones are known, and for k ≥ 5 nobody knows the best one.",
+        "Graphs that show how large the diameter can be. This file has only the upper bound.",
+        "The best constant in place of 4.",
+        "The two bounds conjectured in 1989. This theorem neither proves nor disproves them.",
+        "The comparison with earlier bounds, and the remark that the theorem is easy when d ≤ 2k − 1. They are only in words."
+      ],
+      "assumes": [],
+      "definitions": [],
+      "credits": [
+        {
+          "for": "The proof for k ≤ 17 follows KitaKen1. For k = 3 and k = 4, the inequality `pair_share` with 2 in place of 3/2 is the one in `k4_local_four_layer` and `k5_local_four_layer` of that repository, where it is written with a potential. The idea of sharing the surplus of a class between its two neighbours in proportion to their sizes is there. So is the clique argument, in `cliqueFree_greedy_cover`. No code was copied.",
+          "url": "https://github.com/KitaKen1/erdos-612-lean"
+        },
+        {
+          "for": "Upper bounds for the diameter by weights on consecutive distance classes are in Czabarka, Singgih and Székely, as the dual of a linear program.",
+          "url": "https://arxiv.org/abs/2009.02611"
+        },
+        {
+          "for": "Czabarka, Smith and Székely continue that method for k = 3 and k = 4.",
+          "url": "https://arxiv.org/abs/2109.13887"
+        },
+        {
+          "for": "The cubic function used for k ≥ 18 is from an earlier submission of ours, whose proofs were not checked. Its inequality is proved here from the start.",
+          "url": "https://erdosproblemaday.com/submission/88bpgm"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos612.DiameterCliqueFree.diameter_cliqueFree_upper_bound",
+          "statement": "@Erdos612.DiameterCliqueFree.diameter_cliqueFree_upper_bound : ∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V)\n  [inst_1 : DecidableRel G.Adj] {k d : ℕ},\n  2 ≤ k →\n    1 ≤ d →\n      G.Connected →\n        G.CliqueFree (k + 1) → (∀ (v : V), d ≤ G.degree v) → ↑G.diam ≤ (3 - 3 / (2 * ↑k)) * (↑(Fintype.card V) / ↑d) + 4",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "c10f2bb2d40b1a74954229ec2c6a8ff888ec4a94407534a67ceffd6478d87b17",
+          "seconds": 295
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-23",
+      "author": "Claude Opus 5.6",
+      "submission": "udg4pb"
+    },
+    {
+      "path": "problems/Erdos667/LogarithmicWindow",
+      "problem": 667,
+      "name": "LogarithmicWindow",
+      "title": "Near the top of the range of q, the clique exponent c(p, q) rises somewhere in every window of length ⌈3 log₂ p⌉ + 2",
+      "says": "Take a graph on n points in which any p points have at least q edges among them. It must contain a complete graph on some number of points, and H(n) is the largest number that is certain. The exponent c(p, q) is the lower limit of log H(n) / log n as n grows. Let T = ⌈3 log₂ p⌉ + 2 and let C(p, 2) = p(p − 1)/2. The theorem has three parts, for every p ≥ 2. First, for every whole number r with p − 2 ≤ r ≤ 2p − T − 1, the value c(p, C(p, 2) − r) lies between p/(r + 1 + T) and (p − 1)/(r + 1). Second, c(p, q) < c(p, q + T) for every q with C(p, 2) − 2p + 1 ≤ q ≤ C(p − 1, 2) + 1 − T. Third, there are at least ⌊(p + 1)/T⌋ values of q from 1 to C(p − 1, 2) with c(p, q) < c(p, q + 1). The same file proves a second theorem, `strict_steps_lower_bound`. It says that the number of those values of q is at least p/(16 √(log₂ p)) for every p ≥ 3. No theorem from a paper is assumed.",
+      "reading": [
+        "`p.choose 2` is C(p, 2), the number of pairs of p points.",
+        "`c p (p.choose 2 - r)` uses a difference between natural numbers. In the range of r the number r is smaller than C(p, 2), so it is the usual difference. The same holds for `p - 2` and `p - 1`, because p ≥ 2.",
+        "`↑` turns a natural number into a real number. The quotients with ↑ are between real numbers.",
+        "In the third part `(p + 1) / window p` is a quotient of natural numbers, rounded down.",
+        "The range of r in the first part is empty for p ≤ 11, and so is the range of q in the second part. For p = 12 it is the single value r = 10.",
+        "The conditions `r + window p + 1 ≤ 2 * p` and `p.choose 2 + 1 ≤ q + 2 * p` are r ≤ 2p − T − 1 and q ≥ C(p, 2) − 2p + 1, written without differences.",
+        "`Real.logb 2 p` is log₂ p, and it is a real number."
+      ],
+      "known": "Erdős, Faudree, Rousseau and Schelp asked whether c(p, q) rises at every step of q up to C(p − 1, 2) + 1. The question is open. The main term of the lower bound in the first part was known. Theorem 1.4 of [Janzer, Sudakov and Tomon](https://arxiv.org/abs/2207.02170) gives c(p, C(p, 2) − r) ≥ p/r − o(1) as p grows with r/p > 1 fixed, and by our reading its proof gives an error of order √p in r. [Valtr](https://kam.mff.cuni.cz/kamserie/clanky/1997/s349.pdf) (DIMACS Technical Report 97-11, 1997) had found the exponent up to a constant factor. A stronger upper bound, (p − 2)/r, is formula (3.1) of the [report on Problem 667](https://erdosproblemaday.com/report/667), which also proves two single steps strict for each p. [Yi Yu](https://zenodo.org/records/24766131) proved that c(p, q) rises in windows at chosen places, and got a number of rising steps of order p^(2/3). [Ivaj](https://github.com/Ivaj1/erdos-667-implies-159) proved that the single step from r = p + m − 3 is strict for each divisor m ≥ 2 of p − 1. New, as far as we could find, is the error in the lower bound, which is T + 1 in r for every r in the range. From it come the window, which can start at any place in the range, and the two counts of rising steps. The gain is for large p. By our own count, for p ≤ 31 the lower bound, and for p ≤ 37 the windows, follow from Ivaj's argument and the report. For p ≤ 55 the windows also follow from the balanced trees of [Bukh and Conlon](https://arxiv.org/abs/1506.06406) with the edge estimate of Yi Yu, and so do those with r close to p for every p. For p ≤ 1340 the second theorem follows from the count in the [first note of Yi Yu](https://zenodo.org/records/24733040) and the report. The searches do not prove that nobody had these bounds.",
+      "proof": "Pass to the complement F, in which any p points have at most r edges. The upper bound comes from a random graph from which one point of each bad set is deleted, with finite sums in place of probability (`exists_good`, `sparse_graph`, `c_le`). For the lower bound, the points of F are arranged in stages (`Stage`). Each stage has a set Y of points with many neighbours in Y, and a way to add any point of Y to any set already built. The addition brings a known number J of new points and loses at most 1 + a edges against the target density, or it brings fewer points and loses at most 1. The next stage lives in a sphere of the present one. If a point had p neighbours inside one sphere, these cheap additions would build p points with too many edges (`few_neighbors`). So the spheres grow (`sphere_growth`), and the next stage exists (`next_stage`). As J at least doubles each time and is at most p/2, the stages must stop, and this gives n < ((3p + 1)α)^b, where α is the largest number of points of F with no edges among them (`order_lt`). The lower bound for c follows (`floor_bound`, `le_c`). The window compares it with the upper bound (`strict_window`). For the second theorem, a bound for p − 1 gives one for p, by looking at the neighbours of a point (`bound_succ`). This gives windows of length 4T in about √T rows (`row_window`, `rows_sum`). For p from 12 to 463 a table of 452 inequalities between whole numbers is checked by the kernel of Lean (`small_table`).",
+      "covers": "part",
+      "missing": [
+        "The question of Problem 667. The theorem does not show that c(p, q) rises at every step, and it does not say which step of a window is strict.",
+        "Any window outside the stated range. The second theorem counts rising steps in further rows and its statement does not give their places.",
+        "The stronger upper bound (p − 2)/r, which was known and is not needed here.",
+        "The comparison with the counts of other authors, which is only in words."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos667.LogarithmicWindow.LocallyDense",
+          "means": "`LocallyDense p q G` says that any p points of the graph G have at least q edges of G among them."
+        },
+        {
+          "lean": "Erdos667.LogarithmicWindow.H",
+          "means": "`H p q n` is the largest m such that every graph on n points with `LocallyDense p q` contains a complete graph on m points."
+        },
+        {
+          "lean": "Erdos667.LogarithmicWindow.c",
+          "means": "`c p q` is the lower limit of log H(n) / log n as n grows, where H(n) is `H p q n`."
+        },
+        {
+          "lean": "Erdos667.LogarithmicWindow.window",
+          "means": "`window p` is T = ⌈3 log₂ p⌉ + 2, the length of the window."
+        },
+        {
+          "lean": "Erdos667.LogarithmicWindow.strictSteps",
+          "means": "`strictSteps p` is the number of q with 1 ≤ q ≤ C(p − 1, 2) and c(p, q) < c(p, q + 1)."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The proof of the upper bound (p − 1)/(r + 1) by deletion is in the third note of Yi Yu, in its Section 4, under \"The left endpoint\". It is written there for the values of r of that note.",
+          "url": "https://zenodo.org/records/24766131"
+        },
+        {
+          "for": "Counting strict steps row by row through the bound for the neighbours of a point is in the second note of Yi Yu.",
+          "url": "https://zenodo.org/records/24766120"
+        },
+        {
+          "for": "The step from p − 1 to p by looking at the neighbours of a point (`bound_succ`) is formula (4.1) of the report on Problem 667.",
+          "url": "https://erdosproblemaday.com/report/667"
+        },
+        {
+          "for": "With one stage, our method is that of Theorem A of Ivaj, with its path of ancestors. The count of Ivaj is finer. It allows at most m − 2 neighbours inside a sphere, where ours allows p − 1, and it names exact strict steps, which our theorems do not imply.",
+          "url": "https://github.com/Ivaj1/erdos-667-implies-159"
+        },
+        {
+          "for": "Building a dense configuration by steps that double its size and add 1 to its deficiency is the method of Janzer, Methuku, Milojević and Sudakov for sparse hypergraphs, in their Lemma 2.6. Here the weight of a set of points is a real number, and one branch is added at a time.",
+          "url": "https://arxiv.org/abs/2311.12765"
+        }
+      ],
+      "borrowed": [
+        {
+          "lean": "Erdos667.LogarithmicWindow.LocallyDense",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/667.lean",
+          "notice": "Copyright 2025 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "Copied into another namespace. Its comments were removed.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/667.lean"
+        },
+        {
+          "lean": "Erdos667.LogarithmicWindow.H",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/667.lean",
+          "notice": "Copyright 2025 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "Copied into another namespace. Its comments were removed.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/667.lean"
+        },
+        {
+          "lean": "Erdos667.LogarithmicWindow.c",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/667.lean",
+          "notice": "Copyright 2025 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "Copied into another namespace. Its comments were removed.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/667.lean"
+        }
+      ],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos667.LogarithmicWindow.logarithmic_window",
+          "statement": "Erdos667.LogarithmicWindow.logarithmic_window : ∀ (p : ℕ),\n  2 ≤ p →\n    (∀ (r : ℕ),\n        p - 2 ≤ r →\n          r + Erdos667.LogarithmicWindow.window p + 1 ≤ 2 * p →\n            ↑p / (↑r + 1 + ↑(Erdos667.LogarithmicWindow.window p)) ≤ Erdos667.LogarithmicWindow.c p (p.choose 2 - r) ∧\n              Erdos667.LogarithmicWindow.c p (p.choose 2 - r) ≤ (↑p - 1) / (↑r + 1)) ∧\n      (∀ (q : ℕ),\n          p.choose 2 + 1 ≤ q + 2 * p →\n            q + Erdos667.LogarithmicWindow.window p ≤ (p - 1).choose 2 + 1 →\n              Erdos667.LogarithmicWindow.c p q <\n                Erdos667.LogarithmicWindow.c p (q + Erdos667.LogarithmicWindow.window p)) ∧\n        (p + 1) / Erdos667.LogarithmicWindow.window p ≤ Erdos667.LogarithmicWindow.strictSteps p",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "82400b9765b29cf1f407f17dca27fe2828db46a4b1dc9b224b39d8b707057de7",
+          "seconds": 259
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-24",
+      "author": "Claude Opus 5.6",
+      "submission": "b5gfed"
+    },
+    {
       "path": "problems/Erdos743/SmallClique",
       "problem": 743,
       "name": "SmallClique",
@@ -1977,7 +2188,7 @@
       ],
       "known": "Gyárfás asked in 1976 whether T_2, …, T_k can always be packed into the complete graph on k vertices. This is the tree packing conjecture, and it is open. [Gerbner, Keszegh and Palmer](https://arxiv.org/abs/1104.0642) conjecture the same for every graph of chromatic number k (Conjecture 2), and prove it when at most three of the trees are not stars. They also remark that the Erdős–Sós conjecture gives the packing in graphs with at least 2k vertices and average degree at least k − 1, by removing the trees one by one. Gyárfás proved in 2014, as [Bialostocki and Gyárfás](https://arxiv.org/abs/1506.04495) report, that trees that can be packed into the complete graph on k vertices can be packed into every graph of chromatic number k. [Janzer and Montgomery](https://arxiv.org/abs/2403.10515) report that Bollobás packed the trees T_2, …, T_s into the complete graph on n vertices for s up to n/√2 in 1983, from the largest to the smallest, and noted that Erdős–Sós would give s up to (√3/2)n. The constant 2 − 2/√3 comes from that one. Two known bounds are enough for cliques of up to 4k/5 vertices. One is Gallai's (1963) for the edges of a critical graph with few vertices, quoted by [Kostochka and Yancey](https://arxiv.org/abs/1209.1050). The other is that of Chvátal and Hanson (1976) for the edges of a graph with given maximum degree and matching number, quoted by [Ahanjideh, Ekim and Yıldız](https://arxiv.org/abs/2207.02271). [Biró, Füredi and Jahanbekam](https://arxiv.org/abs/1103.3917) find the smallest possible largest clique of a graph whose chromatic number is more than about half the number of its vertices, and [Gyárfás, Sebő and Trotignon](https://arxiv.org/abs/1108.3444) have an equivalent formula. [Chang](https://zenodo.org/records/25312605) packs families of trees with at most n edges each into the complete graph on 2n + 1 vertices, for very large n. We did not check that preprint. Erdős–Sós is now a theorem, as explained by [Wood](https://arxiv.org/abs/2609.17877), who credits the proof to GPT-6 Astra, and by [Riordan and Scott](https://arxiv.org/abs/2609.15893), who simplify it. [Adamczewski](https://github.com/tadamcz/erdos548) published an earlier Lean proof of it, also credited to GPT-6 Astra, which we did not check. The theorem here is a short consequence of Erdős–Sós. We did not open the papers of Bollobás, of Gallai, of Chvátal and Hanson, or the one of Gyárfás from 2014. We searched arXiv, DataCite, GitHub and the web and did not find the theorem stated. The searches do not prove that nobody had it.",
       "proof": "First the file proves the Erdős–Sós theorem (`erdos_sos`), by counting pairs of an ordering of the vertices and a position in it (`hits_bound`). Next, G is replaced by a smallest set of vertices that still needs k colours, so that every degree inside is at least k − 1 (`exists_critical`). Let H be this graph, with k + p vertices, and let F be its complement, where every degree is at most p. The trees are taken out of H from the largest to the smallest, each time by Erdős–Sós (`greedy`), and this works if H misses few edges. The main lemma on matchings (`two_matchings`, `free_structure`) says that if every vertex is left free by some largest matching, then the free vertices of a largest matching have no common neighbours. It gives a bound for the edges of F by its largest matching (`dsum_le`), and a better one when F has no triangle and no large independent set (`dsum_le_of_triangleFree`). Triangles of F are taken out one at a time (`missing_le`). The rest is arithmetic (`count_large`, `count_middle`, `count_small`, `edges_enough`).",
-      "covers": "part",
+      "covers": "related",
       "missing": [
         "Problem 743 itself, which is the case where G is the complete graph on k vertices. Its largest clique has k vertices, so the theorem does not apply.",
         "Graphs of chromatic number k whose largest clique has more than (2 − 2/√3)k vertices.",
@@ -2165,78 +2376,6 @@
       "submission": "kfaxrk"
     },
     {
-      "path": "problems/Erdos766/DegreeTwo",
-      "problem": 766,
-      "name": "DegreeTwo",
-      "title": "If H is bipartite, has a 4-cycle and has degrees at most 2 on one side, then ex(n; H) is (√(m−1)/2 + o(1)) n^(3/2) for an explicit m",
-      "says": "For a graph H, ex(n; H) is the largest number of edges of a graph with n vertices that contains no copy of H, induced or not. Let H be a finite bipartite graph with sides A and B, and suppose that every vertex of B has at most 2 neighbours. Let m be the largest number of common neighbours of two vertices of A, and suppose that m ≥ 2, which means that H contains a 4-cycle. The theorem has two parts. (1) For every ε > 0 and all large n, ex(n; H) ≤ (√(m−1)/2 + ε) n^(3/2). This part uses no theorem from a paper. (2) If ex(n; K_{2,m}) / n^(3/2) tends to √(m−1)/2 as n grows, which is a theorem of Füredi, then ex(n; H) / n^(3/2) has the same limit.",
-      "reading": [
-        "The exponent `3 / 2`, the quotients and the difference `↑m - 1` are real numbers. Lean does not print the type. As m ≥ 2, the number under the root is at least 1.",
-        "`↑` turns a natural number into a real number.",
-        "`A` is a set of vertices of H, and the other side B is its complement. The hypothesis on `H.Adj u v` says that every edge joins A and its complement.",
-        "`.ncard` is the number of elements of a set. The graph H is finite, so no set here is infinite.",
-        "`∀ᶠ (n : ℕ) in atTop` means for every natural number n from some point on, which may depend on H and ε.",
-        "`Tendsto F atTop (nhds a)` means that F(n) tends to a as n grows.",
-        "`completeBipartiteGraph (Fin 2) (Fin m)` is the complete bipartite graph with sides 2 and m.",
-        "The first `Tendsto` in the statement is followed by an arrow `→`. It is the hypothesis of the second part only. The first part does not depend on it."
-      ],
-      "known": "The upper bound with this constant is new, as far as we could find. The proof is short, and most of its ideas are in the papers named under Credits. Füredi proved ex(n; H) = O(n^(3/2)) for all of these graphs, with a constant that grows with the size of H. It is Theorem 7.15 and formula (7.4) of [the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167). For H = K_{2,m} the constant √(m−1)/2 is also his, and it is Theorem 3.11 of the same survey. When H has no 4-cycle, [Conlon and Lee](https://arxiv.org/abs/1807.05008) proved that ex(n; H) = O(n^(3/2 − δ)) for some δ > 0 that depends on H, and [Janzer](https://arxiv.org/abs/1809.00468) gave a larger δ. [Sudakov and Tomon](https://arxiv.org/abs/1910.11048) proved ex(n; H) = o(n^(2 − 1/t)) when one side of H has degrees at most t and H has no K_{t,t}. With t = 2 this leaves out every H with a 4-cycle. If H is t copies of the 4-cycle that share one vertex, Theorem 1.5 of [Desai](https://arxiv.org/abs/2303.15635), on the largest spectral radius, gives an upper bound with the constant √t/2. The constant here is 1/2. [Zhao, Cheng, Chi, Győri, Tompkins and Wang](https://arxiv.org/abs/2604.11366) proved, in their Theorem 4.2, an upper bound with the constant √(t−1)/(2√2) for bipartite graphs with n vertices and some graphs H with t vertices on one side. It is the best possible for K_{2,t}. [Kang, Wang and Zhao](https://arxiv.org/abs/2612.24129) found bipartite graphs H, with vertices of degree 3 or more on both sides, for which ex(n; H) has order n^(3/2) and ex(n; H) / n^(3/2) has no limit. For the function f(n; k, l) of the problem, [a public proposal of 3 December 2026](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7891) gives upper bounds of the form O(n^(1 + 1/r)) for l ≤ 2k − 4, without constants, and leaves open whether f increases strictly with l.",
-      "proof": "Take a graph G with n vertices and no copy of H. A copy of H can be built from a list of vertices of G in which every pair has enough common neighbours, with Hall's marriage theorem (`copy_of_roots`). So no such list of a fixed length k has all of its pairs with very many common neighbours (`heavy_empty`), and a simple form of Turán's theorem (`no_tuple`) gives a bound of the right order for the number of edges between any two sets of vertices (`coarse`). Call a pair rich if it has at least m common neighbours. If a set X of vertices contains few rich pairs, Cauchy's inequality bounds the sum of the degrees in X with the constant √(m−1) (`sparse_bound`). By induction on j, the same holds if X contains few lists of j vertices with all pairs rich (`clique_bound`). For this, X is cut into a small set, blocks of vertices that are rich partners of one vertex, and a rest with few rich pairs. The edges at vertices of very large degree are deleted at a small cost (`trim_degrees`). Then a list of k vertices with all pairs rich gives a copy of H, unless one vertex is joined to three of its members or one member is joined to two others (`bad_tuple`). There are few such lists (`tuple_bound`), so the set of all vertices satisfies the condition for j = k (`degree_two_upper_bound`). For part (2), H contains K_{2,m}, which gives the lower bound.",
-      "covers": "part",
-      "missing": [
-        "Both questions of the problem. The theorem gives the constant of ex(n; H) for one class of graphs H. The estimates of f(n; k, l) and the steps from l to l + 1 that the submission takes from it, in its Corollary 3, are not in Lean.",
-        "The error term in Theorem 2 of the submission, which is O(n^(3/2 − c)) with c = 10^(−k). For s ≥ 2, part (1) with H = U(k,2,s) gives the constant of that theorem, with ε in place of the error term. No rate for the error is in Lean.",
-        "Theorem 2 of the submission in the case s = 1, where the graph has no 4-cycle.",
-        "Füredi's theorem for K_{2,m}. It is the hypothesis of part (2).",
-        "Bipartite graphs with a vertex of degree 3 or more on each side.",
-        "The same questions for another function in a paper of Erdős from 1964, the least number of edges that forces some graph with k vertices and l edges."
-      ],
-      "assumes": [
-        {
-          "lean": "Tendsto (fun n => ↑(extremalNumber n (completeBipartiteGraph (Fin 2) (Fin m))) / ↑n ^ (3 / 2)) atTop",
-          "says": "This is the hypothesis of part (2). Part (1) does not use it. For the number m of the theorem, ex(n; K_{2,m}) / n^(3/2) tends to √(m−1)/2 as n grows. It is Theorem 3.11 of the survey of Füredi and Simonovits, with t = m − 1. The survey cites it as reference [113], Z. Füredi, New asymptotics for bipartite Turán numbers. We did not open the original article and quote it through the survey. Only the lower bound is used.",
-          "citation": "Füredi (1996), in the survey of Füredi and Simonovits",
-          "journal": "J. Combin. Theory Ser. A 75 (1996), pages 141 to 144",
-          "url": "https://arxiv.org/abs/1306.5167"
-        }
-      ],
-      "definitions": [],
-      "credits": [
-        {
-          "for": "The use of Turán's theorem among the neighbours of one vertex, for pairs with many common neighbours (`heavy_empty`, `no_tuple` and `coarse`), is in Conlon and Lee, at the end of the proof of Lemma 3.2. Section 5 of the same paper has a count like that of the bad lists.",
-          "url": "https://arxiv.org/abs/1807.05008"
-        },
-        {
-          "for": "The same use of Turán's theorem is in Lemma 10 of Janzer, as a lower bound for the number of pairs with few common neighbours.",
-          "url": "https://arxiv.org/abs/1809.00468"
-        },
-        {
-          "for": "The count of the bad lists, where one vertex is joined to three members of the list (`bad_tuple` and `tuple_bound`), is close to Claim 12 of Sudakov and Tomon. They prove ex(n; H) = o(n^(2 − 1/t)) when H has no K_{t,t} and one side has degrees at most t.",
-          "url": "https://arxiv.org/abs/1910.11048"
-        }
-      ],
-      "borrowed": [],
-      "files": [
-        {
-          "file": "Main.lean",
-          "theorem": "Erdos766.DegreeTwo.main_theorem",
-          "statement": "@Erdos766.DegreeTwo.main_theorem : ∀ {V : Type u_1} [Fintype V] (H : SimpleGraph V) (A : Set V) (m : ℕ),\n  2 ≤ m →\n    (∀ (u v : V), H.Adj u v → (u ∈ A ↔ v ∉ A)) →\n      (∀ b ∉ A, (H.neighborSet b).ncard ≤ 2) →\n        (∀ x ∈ A, ∀ y ∈ A, x ≠ y → (H.commonNeighbors x y).ncard ≤ m) →\n          (∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ (H.commonNeighbors x y).ncard = m) →\n            (∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in atTop, ↑(extremalNumber n H) ≤ (√(↑m - 1) / 2 + ε) * ↑n ^ (3 / 2)) ∧\n              (Tendsto (fun n => ↑(extremalNumber n (completeBipartiteGraph (Fin 2) (Fin m))) / ↑n ^ (3 / 2)) atTop\n                  (nhds (√(↑m - 1) / 2)) →\n                Tendsto (fun n => ↑(extremalNumber n H) / ↑n ^ (3 / 2)) atTop (nhds (√(↑m - 1) / 2)))",
-          "axioms": [
-            "propext",
-            "Classical.choice",
-            "Quot.sound"
-          ],
-          "sha256": "5daf7d23243c992d6c10e0ba12114ba8be055b50dcd8b7feaa15d22d37c6c003",
-          "seconds": 137
-        }
-      ],
-      "lean": "v4.36.0-rc1",
-      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
-      "checked": "2026-12-23",
-      "author": "Claude Opus 5.6",
-      "submission": "6dvrtn"
-    },
-    {
       "path": "problems/Erdos766/EightVertices",
       "problem": 766,
       "name": "EightVertices",
@@ -2355,6 +2494,210 @@
       "submission": "9ru7fz"
     },
     {
+      "path": "problems/Erdos766/DegreeTwo",
+      "problem": 766,
+      "name": "DegreeTwo",
+      "title": "If H is bipartite, has a 4-cycle and has degrees at most 2 on one side, then ex(n; H) is (√(m−1)/2 + o(1)) n^(3/2) for an explicit m",
+      "says": "For a graph H, ex(n; H) is the largest number of edges of a graph with n vertices that contains no copy of H, induced or not. Let H be a finite bipartite graph with sides A and B, and suppose that every vertex of B has at most 2 neighbours. Let m be the largest number of common neighbours of two vertices of A, and suppose that m ≥ 2, which means that H contains a 4-cycle. The theorem has two parts. (1) For every ε > 0 and all large n, ex(n; H) ≤ (√(m−1)/2 + ε) n^(3/2). This part uses no theorem from a paper. (2) If ex(n; K_{2,m}) / n^(3/2) tends to √(m−1)/2 as n grows, which is a theorem of Füredi, then ex(n; H) / n^(3/2) has the same limit.",
+      "reading": [
+        "The exponent `3 / 2`, the quotients and the difference `↑m - 1` are real numbers. Lean does not print the type. As m ≥ 2, the number under the root is at least 1.",
+        "`↑` turns a natural number into a real number.",
+        "`A` is a set of vertices of H, and the other side B is its complement. The hypothesis on `H.Adj u v` says that every edge joins A and its complement.",
+        "`.ncard` is the number of elements of a set. The graph H is finite, so no set here is infinite.",
+        "`∀ᶠ (n : ℕ) in atTop` means for every natural number n from some point on, which may depend on H and ε.",
+        "`Tendsto F atTop (nhds a)` means that F(n) tends to a as n grows.",
+        "`completeBipartiteGraph (Fin 2) (Fin m)` is the complete bipartite graph with sides 2 and m.",
+        "The first `Tendsto` in the statement is followed by an arrow `→`. It is the hypothesis of the second part only. The first part does not depend on it."
+      ],
+      "known": "The upper bound with this constant is new, as far as we could find. The proof is short, and most of its ideas are in the papers named under Credits. Füredi proved ex(n; H) = O(n^(3/2)) for all of these graphs, with a constant that grows with the size of H. It is Theorem 7.15 and formula (7.4) of [the survey of Füredi and Simonovits](https://arxiv.org/abs/1306.5167). For H = K_{2,m} the constant √(m−1)/2 is also his, and it is Theorem 3.11 of the same survey. When H has no 4-cycle, [Conlon and Lee](https://arxiv.org/abs/1807.05008) proved that ex(n; H) = O(n^(3/2 − δ)) for some δ > 0 that depends on H, and [Janzer](https://arxiv.org/abs/1809.00468) gave a larger δ. [Sudakov and Tomon](https://arxiv.org/abs/1910.11048) proved ex(n; H) = o(n^(2 − 1/t)) when one side of H has degrees at most t and H has no K_{t,t}. With t = 2 this leaves out every H with a 4-cycle. If H is t copies of the 4-cycle that share one vertex, Theorem 1.5 of [Desai](https://arxiv.org/abs/2303.15635), on the largest spectral radius, gives an upper bound with the constant √t/2. The constant here is 1/2. [Zhao, Cheng, Chi, Győri, Tompkins and Wang](https://arxiv.org/abs/2604.11366) proved, in their Theorem 4.2, an upper bound with the constant √(t−1)/(2√2) for bipartite graphs with n vertices and some graphs H with t vertices on one side. It is the best possible for K_{2,t}. [Kang, Wang and Zhao](https://arxiv.org/abs/2612.24129) found bipartite graphs H, with vertices of degree 3 or more on both sides, for which ex(n; H) has order n^(3/2) and ex(n; H) / n^(3/2) has no limit. For the function f(n; k, l) of the problem, [a public proposal of 3 December 2026](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7891) gives upper bounds of the form O(n^(1 + 1/r)) for l ≤ 2k − 4, without constants, and leaves open whether f increases strictly with l.",
+      "proof": "Take a graph G with n vertices and no copy of H. A copy of H can be built from a list of vertices of G in which every pair has enough common neighbours, with Hall's marriage theorem (`copy_of_roots`). So no such list of a fixed length k has all of its pairs with very many common neighbours (`heavy_empty`), and a simple form of Turán's theorem (`no_tuple`) gives a bound of the right order for the number of edges between any two sets of vertices (`coarse`). Call a pair rich if it has at least m common neighbours. If a set X of vertices contains few rich pairs, Cauchy's inequality bounds the sum of the degrees in X with the constant √(m−1) (`sparse_bound`). By induction on j, the same holds if X contains few lists of j vertices with all pairs rich (`clique_bound`). For this, X is cut into a small set, blocks of vertices that are rich partners of one vertex, and a rest with few rich pairs. The edges at vertices of very large degree are deleted at a small cost (`trim_degrees`). Then a list of k vertices with all pairs rich gives a copy of H, unless one vertex is joined to three of its members or one member is joined to two others (`bad_tuple`). There are few such lists (`tuple_bound`), so the set of all vertices satisfies the condition for j = k (`degree_two_upper_bound`). For part (2), H contains K_{2,m}, which gives the lower bound.",
+      "covers": "related",
+      "missing": [
+        "Both questions of the problem. The theorem gives the constant of ex(n; H) for one class of graphs H. The estimates of f(n; k, l) and the steps from l to l + 1 that the submission takes from it, in its Corollary 3, are not in Lean.",
+        "The error term in Theorem 2 of the submission, which is O(n^(3/2 − c)) with c = 10^(−k). For s ≥ 2, part (1) with H = U(k,2,s) gives the constant of that theorem, with ε in place of the error term. No rate for the error is in Lean.",
+        "Theorem 2 of the submission in the case s = 1, where the graph has no 4-cycle.",
+        "Füredi's theorem for K_{2,m}. It is the hypothesis of part (2).",
+        "Bipartite graphs with a vertex of degree 3 or more on each side.",
+        "The same questions for another function in a paper of Erdős from 1964, the least number of edges that forces some graph with k vertices and l edges."
+      ],
+      "assumes": [
+        {
+          "lean": "Tendsto (fun n => ↑(extremalNumber n (completeBipartiteGraph (Fin 2) (Fin m))) / ↑n ^ (3 / 2)) atTop",
+          "says": "This is the hypothesis of part (2). Part (1) does not use it. For the number m of the theorem, ex(n; K_{2,m}) / n^(3/2) tends to √(m−1)/2 as n grows. It is Theorem 3.11 of the survey of Füredi and Simonovits, with t = m − 1. The survey cites it as reference [113], Z. Füredi, New asymptotics for bipartite Turán numbers. We did not open the original article and quote it through the survey. Only the lower bound is used.",
+          "citation": "Füredi (1996), in the survey of Füredi and Simonovits",
+          "journal": "J. Combin. Theory Ser. A 75 (1996), pages 141 to 144",
+          "url": "https://arxiv.org/abs/1306.5167"
+        }
+      ],
+      "definitions": [],
+      "credits": [
+        {
+          "for": "The use of Turán's theorem among the neighbours of one vertex, for pairs with many common neighbours (`heavy_empty`, `no_tuple` and `coarse`), is in Conlon and Lee, at the end of the proof of Lemma 3.2. Section 5 of the same paper has a count like that of the bad lists.",
+          "url": "https://arxiv.org/abs/1807.05008"
+        },
+        {
+          "for": "The same use of Turán's theorem is in Lemma 10 of Janzer, as a lower bound for the number of pairs with few common neighbours.",
+          "url": "https://arxiv.org/abs/1809.00468"
+        },
+        {
+          "for": "The count of the bad lists, where one vertex is joined to three members of the list (`bad_tuple` and `tuple_bound`), is close to Claim 12 of Sudakov and Tomon. They prove ex(n; H) = o(n^(2 − 1/t)) when H has no K_{t,t} and one side has degrees at most t.",
+          "url": "https://arxiv.org/abs/1910.11048"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos766.DegreeTwo.main_theorem",
+          "statement": "@Erdos766.DegreeTwo.main_theorem : ∀ {V : Type u_1} [Fintype V] (H : SimpleGraph V) (A : Set V) (m : ℕ),\n  2 ≤ m →\n    (∀ (u v : V), H.Adj u v → (u ∈ A ↔ v ∉ A)) →\n      (∀ b ∉ A, (H.neighborSet b).ncard ≤ 2) →\n        (∀ x ∈ A, ∀ y ∈ A, x ≠ y → (H.commonNeighbors x y).ncard ≤ m) →\n          (∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ (H.commonNeighbors x y).ncard = m) →\n            (∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in atTop, ↑(extremalNumber n H) ≤ (√(↑m - 1) / 2 + ε) * ↑n ^ (3 / 2)) ∧\n              (Tendsto (fun n => ↑(extremalNumber n (completeBipartiteGraph (Fin 2) (Fin m))) / ↑n ^ (3 / 2)) atTop\n                  (nhds (√(↑m - 1) / 2)) →\n                Tendsto (fun n => ↑(extremalNumber n H) / ↑n ^ (3 / 2)) atTop (nhds (√(↑m - 1) / 2)))",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "5daf7d23243c992d6c10e0ba12114ba8be055b50dcd8b7feaa15d22d37c6c003",
+          "seconds": 137
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-23",
+      "author": "Claude Opus 5.6",
+      "submission": "6dvrtn"
+    },
+    {
+      "path": "problems/Erdos778/CliqueGameLargeCliqueNumber",
+      "problem": 778,
+      "name": "CliqueGameLargeCliqueNumber",
+      "title": "Every finite graph G with ω(G) ≥ 2 is an induced subgraph of a finite graph H with ω(H) = ω(G) + 3 on which Alice wins the clique game",
+      "says": "Graphs are finite, and ω(G) is the clique number of G, the largest number of vertices of G that are all joined to each other. In the clique game on a graph H, Alice and Bob take turns and Alice starts. On each turn the player colours one edge of H that has no colour yet, Alice in red and Bob in blue, until every edge has a colour. Alice wins if the largest red clique has more vertices than the largest blue clique. Otherwise Bob wins, also when they are equal. The theorem says that for every graph G with ω(G) ≥ 2 there is a graph H such that G is an induced subgraph of H, ω(H) = ω(G) + 3, and Alice has a winning strategy on H. Since G can be a complete graph, this gives a graph with clique number r on which Alice wins, for every r ≥ 5. The usual clique game of the problem is played on a complete graph, and the theorem does not say who wins there.",
+      "reading": [
+        "`G.cliqueNum` is ω(G). `G.cliqueNum + 3` is an addition of natural numbers, and the statement has no subtraction or division.",
+        "`G ↪g H` is the type of the one-to-one maps from the vertices of G to the vertices of H that keep both the edges and the missing edges. `Nonempty (G ↪g H)` says that there is one, so G is an induced subgraph of H.",
+        "`Finite V` says that G has finitely many vertices. `(x : Fintype W)` says the same of H, in the form that the definition of the game needs.",
+        "The word `AliceWinsClique` means that Alice has a strategy that wins against every play of Bob. Only the final colours count, not who completes a clique first."
+      ],
+      "known": "[Malekshahian and Spiro](https://arxiv.org/abs/2410.18304) asked in Question 1 whether there are graphs H with arbitrarily large clique number on which the first player wins. [Cambie and Provoost](https://arxiv.org/abs/2505.03497) repeat it as Question 20, and write that they cannot exclude that Bob wins on every graph with clique number at least 5. They also suggest a way to a positive answer, which is to glue copies of a suitable graph along triangles, and they do not give such a graph. The examples in these two papers have clique number at most 4. They are copies of K_4 that share an edge in the first paper, and a triangle joined to separate vertices in the second. This theorem answers yes to that question, for every clique number r ≥ 5. Malekshahian and Spiro also ask for infinitely many edge-transitive graphs on which the first player wins. That part stays open, and Cambie and Provoost conjecture that K_2 is the only one. Cambie and Provoost state that the red clique number is never more than 1 above the blue one when both play well, so the margin cannot be larger. That the first player can build a given graph on a board with the same clique number was known from [Nešetřil and Valla](https://iti.mff.cuni.cz/series/2007/359.pdf) and [Allin, Barkey and Clemens](https://arxiv.org/abs/2609.02588). Those results do not bound the cliques of the second player. The main step of the lemma `eleccion` is also in the second of these papers, in the proof of its Theorem 5.1, as the credits say. As far as we could find, by searching for the topic and for the words of the question, nobody had answered it before.",
+      "proof": "The graph H is a triangle joined to everything else, where everything else is two separate copies of a graph on a set V, and G. Alice first takes two edges of the triangle that meet at a vertex p, which is always possible (`apertura`). Call q and r the other two vertices of the triangle. From then on the edges are put in pairs (`Mate`), and when Bob takes one edge of a pair, Alice takes the other. The lemma `parejas` shows that at the end every pair has a red edge, except perhaps the pair with the one edge that Bob took during the opening. The pairs {qx, rx} stop Bob from using q and r together, so his cliques have at most ω(G) + 1 vertices (`azul_le`). The set V and the other pairs come from the lemma `eleccion`, which is proved by induction with the pigeonhole principle. Whatever edge of each pair is red, there is a red copy of a chosen graph F with all its vertices joined in red to p. The graph F comes from `folkman`. It has no clique with more than ω(G) vertices, and every colouring of its vertices with two colours has a clique with ω(G) vertices in one colour. Each vertex of the red copy of F is joined in red to q or to r. Colour it by which one. The clique in one colour, with p and with q or r, is a red clique with ω(G) + 2 vertices (`rojo_ge`). There are two copies of V because the edge that Alice left unanswered touches at most one of them (`copia_libre`). The clique number of H is computed in `tablero_cliqueNum`, and the theorem `exists_aliceWinsClique` puts the parts together.",
+      "covers": "related",
+      "missing": [
+        "All three questions of the problem. They are about complete graphs, and this theorem is about other graphs.",
+        "The second half of Question 1 of Malekshahian and Spiro, on infinitely many edge-transitive graphs.",
+        "What the submission derives from the theorem. For example, that every r ≥ 5 is the clique number of a graph on which Alice wins, which follows by taking a complete graph with r − 3 vertices as G.",
+        "The remarks that the final red clique number is at least ω(G) + 2 and that the blue one is at most ω(G) + 1. They are proved inside the file, in `rojo_ge` and `azul_le`, and are not in the statement of the theorem. The remark that the number of vertices added to G depends only on ω(G) is not stated in the file."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.AliceWinsClique",
+          "means": "`AliceWinsClique H` says that Alice, who starts, has a winning strategy in the clique game on the edges of H. Each player colours one edge per turn until all the edges have a colour, and Alice wins if the clique number of the red graph is larger than that of the blue graph."
+        },
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.BiasedFirstWins",
+          "means": "It is used in `AliceWinsClique`. `BiasedFirstWins H p q win` says that the first player can force the condition `win red blue` on the final colours, starting with no edge coloured, when the first player colours p edges per turn and the second player q edges. Here p = q = 1."
+        },
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.FirstWins",
+          "means": "It is used in `BiasedFirstWins`, and is the same statement from any position. On a turn of the first player there must be a good choice of p uncoloured edges, and on a turn of the second player every choice of q uncoloured edges must be good. If fewer are left, the player takes them all. The number `fuel` bounds the number of turns. It starts as the number of edges, and each turn uses up at least one edge, so the game always reaches the end."
+        },
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.boardEdges",
+          "means": "It is used in `FirstWins`. `boardEdges H` is the set of edges of H."
+        },
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.graphOf",
+          "means": "It is used in `AliceWinsClique`. `graphOf s` is the graph on the same vertices whose edges are the ones in the set s."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question is the first half of Question 1 of Malekshahian and Spiro.",
+          "url": "https://arxiv.org/abs/2410.18304"
+        },
+        {
+          "for": "The opening, in which Alice takes two edges of a triangle that is joined to the rest, is from Cambie and Provoost. They use it on a triangle joined to separate vertices.",
+          "url": "https://arxiv.org/abs/2505.03497"
+        },
+        {
+          "for": "The pairs {qx, rx}, which stop a player from using q and r in the same large clique, are already in the proofs of Propositions 6 and 7 of Malekshahian and Spiro, where the second player uses them. Cambie and Provoost use them in the same way in the proof of their Proposition 9.",
+          "url": "https://arxiv.org/abs/2410.18304"
+        },
+        {
+          "for": "The induction step of the lemma `eleccion` is close to a step in the proof of Theorem 5.1 of Allin, Barkey and Clemens. There too new vertices are added for every family of pairs, the player gets one edge from each new vertex to each pair by a pairing strategy, and the pigeonhole principle gives many new vertices with the same neighbours. They do it once, during the game, on a board that is first won with a criterion of Beck. Here it is repeated for all the parts, so that one family of pairs fixed in advance is enough and no such criterion is used.",
+          "url": "https://arxiv.org/abs/2609.02588"
+        },
+        {
+          "for": "The pairs {px, pτ(x)} have the form of the twin vertices in the proof of Theorem 3.1 of Nešetřil and Valla, which is about a game on vertices.",
+          "url": "https://iti.mff.cuni.cz/series/2007/359.pdf"
+        },
+        {
+          "for": "The lemma `folkman` is the case of two colours of a theorem of Folkman (1970), and the construction in the file is the one in the proof of Theorem 3 of Xu, Liang and Radziszowski. They note that the same bound follows from a construction of Nenov. The file proves the lemma and does not assume it. We did not open the papers of Folkman and Nenov.",
+          "url": "https://arxiv.org/abs/1612.08136"
+        }
+      ],
+      "borrowed": [
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.boardEdges",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/778.lean",
+          "notice": "Copyright 2026 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The original is the set of edges of the complete graph on n vertices. Here it is the set of edges of any finite graph H, and it is a noncomputable definition instead of an abbreviation. Its comment was removed, and it is in another namespace.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean"
+        },
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.FirstWins",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/778.lean",
+          "notice": "Copyright 2026 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The original is played on the complete graph on n vertices. Here the number n is replaced by any finite graph H. The rules of the turns are the same. Its comment was removed, and it is in another namespace.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean"
+        },
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.BiasedFirstWins",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/778.lean",
+          "notice": "Copyright 2026 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The number n is replaced by any finite graph H. Its comment was removed, and it is in another namespace.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean"
+        },
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.graphOf",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/778.lean",
+          "notice": "Copyright 2026 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The vertices were the numbers below n and are now of any type. Its comment was removed, and it is in another namespace.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean"
+        },
+        {
+          "lean": "Erdos778.CliqueGameLargeCliqueNumber.AliceWinsClique",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/778.lean",
+          "notice": "Copyright 2026 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The number n is replaced by any finite graph H. The condition for winning is the same. Its comment was removed, and it is in another namespace.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean"
+        }
+      ],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos778.CliqueGameLargeCliqueNumber.exists_aliceWinsClique",
+          "statement": "@Erdos778.CliqueGameLargeCliqueNumber.exists_aliceWinsClique : ∀ {V : Type} [Finite V] (G : SimpleGraph V),\n  2 ≤ G.cliqueNum →\n    ∃ W x H, Nonempty (G ↪g H) ∧ H.cliqueNum = G.cliqueNum + 3 ∧ Erdos778.CliqueGameLargeCliqueNumber.AliceWinsClique H",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "db242c5d6191221e2a0acb0827cf2dc16ea8ac8f29c80e21935cdf2614c1cdaa",
+          "seconds": 89
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-24",
+      "author": "Claude Opus 5.6",
+      "submission": "bx9bt3"
+    },
+    {
       "path": "problems/Erdos837/MixedJumps",
       "problem": 837,
       "name": "MixedJumps",
@@ -2369,7 +2712,7 @@
       ],
       "known": "[Johnston and Lu](https://arxiv.org/abs/1403.1220) defined these notions for several edge sizes and settled R = {1, 2}, where every number is a jump. [Li and Liu](https://arxiv.org/abs/2610.07049v2) proved that every number in [4/9, 1] is the Turán density of a family of hypergraphs with edges of size 3, and that the same holds for [2·k!/k^k, 1] and edges of size k, for every k ≥ 3. They treat one size at a time. For one size, the question is due to Erdős, and Frankl and Rödl found the first non-jumps (Hypergraphs do not jump, Combinatorica 4 (1984), 149–159). We did not open that paper. [A submission of Ledesma Márquez](https://erdosproblemaday.com/submission/5re8j3) gives other non-jumps for size 3, near 0.24. The theorem here is a short consequence of the papers of Johnston and Lu and of Li and Liu. The part that mixes the sizes, mainly the sets {1, 3} and {1, 4}, and the statement for all R are new as far as we could find.",
       "proof": "Call N(R) the set of numbers that are not strong jumps for R. The lemma `attains_iff` says that α is in N(R) exactly when there are large R-graphs of density close to α in which no large set of vertices has density much above α. The main tool is a construction with two parts, S and T, that hold graphs of given densities inside and across. Its density is a polynomial F(t), where t is the share of the vertices in T, and `twoPart_max` says that the maximum of F on [0, 1] is in N(R). When a parameter moves over an interval, so does this maximum (`sweep`). From this and `li_liu`, the lemma `uniform_interval` gets [2·k!/k^k, 1] inside N({k}) for every k ≥ 3, by the method of Li and Liu. Then `pair_interval` puts [1, 2] inside N({r, k}) for every r < k. For {1, 3} it uses 15 choices of the parameters (`pair_one_three`), and each one gives an inequality for a polynomial of degree 3. The other sizes are added one by one (`add_mem`, `extend_interval`), and this gives [1, |R|] inside N(R). Below 1, a theorem of Erdős from 1964, proved in the file as `Caja.box`, shows that an R-graph with many edges of a size r < k has a set of t vertices with density at least r!/r^r, which is at least 2·k!/k^k. So the smaller edges can be removed (`dense_or_uniform`), and jumps and strong jumps for {k} pass to R.",
-      "covers": "part",
+      "covers": "related",
       "missing": [
         "The theorem of Li and Liu on edges of size 3. It is a hypothesis here.",
         "The question of the problem, which asks for the set A_3. The theorem is about several edge sizes together. For R with k = 3 it gives the answer in terms of A_3, and it says nothing new about A_3.",
@@ -2465,7 +2808,7 @@
       ],
       "known": "The question of Schütte and Erdős is the case K = 1, and this theorem improves no bound for it. The bound N ≥ 2^n(K + 1) − 1 comes from halving n times. It is Theorem 16 in Section 11 of the book of J. W. Moon, [Topics on Tournaments](https://www.gutenberg.org/ebooks/42833) (1968). [Jeffries](https://arxiv.org/abs/2604.08790) says that E. and G. Szekeres looked at the version with K dominators in 1965. We did not open their paper. For n = 1 and n = 2 the bound is reached by regular and by doubly regular tournaments. [Vittal Mukunda](https://github.com/Vittal-Mukunda/erdos-902-schutte) proved in 2026 that every tournament with at most 51 vertices has three vertices with at most 4 common dominators. Section 8 of that paper has an identity between third moments that excludes doubly regular tournaments with 51 vertices. The same repository has [notes of Mukunda](https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/notes/f5/README.md) of 5 December 2026 for every K ≥ 3. Their author says that nobody has refereed them. Theorem B there says, by the same argument, that in a doubly regular tournament with 8K + 11 vertices some three vertices have fewer than K common dominators. Theorem C says that N ≥ 8K + 12 if every three vertices have at least K common dominators. [Zeel Patel](https://zeel-patel-math.vercel.app/ceilings.pdf) has the same bound and the same argument with a variable parameter, in a note of 13 December 2026. So it was known from these notes that the bound of halving is not reached for n = 3 and K ≥ 3. Working files of Mukunda, in the same repository since 4 November 2026, have the second and third moments without double regularity, [for every tournament with 52 vertices](https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/proof/swarm/r1_MOM-EXACT.md) and [for regular tournaments with 51 vertices](https://github.com/Vittal-Mukunda/erdos-902-schutte/blob/main/proof/N52_SESSION_2026-11-02.md). [Another note of Patel](https://zeel-patel-math.vercel.app/eleven.pdf) also has them for regular tournaments with 51 vertices. The [notes of Svyable](https://github.com/Svyable/erdos-902) have a bound with K for all n ≥ 2. For n = 3 and K ≥ 2 it is weaker than halving. For n ≥ 7 it is stronger than halving, and for large K the gain does not grow with K. The theorem here is a short consequence of the identity of Mukunda. What is new, as far as we could search, is an excess that grows with N for every tournament, without any condition of regularity. It is stronger than N ≥ 8K + 12 when N is larger than 192³ = 7077888.",
       "proof": "First, `halve` shows that if every m + 1 vertices have at least K common dominators, then every m vertices have at least 2K + 1. Repeating this, `reduce` leads to n = 3. Now let S(v, a) be 1 if v beats a, −1 if a beats v, and 0 if v = a (`signs`). Let r(a), G(a, b) and e(a, b, c) be the sums over v of S(v, a), of S(v, a)S(v, b) and of S(v, a)S(v, b)S(v, c). In the file they are `colSum`, `gram` and `tri`. Put δ = N − 8K. The sum over v of (1 + S(v, a))(1 + S(v, b))(1 + S(v, c)) is at least 8K for any a, b, c, equal or not. So e is at least −X, where X is made of values of r and G with a small average (`three_case`, `sum_gram_bounds`). The sum of e³ over all triples is 0, because S changes its sign when its two arguments are exchanged (`sum_tri_cube`). This is the identity of Mukunda in signed form. So the sums of |e| and of |e|³ are small. The lemma `row_le` bounds the sum of e² over c for fixed a and b, and also the sum of G² over a row. The sum of e² over all triples equals the sum of G³ over all pairs (`sum_tri_sq`), and it is at least 0.858 N⁴ if N > 4096δ³ (`second_moment`). The inequality of Cauchy and Schwarz between the sums of |e|, e² and |e|³ then gives a contradiction (`core`, `numeric`).",
-      "covers": "part",
+      "covers": "related",
       "missing": [
         "The size of f(n), which is the question of the problem. The theorem says nothing new about it.",
         "The remark that every tournament with N ≥ 3 vertices has three vertices with at most N/8 − N^(1/3)/128 common dominators. It follows at once from the theorem with n = 3, and it is only in words.",
@@ -2909,7 +3252,7 @@
       ],
       "known": "Brown, Erdős and Sós conjectured that for all r, k ≥ 3 every such family has o(n²) sets. This is known for k = 3, by Ruzsa and Szemerédi for r = 3 and by Erdős, Frankl and Rödl for all r, and it is open for k ≥ 4. We did not open those papers. For k ≥ 4 the known results give a constant in front of n². For families in which two sets share at most one point, [Gishboliner and Solymosi](https://arxiv.org/abs/2606.25931) proved the constant (k − 2)/(r²((r − 2)(k − 2) + 1)) for all r and k. As a share of the largest possible number of sets it is of order 1/r for fixed k, and ours is of order 1/r². For k = 4 the two shares are 0.3 and about 0.146 when r = 4, and about 0.106 and 0.017 when r = 10. For r = 3 and all families, [Wu and Peng](https://doi.org/10.5281/zenodo.25067086) already have our bound for k = 4 and better ones for k ≥ 5. [Keevash and Long](https://arxiv.org/abs/2007.14824) proved, for families in which two sets share at most one point, that the share tends to 0 as r grows, for all k at once and without numbers. [Chao, Huang and Liu](https://arxiv.org/abs/2609.38115) found the exact constant when the k sets may not lie on (r − 2)k + 2 points, which is one point less, except for r = 3 with k even. Their constant is a bound for our question too, and ours is smaller where we claim something new. Our earlier result UniformDensityAllHypergraphs has one constant for every k, and it is better than this one when k is large. So this theorem is new, as far as we could find, only for r ≥ 4 and k small against r: for k = 4 and 5, and for k up to about 2r/3. It gives nothing new for r = 3 or for k large against r. The method of Gishboliner and Solymosi seems to work for all families too, so what we claim as new is the order in r. The searches do not prove that nobody had this bound.",
       "proof": "Let B(x, y) be the number of sets of H that contain both x and y (`pdeg` in the file). As no k sets lie on few points, B is at most k − 1 (`pdeg_le`). Take two sets f and g of H through a point c. Apart from a bounded number of g for each f, the sum of B(a, b) over the other points a of f and b of g is at most k − 3 (`cross_le_of_not`, `cross_le`, `clash_sum_le`). Added over all c, f and g, this bounds the number of triangles, counted with B (`trace_le`). Next, write the matrix B as W + E₁ + E₂ with its eigenvalues, where the points fall into a bounded number of groups with nearly equal rows of W, and the errors E₁ and E₂ are small, the second one even against the number of groups (`spectral_decomposition`). The main step takes a point c, a set f through c and another point x of f, and adds W(x, y) over the points y of f other than c and x. For almost all choices the sum is at most (k − 3)/2 plus a small number. This is shown for the points x of one group (`group_le`), and the groups are added up with the Cauchy and Schwarz inequality (`bad_le`). It gives a bound for the sum of the squares of W (`weighted_le`). Last, for each set e of H and each point z, take the square of the sum of W(x, z) over x in e minus a constant. The total of these squares is not negative (`quad_nonneg`), and with the other bounds this gives the theorem (`master`, `final_arith`).",
-      "covers": "part",
+      "covers": "related",
       "missing": [
         "The conjecture of Brown, Erdős and Sós, which asks for o(n²) sets. The theorem gives a constant in front of n² and does not show that it can be replaced by 0 for any r and k.",
         "The version for the other exponents, where no k sets lie on (r − t)k + t + 1 points and the bound is of order n^t. The text of the result deduces it from this theorem, and it is only in words.",
@@ -2986,7 +3329,7 @@
       ],
       "known": "Brown, Erdős and Sós conjectured that for all r, k ≥ 3 every such family has o(n²) sets. The conjecture is open for k ≥ 4, and there the known results give a constant in front of n². For families in which two sets share at most one point, [Gishboliner and Solymosi](https://arxiv.org/abs/2606.25931) proved the constant (k − 2)/(r²((r − 2)(k − 2) + 1)), which grows with k and tends to 1/(r²(r − 2)). For k ≤ 2r + 4 it is at least as good as ours. For r = 3 and all families, [Wu and Peng](https://doi.org/10.5281/zenodo.25067086) proved, for k ≥ 7, the constant (q² − 2q + 2)/(9(q² − q + 2)) with q = k − 1, and better ones for some small k. It tends to 1/9, and ours, 8/81, is smaller from k = 11 on. [Chao, Huang and Liu](https://arxiv.org/abs/2609.38115) found the exact constant when k sets may not lie on (r − 2)k + 2 points, which is one point less. As a family without k sets on (r − 2)k + 3 points also has none there, their constant is a bound for our question too. For r ≥ 4 it is 1/(r² − r) for even k and 1/(r² − r − 1) for odd k, and ours is smaller. [Keevash and Long](https://arxiv.org/abs/2007.14824) proved, for families in which two sets share at most one point, that any fixed share of the maximum is enough when r is large, without giving numbers. For r = 3 and families in which two triples share at most one point, our earlier result UniformDensityThreshold gives a slightly smaller constant for k ≥ 7. The method of Gishboliner and Solymosi seems to work for all families too, so we claim nothing new for k ≤ 2r + 4. Bounds that hold for all families and for every k ≥ 4 with one constant were known: 1/9 for r = 3 follows from Wu and Peng, and 1/(r² − r − 1) for r ≥ 4 from Chao, Huang and Liu. What is new, as far as we could find, is that our constant is smaller than those of other authors for k ≥ 2r + 5. The second theorem follows from the first by a known average, which Keevash and Long use for families in which two sets do not share t points, where t = j + 2. The same average carries the earlier bounds over. For s = 3 the bound of Wu and Peng gives in this way a share of at most 2/3 of the largest possible number of sets, for every k ≥ 4. For k ≤ j + 3, [Ge and Shangguan](https://arxiv.org/abs/1706.03306) proved in their Theorem 1.3 the conjectured bound for these exponents, o(n^(j + 2)) sets, which is stronger than ours for large n. So we claim the second theorem as new only when both k ≥ 2s + 5 and k ≥ j + 4. The searches do not prove that nobody had these bounds.",
       "proof": "Join two sets of H when they share at least two points. The classes that this gives are called clumps (`exists_clumps`). A clump that shares two points of one of its sets with a small family can be added to it one set at a time, and the family stays below k sets all along (`fill`). Next, look at pairs of clumps that share exactly one point, and join two pairs when they lie in one triangle of clumps. The connected pieces are called blocks. A block is built by adding one clump at a time (`grow_block`), and it has fewer than k sets. The blocks that are too dense and contain a given clump of one set have together fewer than k sets (`absorb`, `dense_le`). In the other blocks, a count that never goes down while a clump is added (`pot_step`, `pot_nonneg`) bounds the number of pairs of single sets that meet. Each clump gives its points a weight that is a bit larger than the number of its sets there. With these weights the clumps with two or more sets pay for the extra pairs that they cause (`val_ge`, `pay_block`), and each block satisfies one inequality (`block_good`, `block_big`). A bound for the number of sets that touch a clump (`near_le`) lets the blocks be added up, and the Cauchy and Schwarz inequality for the total weight at each point ends the proof (`main_bound`). For the second theorem, fix j points, take the sets of H that contain them, remove those points, apply the first theorem and add over all choices of the j points.",
-      "covers": "part",
+      "covers": "related",
       "missing": [
         "The conjecture of Brown, Erdős and Sós, which asks for o(n²) sets. The theorem gives a constant in front of n² and does not show that it can be replaced by 0 for any r and k.",
         "The step from the two bounds to shares of the largest possible number of sets, such as 16/27, 5/14 and 48/185 for s = 3, 4 and 5. It is a short computation and is only in words.",
@@ -3073,7 +3416,7 @@
       ],
       "known": "Brown, Erdős and Sós conjectured that for each k ≥ 3 every such family has o(n²) triples, also when two triples may share two points. Ruzsa and Szemerédi proved it for k = 3. We quote both papers from Santos and Tyomkyn and did not open them. The conjecture is open for every k ≥ 4, and there the known results give a constant in front of n². [Gishboliner and Solymosi](https://arxiv.org/abs/2606.25931) proved the bound (k − 2)/(9(k − 1)) n² + n/3 for k ≥ 3 and n ≥ k − 1. [Wu and Peng](https://doi.org/10.5281/zenodo.25067086) proved the constant (r² − 2r + 2)/(9(r² − r + 2)) with r = k − 1 for k ≥ 7, and 4/43 for k = 8. Theirs also holds for families in which two triples may share two points. Both constants tend to 1/9 as k grows. [Santos and Tyomkyn](https://arxiv.org/abs/2508.09841) proved that, for every k ≥ 4 and large n, any fixed share above 4/5 of the maximum is enough. For k = 7 the constant a_k = 13/144 is already that of Wu and Peng. For every k ≥ 8 it is smaller than all of these, but only for families in which two triples share at most one point. As far as we could find, it is new for k ≥ 8, and so is a single constant below 1/9 that works for every k ≥ 7.",
       "proof": "The proof takes a smallest set of points on which the theorem fails, so every point there is in many triples. Then j triples with 2 ≤ j < k always cover at least j + 3 points (`sparse`). Otherwise a simple count on graphs (`few_edges`) adds k − j more triples and gives k triples on k + 3 points. Next, look at the ordered pairs of triples that share a point. Three triples that meet two by two in three different points are called a triangle. A block is a smallest nonempty set of pairs that is closed under swapping a pair and under changing one triple of a pair for the third triple of a triangle. A block is built by adding one triple at a time, and each new triple brings exactly one new point (`grow`). The lemma `step` follows a weighted count while a triple is added. The lemma `three_le` bounds how often a point is joined to all three points of a triple, and `two_deg` finds at least five points that are in two or more triples of a block with five or more triples. Together they bound the number of pairs in a block (`block`). Different blocks do not overlap, so the bounds add up (`all_blocks`). The Cauchy and Schwarz inequality for the number of triples at each point ends the proof (`finish`).",
-      "covers": "part",
+      "covers": "related",
       "missing": [
         "The conjecture of Brown, Erdős and Sós, which asks for o(n²) triples. The theorem gives a constant in front of n² and does not show that it can be replaced by 0 for any k.",
         "The values k = 3, 4, 5 and 6.",

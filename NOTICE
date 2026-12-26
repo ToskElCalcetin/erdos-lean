@@ -5,6 +5,38 @@ Licensed under the Apache License, Version 2.0. The full text is in LICENSE.
 
 The parts below come from other works. Each one keeps its own notice.
 
+problems/Erdos62/BipartitePlusEdge
+  Erdos62.BipartitePlusEdge.ScottBrown.construct
+  From erdos-62-large-girth-disproof, PresencisProofs/Erdos62LargeGirth.lean, by Scott Brown (Presencis Ltd)
+  https://github.com/Presencis-com/erdos-62-large-girth-disproof/blob/49bf5c0e320d6b2c9448c1fc641db7c1556da615/PresencisProofs/Erdos62LargeGirth.lean
+  License: Apache-2.0 — Scott Brown (Presencis Ltd), as its README says. The file itself has no copyright line.
+  Licensed under the Apache License, Version 2.0.
+  This covers every definition and lemma in the namespace Erdos62.BipartitePlusEdge.ScottBrown from Full to construct, which is the greedy construction of a graph with large girth. Its comments were removed. The set of parts was Fin 4 and is now any type. The lemma construct now also states the bound on the degrees. Some definitions are marked noncomputable, two names of lemmas of Lean were updated, and two lemmas no longer assume that the graph is finite.
+
+problems/Erdos62/BipartitePlusEdge
+  Erdos62.BipartitePlusEdge.ScottBrown.split
+  From erdos-62-large-girth-disproof, PresencisProofs/Erdos62LargeGirth.lean, by Scott Brown (Presencis Ltd)
+  https://github.com/Presencis-com/erdos-62-large-girth-disproof/blob/49bf5c0e320d6b2c9448c1fc641db7c1556da615/PresencisProofs/Erdos62LargeGirth.lean
+  License: Apache-2.0 — Scott Brown (Presencis Ltd), as its README says. The file itself has no copyright line.
+  Licensed under the Apache License, Version 2.0.
+  This is his lemma split_eq. The constants 4 and 4 became 3 and 2, the conclusion is now a choice between a common value and two sets with no common value, and the cases of the proof were put in another order.
+
+problems/Erdos62/BipartitePlusEdge
+  Erdos62.BipartitePlusEdge.ScottBrown.chromaticCardinal_eq
+  From erdos-62-large-girth-disproof, PresencisProofs/Erdos62LargeGirth.lean, by Scott Brown (Presencis Ltd)
+  https://github.com/Presencis-com/erdos-62-large-girth-disproof/blob/49bf5c0e320d6b2c9448c1fc641db7c1556da615/PresencisProofs/Erdos62LargeGirth.lean
+  License: Apache-2.0 — Scott Brown (Presencis Ltd), as its README says. The file itself has no copyright line.
+  Licensed under the Apache License, Version 2.0.
+  This is his lemma host_chromatic, stated for any graph that has a colouring with ℵ₁ colours and none with countably many.
+
+problems/Erdos62/BipartitePlusEdge
+  Erdos62.BipartitePlusEdge.ScottBrown.girth_of_clean
+  From erdos-62-large-girth-disproof, PresencisProofs/Erdos62LargeGirth.lean, by Scott Brown (Presencis Ltd)
+  https://github.com/Presencis-com/erdos-62-large-girth-disproof/blob/49bf5c0e320d6b2c9448c1fc641db7c1556da615/PresencisProofs/Erdos62LargeGirth.lean
+  License: Apache-2.0 — Scott Brown (Presencis Ltd), as its README says. The file itself has no copyright line.
+  Licensed under the Apache License, Version 2.0.
+  This is his lemma clean_girth, with 2 colours instead of 3. It uses a theorem of Mathlib on graphs without cycles instead of his lemma forest_color.
+
 problems/Erdos151/ClawFreeGraphs
   Erdos151.ClawFreeGraphs.cliqueTransversalNumber
   From Formal Conjectures
@@ -37,6 +69,30 @@ problems/Erdos579/OctahedronFree
   Licensed under the Apache License, Version 2.0.
   The definition is the same and its comment was removed. The statement of the problem is also the same, with a negation in front.
 
+problems/Erdos667/LogarithmicWindow
+  Erdos667.LogarithmicWindow.LocallyDense
+  From Formal Conjectures, FormalConjectures/ErdosProblems/667.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/667.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  Copied into another namespace. Its comments were removed.
+
+problems/Erdos667/LogarithmicWindow
+  Erdos667.LogarithmicWindow.H
+  From Formal Conjectures, FormalConjectures/ErdosProblems/667.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/667.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  Copied into another namespace. Its comments were removed.
+
+problems/Erdos667/LogarithmicWindow
+  Erdos667.LogarithmicWindow.c
+  From Formal Conjectures, FormalConjectures/ErdosProblems/667.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/667.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  Copied into another namespace. Its comments were removed.
+
 problems/Erdos766/SevenTenUpperBound
   Erdos766.minExtremalNumber
   From Formal Conjectures, FormalConjectures/ErdosProblems/766.lean
@@ -60,6 +116,46 @@ problems/Erdos766/EightVertices
   Copyright 2026 The Formal Conjectures Authors.
   Licensed under the Apache License, Version 2.0.
   Its comments were removed, some names are written in a shorter form, and it is in another namespace.
+
+problems/Erdos778/CliqueGameLargeCliqueNumber
+  Erdos778.CliqueGameLargeCliqueNumber.boardEdges
+  From Formal Conjectures, FormalConjectures/ErdosProblems/778.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The original is the set of edges of the complete graph on n vertices. Here it is the set of edges of any finite graph H, and it is a noncomputable definition instead of an abbreviation. Its comment was removed, and it is in another namespace.
+
+problems/Erdos778/CliqueGameLargeCliqueNumber
+  Erdos778.CliqueGameLargeCliqueNumber.FirstWins
+  From Formal Conjectures, FormalConjectures/ErdosProblems/778.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The original is played on the complete graph on n vertices. Here the number n is replaced by any finite graph H. The rules of the turns are the same. Its comment was removed, and it is in another namespace.
+
+problems/Erdos778/CliqueGameLargeCliqueNumber
+  Erdos778.CliqueGameLargeCliqueNumber.BiasedFirstWins
+  From Formal Conjectures, FormalConjectures/ErdosProblems/778.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The number n is replaced by any finite graph H. Its comment was removed, and it is in another namespace.
+
+problems/Erdos778/CliqueGameLargeCliqueNumber
+  Erdos778.CliqueGameLargeCliqueNumber.graphOf
+  From Formal Conjectures, FormalConjectures/ErdosProblems/778.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The vertices were the numbers below n and are now of any type. Its comment was removed, and it is in another namespace.
+
+problems/Erdos778/CliqueGameLargeCliqueNumber
+  Erdos778.CliqueGameLargeCliqueNumber.AliceWinsClique
+  From Formal Conjectures, FormalConjectures/ErdosProblems/778.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/8ff7488690d16241081d2ece0083ec306e502cd6/FormalConjectures/ErdosProblems/778.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The number n is replaced by any finite graph H. The condition for winning is the same. Its comment was removed, and it is in another namespace.
 
 problems/Erdos917/FourBelowFive
   Erdos917.FourBelowFive.f
