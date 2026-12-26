@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Solves problem 596? | No, a part of it |
+| Solves problem 596? | No. It is about a related question and decides no part of the problem |
 | What it takes for granted | [OpenAI (2026)](https://cdn.openai.com/pdf/ten-proofs-oai.pdf), not in a journal |
 | Theorem in Lean | `Erdos596Five.lower` in [Main.lean](Main.lean) |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound`, the usual ones of Lean and Mathlib |
-| Checked by Lean | 22 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 731 seconds |
+| Checked by Lean | 22 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 400 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
 | Submission | [wvtdca](https://erdosproblemaday.com/submission/wvtdca) |
