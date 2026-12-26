@@ -8,11 +8,11 @@ Take hypergraphs in which every edge has k vertices, and call density the fracti
 
 ## What is proved here
 
-This result proves a part of the problem. It does not answer the whole question.
+This result is about a related question. It decides no part of the problem.
 
 | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|
-| If a hypergraph may have edges of several sizes, the largest being k ≥ 3, every density from 1 up to the maximum is a non-jump, and below 1 only size k matters. | No, a part of it | [Li and Liu (2026)](https://arxiv.org/abs/2610.07049v2), not in a journal | [page](MixedJumps/README.md), [Lean](MixedJumps/Main.lean) |
+| If a hypergraph may have edges of several sizes, the largest being k ≥ 3, every density from 1 up to the maximum is a non-jump, and below 1 only size k matters. | No. It is about a related question and decides no part of the problem | [Li and Liu (2026)](https://arxiv.org/abs/2610.07049v2), not in a journal | [page](MixedJumps/README.md), [Lean](MixedJumps/Main.lean) |
 
 The page of each result lists what it does not prove.
 
