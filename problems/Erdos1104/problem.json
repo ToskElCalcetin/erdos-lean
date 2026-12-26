@@ -1,0 +1,5 @@
+{
+  "topic": "triangle-free coloring",
+  "question": "Let f(n) be the largest chromatic number of a triangle-free graph on n vertices. How does f(n) grow?",
+  "open": "The question is open. It is known that f(n) lies between (1 − o(1))√(n/log n), by Hefty, Horn, King and Pfender, and (2 + o(1))√(n/log n), by Davies and Illingworth. The constant is not known."
+}
