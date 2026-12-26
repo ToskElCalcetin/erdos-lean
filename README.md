@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 45 results on 28 problems. 27 cover a part of a problem, 1 answers a whole problem, and 17 are about related questions and decide no part of their problems.
+Now there are 46 results on 29 problems. 27 cover a part of a problem, 1 answers a whole problem, and 18 are about related questions and decide no part of their problems.
 
 ## Before you trust this
 
@@ -20,6 +20,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 | Problem | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|---|
 | [62](problems/Erdos62/README.md), subgraphs common to ℵ₁-chromatic graphs | One graph with chromatic number ℵ₁ omits, for every g, a 3-chromatic bipartite graph plus one edge, of girth at least g and bounded degree. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos62/BipartitePlusEdge/README.md), [Lean](problems/Erdos62/BipartitePlusEdge/Main.lean) |
+| [65](problems/Erdos65/README.md), cycle lengths | For fixed α > 1, graphs with at least α\|V\| edges and girth g have a sum of reciprocals of cycle lengths that grows linearly in g. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos65/LargeGirth/README.md), [Lean](problems/Erdos65/LargeGirth/Main.lean) |
 | [86](problems/Erdos86/README.md), 4-cycles in the cube | Exact size of the largest color class in a 2-coloring of the cube Q_n with no one-colored 4-cycle, for long runs of dimensions n. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos86/ExactRuns/README.md), [Lean](problems/Erdos86/ExactRuns/Main.lean) |
 | [103](problems/Erdos103/README.md), Distances in the plane | For n ≥ 10^16, n points in the plane at pairwise distance at least 1 have diameter at least √(2√3·n/π) − √3/2 + 1/100. | No. It is about a related question and decides no part of the problem | [Cheng, Dey and Shewchuk (2013)](https://www.cs.purdue.edu/homes/tamaldey/book/Delmesh/chapter2-old.pdf), [Barbier (1860), as stated by González Merino (2023)](https://arxiv.org/abs/2309.07772), [Osserman (1978)](https://sites.math.washington.edu/~toro/Courses/20-21/MSF/osserman.pdf) | [page](problems/Erdos103/DiameterLowerBound/README.md), [Lean](problems/Erdos103/DiameterLowerBound/Main.lean) |
 | [112](problems/Erdos112/README.md), directed Ramsey numbers | Every digraph with (4/5)(n-1)² + (36/5)(n-1) + 1 vertices has n independent vertices or a transitive triangle, so k(n,3) is at most that. | No, a part of it | Nothing beyond Mathlib | [page](problems/Erdos112/FourFifthsUpperBound/README.md), [Lean](problems/Erdos112/FourFifthsUpperBound/Main.lean) |
