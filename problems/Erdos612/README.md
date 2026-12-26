@@ -8,12 +8,12 @@ Let G be a connected graph with n vertices, minimum degree d and diameter D. If 
 
 ## What is proved here
 
-Each result proves a part of the problem. None of them answers the whole question.
+1 result proves a part of the problem, and 1 result is about a related question and decides no part of the problem. None of them answers the whole question.
 
 | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|
-| A connected graph with n vertices, minimum degree at least d and no K_{k+1} has diameter at most (3 − 3/(2k))·n/d + 4, for every k ≥ 2. | No, a part of it | Nothing beyond Mathlib | [page](DiameterCliqueFree/README.md), [Lean](DiameterCliqueFree/Main.lean) |
 | A connected K₄-free graph with minimum degree at least δ = 4p + 2, p ≥ 5, has diameter below (7p + 17)n/(12p² + 36p + 16) + 7. | No, a part of it | Nothing beyond Mathlib | [page](DiameterUpperBoundTwoModFour/README.md), [Lean](DiameterUpperBoundTwoModFour/Main.lean) |
+| A connected graph with n vertices, minimum degree at least d and no K_{k+1} has diameter at most (3 − 3/(2k))·n/d + 4, for every k ≥ 2. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](DiameterCliqueFree/README.md), [Lean](DiameterCliqueFree/Main.lean) |
 
 The page of each result lists what it does not prove.
 
