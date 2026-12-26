@@ -1,0 +1,5 @@
+{
+  "topic": "cochromatic number",
+  "question": "The cochromatic number of a graph is the least number of classes in a partition of its vertices in which every class is a clique or an independent set. If a graph has no clique of 5 vertices and its cochromatic number is at least 4, is its chromatic number at most its cochromatic number plus 2?",
+  "open": "Nothing. The answer is no, and Steiner proved it in 2024."
+}
