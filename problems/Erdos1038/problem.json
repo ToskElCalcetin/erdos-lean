@@ -1,0 +1,5 @@
+{
+  "topic": "sublevel sets of polynomials",
+  "question": "Determine the infimum and the supremum of the measure of the set of real x with |f(x)| < 1, where f ranges over the nonconstant monic polynomials whose roots are all real and lie in [−1, 1].",
+  "open": "The infimum has no refereed answer. Three public announcements of 2026, by Cristian Budala, by Shouqiao Wang, and by T. Darvas, B. Peng and R. Tao, give the value 1.834430475…. The supremum is 2√2."
+}
