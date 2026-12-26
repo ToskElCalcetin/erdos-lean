@@ -1,0 +1,5 @@
+{
+  "topic": "subgraphs common to ℵ₁-chromatic graphs",
+  "question": "If two graphs have chromatic number ℵ₁, must there be a graph with chromatic number 4 that is a subgraph of both? What if 4 is replaced by ℵ₀?",
+  "open": "Both questions are open, as far as we could find on 24 December 2026."
+}
