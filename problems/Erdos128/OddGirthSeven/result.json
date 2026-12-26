@@ -1,0 +1,56 @@
+{
+  "problem": 128,
+  "name": "OddGirthSeven",
+  "title": "A graph on n vertices without triangles or pentagons has a half with at most n²/85 edges, and at most n²/98 if some vertex has degree at least 2n/7",
+  "says": "Let G be a finite graph with n vertices that has no triangle and no cycle of length 5. A half is a set S of n/2 vertices, rounded down, and we count the edges of G with both ends in S. The theorem has two parts. First, if some vertex of G has at least 2n/7 neighbours, then there is a half with at most n²/98 edges. Second, with no further condition, there is a half with at most n²/85 edges. No other theorem is taken for granted.",
+  "reading": [
+    "`G.CliqueFree 3` says that G has no triangle, and `(SimpleGraph.cycleGraph 5).Free G` says that G has no cycle of length 5, induced or not.",
+    "`Fintype.card V` is n, the number of vertices. In `Fintype.card V / 2` the division is of natural numbers, so it is rounded down.",
+    "`2 * Fintype.card V ≤ 7 * G.degree v` says that v has degree at least 2n/7.",
+    "`(G.induce ↑S).edgeSet.ncard` is the number of edges of G with both ends in S. The bounds are multiplied out, so `98 * e ≤ n ^ 2` says that e is at most n²/98."
+  ],
+  "known": "[Bedenknecht, Mota, Reiher and Schacht](https://arxiv.org/abs/1609.05712) asked whether every graph without odd cycles of length at most 2k − 1 has a half with at most n²/(2(2k+1)²) edges. For k = 3 this is n²/98 for graphs without triangles or pentagons. They proved it for graphs homomorphic to a generalised Andrásfai graph, and for k = 3 when the minimum degree is above n/5. Balanced blow-ups of the cycle of length 7 show that 98 cannot be improved. [Razborov](https://arxiv.org/abs/2104.09406) proved the bound n²/50 for triangle-free graphs with one vertex of degree at least 2n/5 (Corollary 3.7). The first part here is the twin of that corollary and uses his method. Both parts are new as far as we could find.",
+  "proof": "Take a vertex v of maximum degree. Its neighbours form an independent set A. The set B with v and the vertices at distance 2 is also independent, because there are no pentagons. Let C be the rest. The lemma `halves` builds two weighted halves, one with A and a share of C, the other with B and the complementary share of C. If the first one is bad, the second one is good. The lemma `thin` finds the share of C for the first part. It takes the neighbourhood of a vertex w of C chosen by averaging, and changes the weight there. `frac_large` puts this together with Mantel's theorem, proved as `mantel`, and gets n²/98. For the second part, `frac_all` goes by induction on the number of vertices and applies the result to C, with one inequality in two variables, `key_two`. The lemma `round` turns weights into a set of vertices, and `two_mul_edges` counts its edges.",
+  "covers": "part",
+  "missing": [
+    "Problem 128 itself, for triangle-free graphs that contain pentagons.",
+    "The bound n²/98 for graphs without triangles or pentagons in which every degree is below 2n/7.",
+    "That 98 is best possible, which is a remark of Bedenknecht, Mota, Reiher and Schacht."
+  ],
+  "assumes": [],
+  "definitions": [],
+  "credits": [
+    {
+      "for": "The question answered in the first part, the constant 98 and the remark that it is best possible are of Bedenknecht, Mota, Reiher and Schacht.",
+      "url": "https://arxiv.org/abs/1609.05712"
+    },
+    {
+      "for": "The method is of Razborov, who takes part of it from Krivelevich. Weighted halves are in his Section 2, two halves with complementary shares are in his Section 4.2, and the use of one vertex of large degree with an average over the neighbourhood of a second vertex is in the proof of his Theorem 3.6. We did not open the paper of Krivelevich.",
+      "url": "https://arxiv.org/abs/2104.09406"
+    },
+    {
+      "for": "The passage from weights to a set of vertices, the lemma `round`, is also Lemma 2.1 of Norin and Yepremyan.",
+      "url": "https://arxiv.org/abs/1311.5818"
+    }
+  ],
+  "borrowed": [],
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos128.OddGirthSeven.sparse_halves",
+      "statement": "@Erdos128.OddGirthSeven.sparse_halves : ∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V)\n  [inst_1 : DecidableRel G.Adj],\n  G.CliqueFree 3 →\n    (SimpleGraph.cycleGraph 5).Free G →\n      ((∃ v, 2 * Fintype.card V ≤ 7 * G.degree v) →\n          ∃ S, S.card = Fintype.card V / 2 ∧ 98 * (SimpleGraph.induce (↑S) G).edgeSet.ncard ≤ Fintype.card V ^ 2) ∧\n        ∃ S, S.card = Fintype.card V / 2 ∧ 85 * (SimpleGraph.induce (↑S) G).edgeSet.ncard ≤ Fintype.card V ^ 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "ac561902ead0a553427c95759003629699558df09f3211f2927352ebc735b67f",
+      "seconds": 260
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-26",
+  "author": "Claude Opus 5.6",
+  "submission": null
+}
