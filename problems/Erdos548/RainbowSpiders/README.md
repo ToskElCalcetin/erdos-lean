@@ -21,7 +21,7 @@ A spider here is a tree with a centre, a legs of length 2 and m legs of length 1
 
 ## What was known before
 
-Problem 548 itself, the Erdős–Sós conjecture, was proved by GPT-6 Astra in 2026, and [Riordan and Scott](https://arxiv.org/abs/2609.15893) simplified the proof. The question answered here for one family is Conjecture 2 of [Crawford, King and Spiro](https://arxiv.org/abs/2502.00135), a version with colours on the hypercube. They proved it for paths with 3 or 4 edges and for trees with a vertex next to more than 3k/4 leaves. [Crawford, Sankar, Schildkraut and Spiro](https://arxiv.org/abs/2508.14186) proved the version with minimum degree and left the version with average degree open. [Shevtsov](https://zenodo.org/records/24692750) proved the case of double stars, which gives a ≤ 1. For m ≥ 2a − 1 the result on the hypercube also follows in a few lines from Theorem 3.2 of the second paper. The cases a ≥ 2 with 1 ≤ m ≤ 2a − 2 are new as far as we could find.
+Problem 548 itself, the Erdős–Sós conjecture, was proved by GPT-6 Astra in 2026, and [Riordan and Scott](https://arxiv.org/abs/2609.15893) simplified the proof. The question answered here for one family is Conjecture 2 of [Crawford, King and Spiro](https://arxiv.org/abs/2502.00135), a version with colours on the hypercube. They proved it for paths with 3 or 4 edges and for trees with a vertex next to more than 3k/4 leaves. [Crawford, Sankar, Schildkraut and Spiro](https://arxiv.org/abs/2508.14186) proved the version with minimum degree and left the version with average degree open. [Shevtsov](https://zenodo.org/records/24692750) proved the case of double stars, which gives a ≤ 1. For m ≥ 2a − 1 the result on the hypercube also follows in a few lines from Theorem 3.2 of the second paper. This result is not new. It was proved before us, for every a ≥ 1 and every m ≥ 0, by thriller1982 on 7 December 2026 ([Zenodo 24921130](https://zenodo.org/records/24921130), with a Lean proof, [PALOMAR-2026-12-07-000039](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000039)). We found that paper only after this file was finished. So this is an independent second proof of a part of it, and it was not submitted to the problem page.
 
 ## In Lean
 
@@ -77,12 +77,13 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 
 ## What is not proved here
 
-- Conjecture 2 of Crawford, King and Spiro for the other trees. It is open. Spiders with a ≥ 3 legs of length 2 and no leg of length 1, and spiders with longer legs, are not covered.
+- Conjecture 2 of Crawford, King and Spiro for the other trees. It is open. Spiders with a ≥ 3 legs of length 2 and no leg of length 1 are not covered here, and they are covered by Zenodo 24921130. Spiders with longer legs are not covered.
 - Problem 548 itself. It asks for a copy of every tree in a graph without colours, and it is already solved.
 - The remark of the submission that the case m ≥ 2a − 1 on the hypercube follows from Theorem 3.2 of arXiv 2508.14186.
 
 ## Credits
 
+- The theorem was first proved by thriller1982, also for spiders without a leg of length 1. The count behind `legs_le` is Lemma 1 of that paper. See https://zenodo.org/records/24921130
 - The question, the number ex*(G, T) and the example with min(k−1, n) directions are of Crawford, King and Spiro (Conjecture 2 and Proposition 1). Placing the leaves of the centre at the end, on neighbours with unused colours, is in their proof of Theorem 6, part 4. See https://arxiv.org/abs/2502.00135
 - The exchange that removes 1 element of a largest system and adds 2 is a usual step for rainbow matchings. Lo uses it in Claims 2.2 and 2.3. See https://arxiv.org/abs/1108.5273
 
