@@ -1,0 +1,5 @@
+{
+  "topic": "Turán number of the tetrahedron",
+  "question": "What is the largest number of edges of a 3-graph on n vertices that does not contain K_4^3, a set of 4 vertices whose four subsets of size 3 are all edges?",
+  "open": "[The page of the problem](https://erdosproblemaday.com/problem/500) listed it as open on 27 December 2026. Neither the exact number for every n nor the limit density is known."
+}
