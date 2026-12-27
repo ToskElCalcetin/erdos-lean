@@ -10,12 +10,12 @@
     "In (c) the condition that each y ≤ m is a sum of three numbers t(a) always holds, by a theorem of Gauss that is not in Mathlib. The file does not prove it and does not assume it. The third equivalence in (a), for all y, implies it.",
     "No graph omits 0, because the empty set has 0 edges. For y = 0 the three equivalences hold with both sides true."
   ],
-  "known": "Problem 88 is already solved. Matthew Kwan, Ashwin Sah, Lisa Sauermann and Mehtaab Sawhney proved the conjecture of Erdős and McKay in 2022 ([arXiv 2208.02874](https://arxiv.org/abs/2208.02874)), for graphs with max(α, ω) ≤ C log n. The theorem here is about another range. It gives a partial answer to a question of Alon, Krivelevich and Sudakov, in Induced subgraphs of prescribed size, J. Graph Theory 43 (2003), page 250 of the [printed version](https://people.math.ethz.ch/~sudakovb/aks-induced.pdf), on graphs with max(α, ω) < n/(3+ε). They already noted that 3 cannot be lowered, because of the number 5. For max(α, ω) ≤ n/14 their Theorem 1.2 gives all sizes up to e^(c√log n), which is a better growth under a stronger condition. The coarse structure of the graphs that omit y can be taken from [Lin and Chen](https://arxiv.org/abs/1105.0477), without the constants. The upper bound with 3 exactly, and the list of the y for each coefficient, are new as far as we could find.",
+  "known": "Problem 88 is already solved. Matthew Kwan, Ashwin Sah, Lisa Sauermann and Mehtaab Sawhney proved the conjecture of Erdős and McKay in 2022 ([arXiv 2208.02874](https://arxiv.org/abs/2208.02874)), for graphs with max(α, ω) ≤ C log n. The theorem here is about another range. It gives a partial answer to a question of Alon, Krivelevich and Sudakov, in Induced subgraphs of prescribed size, J. Graph Theory 43 (2003), page 250 of the [printed version](https://people.math.ethz.ch/~sudakovb/aks-induced.pdf), on graphs with max(α, ω) < n/(3+ε). They already noted that 3 cannot be lowered, because of the number 5. For max(α, ω) ≤ n/14 their Theorem 1.2 gives all sizes up to e^(c√log n), which is a better growth than the one proved in this file, under a stronger condition. The coarse structure of the graphs that omit y can be taken from [Lin and Chen](https://arxiv.org/abs/1105.0477), without the constants. The case k = 0 follows from their work. The upper bound with 3 exactly, and the list of the y for the coefficients 1 and 2, are new as far as we could find.",
   "proof": "Let I be a largest independent set and R the other vertices. The lemma `indep_outside` shows that R has no independent set of size y, so by `ramsey` every large part of R contains a large clique. By `no_split` no vertex has many neighbours and many non-neighbours in a clique, so each vertex is near or far from each large clique. The vertices near one clique have few missing pairs each (`few_missing`). The lemmas `excess_or_half` and `matching_or_clique` find a small set with exactly j missing pairs, or a clique with at least half or almost all of the vertices. With y = t(b) − j, or y = t(b) − j + t(c) for two cliques far apart (`number_three`), this bounds each block by 2ω or by ω (`block_two`, `block_one`). Three cliques far apart would give every sum of three numbers t(a). The examples are in `cliques_and_points` and `pairs_and_points`.",
   "covers": "part",
   "missing": [
-    "The growth rate of u(G), the largest u such that all sizes from 0 to u occur, when max(α, ω) < n/(3+ε). The theorem gives a lower bound of order log n.",
-    "The theorem of Kwan, Sah, Sauermann and Sawhney that answers Problem 88. Nothing here is about its range.",
+    "The growth rate of u(G), the largest u such that all sizes from 0 to u occur, when max(α, ω) < n/(3+ε). The theorem gives a lower bound of order log n. A better one, e^(c√log n), follows by hand with the results of the 2003 paper and is not in the file.",
+    "The theorem of Kwan, Sah, Sauermann and Sawhney that answers Problem 88. Nothing here is new in its range.",
     "The best constant C(y)."
   ],
   "assumes": [],
@@ -35,11 +35,11 @@
   ],
   "credits": [
     {
-      "for": "The question is of Noga Alon, Michael Krivelevich and Benny Sudakov. Also theirs are the lemma on bipartite graphs behind `indep_outside` (Lemma 4.1), the use of cycles of missing pairs and of the independent half of a forest (Lemma 4.2 and the proof of Theorem 1.2), the use of the theorem of Gauss for three cliques, and the example of two cliques with isolated vertices.",
+      "for": "The question is of Noga Alon, Michael Krivelevich and Benny Sudakov. Also theirs are the lemma on bipartite graphs behind `indep_outside` (Lemma 4.1), the vertex with many neighbours and many non-neighbours in a clique (page 247), the use of cycles of missing pairs and of the independent half of a forest (Lemma 4.2 and the proof of Theorem 1.2), the use of the theorem of Gauss for three cliques, and the example of two cliques with isolated vertices.",
       "url": "https://people.math.ethz.ch/~sudakovb/aks-induced.pdf"
     },
     {
-      "for": "The vertex with many neighbours and many non-neighbours in a clique (Lemma 3.6), the three cliques (Lemma 3.7) and the division of the graph into blocks (Theorem 5.2) are in the paper of Bingkai Lin and Yijia Chen.",
+      "for": "A clique joined to a large set, with a vertex adjacent only to the clique (Lemma 3.6), the three cliques (Lemma 3.7) and the division of the graph into blocks (Theorem 5.2) are in the paper of Bingkai Lin and Yijia Chen.",
       "url": "https://arxiv.org/abs/1105.0477"
     }
   ],

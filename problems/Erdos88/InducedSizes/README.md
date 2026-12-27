@@ -21,7 +21,7 @@ A finite simple graph G omits y if no set of its vertices has exactly y edges in
 
 ## What was known before
 
-Problem 88 is already solved. Matthew Kwan, Ashwin Sah, Lisa Sauermann and Mehtaab Sawhney proved the conjecture of Erdős and McKay in 2022 ([arXiv 2208.02874](https://arxiv.org/abs/2208.02874)), for graphs with max(α, ω) ≤ C log n. The theorem here is about another range. It gives a partial answer to a question of Alon, Krivelevich and Sudakov, in Induced subgraphs of prescribed size, J. Graph Theory 43 (2003), page 250 of the [printed version](https://people.math.ethz.ch/~sudakovb/aks-induced.pdf), on graphs with max(α, ω) < n/(3+ε). They already noted that 3 cannot be lowered, because of the number 5. For max(α, ω) ≤ n/14 their Theorem 1.2 gives all sizes up to e^(c√log n), which is a better growth under a stronger condition. The coarse structure of the graphs that omit y can be taken from [Lin and Chen](https://arxiv.org/abs/1105.0477), without the constants. The upper bound with 3 exactly, and the list of the y for each coefficient, are new as far as we could find.
+Problem 88 is already solved. Matthew Kwan, Ashwin Sah, Lisa Sauermann and Mehtaab Sawhney proved the conjecture of Erdős and McKay in 2022 ([arXiv 2208.02874](https://arxiv.org/abs/2208.02874)), for graphs with max(α, ω) ≤ C log n. The theorem here is about another range. It gives a partial answer to a question of Alon, Krivelevich and Sudakov, in Induced subgraphs of prescribed size, J. Graph Theory 43 (2003), page 250 of the [printed version](https://people.math.ethz.ch/~sudakovb/aks-induced.pdf), on graphs with max(α, ω) < n/(3+ε). They already noted that 3 cannot be lowered, because of the number 5. For max(α, ω) ≤ n/14 their Theorem 1.2 gives all sizes up to e^(c√log n), which is a better growth than the one proved in this file, under a stronger condition. The coarse structure of the graphs that omit y can be taken from [Lin and Chen](https://arxiv.org/abs/1105.0477), without the constants. The case k = 0 follows from their work. The upper bound with 3 exactly, and the list of the y for the coefficients 1 and 2, are new as far as we could find.
 
 ## In Lean
 
@@ -85,14 +85,14 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 
 ## What is not proved here
 
-- The growth rate of u(G), the largest u such that all sizes from 0 to u occur, when max(α, ω) < n/(3+ε). The theorem gives a lower bound of order log n.
-- The theorem of Kwan, Sah, Sauermann and Sawhney that answers Problem 88. Nothing here is about its range.
+- The growth rate of u(G), the largest u such that all sizes from 0 to u occur, when max(α, ω) < n/(3+ε). The theorem gives a lower bound of order log n. A better one, e^(c√log n), follows by hand with the results of the 2003 paper and is not in the file.
+- The theorem of Kwan, Sah, Sauermann and Sawhney that answers Problem 88. Nothing here is new in its range.
 - The best constant C(y).
 
 ## Credits
 
-- The question is of Noga Alon, Michael Krivelevich and Benny Sudakov. Also theirs are the lemma on bipartite graphs behind `indep_outside` (Lemma 4.1), the use of cycles of missing pairs and of the independent half of a forest (Lemma 4.2 and the proof of Theorem 1.2), the use of the theorem of Gauss for three cliques, and the example of two cliques with isolated vertices. See https://people.math.ethz.ch/~sudakovb/aks-induced.pdf
-- The vertex with many neighbours and many non-neighbours in a clique (Lemma 3.6), the three cliques (Lemma 3.7) and the division of the graph into blocks (Theorem 5.2) are in the paper of Bingkai Lin and Yijia Chen. See https://arxiv.org/abs/1105.0477
+- The question is of Noga Alon, Michael Krivelevich and Benny Sudakov. Also theirs are the lemma on bipartite graphs behind `indep_outside` (Lemma 4.1), the vertex with many neighbours and many non-neighbours in a clique (page 247), the use of cycles of missing pairs and of the independent half of a forest (Lemma 4.2 and the proof of Theorem 1.2), the use of the theorem of Gauss for three cliques, and the example of two cliques with isolated vertices. See https://people.math.ethz.ch/~sudakovb/aks-induced.pdf
+- A clique joined to a large set, with a vertex adjacent only to the clique (Lemma 3.6), the three cliques (Lemma 3.7) and the division of the graph into blocks (Theorem 5.2) are in the paper of Bingkai Lin and Yijia Chen. See https://arxiv.org/abs/1105.0477
 
 ## How to check it
 
