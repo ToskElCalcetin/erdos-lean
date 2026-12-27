@@ -55,6 +55,7 @@ globs = [
   "Erdos667.LogarithmicWindow.+",
   "Erdos671.CommonPoint.+",
   "Erdos702.PlaneUniqueness.+",
+  "Erdos712.BalancedTuples.+",
   "Erdos713.HangingCopies.+",
   "Erdos720.OrderedPaths.+",
   "Erdos743.SmallClique.+",
