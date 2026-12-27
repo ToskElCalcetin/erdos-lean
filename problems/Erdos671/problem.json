@@ -1,0 +1,5 @@
+{
+  "topic": "Lagrange interpolation",
+  "question": "For each n take n nodes in [−1,1]. Can this be done so that for every continuous f there is a point x where the Lebesgue functions λ_n(x) are unbounded and still the interpolants L_n f(x) tend to f(x)? Can it be done with λ_n(x) unbounded at every x?",
+  "open": "Nothing of the two questions is open. Liam Price and QuietMethod answered both with yes in July 2026."
+}
