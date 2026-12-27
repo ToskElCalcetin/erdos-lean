@@ -1,0 +1,5 @@
+{
+  "topic": "regular subgraphs",
+  "question": "How many edges can a graph on n vertices have if it contains no k-regular subgraph, for a fixed k ≥ 3?",
+  "open": "Nothing in the original question about the order of growth. Janzer and Sudakov proved in 2022 that C n log log n edges are enough, with C depending on k. They quote a construction of Pyber, Rödl and Szemerédi which shows that this order is best possible."
+}
