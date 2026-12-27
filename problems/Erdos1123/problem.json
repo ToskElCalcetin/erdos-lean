@@ -1,0 +1,5 @@
+{
+  "topic": "density ideals",
+  "question": "Call two sets of natural numbers the same if they differ by a set of density 0. This gives a Boolean algebra. Do the same with logarithmic density 0. Prove that the two Boolean algebras are not isomorphic.",
+  "open": "The question is settled. It can be neither proved nor disproved from the usual axioms, ZFC. Just and Krawczyk proved in 1984 that the two algebras are isomorphic under the continuum hypothesis, and Just proved in 1990 that it is consistent that they are not."
+}
