@@ -2596,7 +2596,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "swb8rv"
     },
     {
       "path": "problems/Erdos591/OddCycles",
@@ -3661,6 +3661,85 @@
       "submission": "b5gfed"
     },
     {
+      "path": "problems/Erdos671/CommonPoint",
+      "problem": 671,
+      "name": "CommonPoint",
+      "title": "One node sequence gives every compact family a common convergence point with λ_n unbounded, and no array with λ_n unbounded everywhere does so",
+      "says": "For a finite set of nodes in [−1,1], L f is the Lagrange interpolant of f and λ is the Lebesgue function, the sum of the absolute values of the fundamental polynomials. Part (a) says that there is one infinite sequence of distinct points of [−1,1] with the following property, where row n is the set of its first n terms. For every countable list of compact sets F_0, F_1, … of continuous functions on [−1,1] there is a point t, the same for all of them, where λ_n(t) is unbounded and where L_n f(t) tends to f(t), uniformly over f in F_j for each j. Part (b) is about any array with n distinct nodes in row n. If λ_n(t) is unbounded at every t in [−1,1], then there is a compact set F of continuous functions such that for every t some f in F has L_n f(t) unbounded.",
+      "reading": [
+        "`Seg` is the interval [−1,1] of real numbers. `C(Seg, ℝ)` has the maximum norm, and `IsCompact` is compactness for it.",
+        "`∀ K N, ∃ n ≥ N, K < …` says that the limsup is ∞.",
+        "In (a) the sequence `x` is chosen before the sets `F`. The point `t` depends on `F` and is not claimed to be unique.",
+        "In `ell` the nodes d and c are different, so there is no division by zero.",
+        "In (b) the condition `(X n).card = n` is part of the statement, and the proof does not use it."
+      ],
+      "known": "Problem 671 is already solved. Liam Price (July 2026, with GPT Pro) and QuietMethod (July 2026, with Codex) answered both questions with yes, and [Colby J](https://github.com/Jxstrr0/Kelbo-Research) checked their proofs. We did not open the originals and know them from his notes. Their rows are chosen one by one. By Proposition 2.2 of [Bilet, Dovgoshey and Prestin](https://arxiv.org/abs/1610.05026) no point with λ_n unbounded can serve all continuous functions. They quote the theorem of Erdős and Vértesi (1980) that for every array one continuous f has L_n f unbounded almost everywhere. The theorem here is new as far as we could find. We could not open an article of Zeraoulia and Cáceres (2026, DOI 10.13140/RG.2.2.24616.84483) whose title suggests something close to part (b).",
+      "proof": "For (a), the lemma `step` adds a node a very near an old node p, so that λ is large at some point near p and is 1 at p, and the intermediate value theorem gives a point y with λ(y) = K exactly. That y is the next node. The lemmas `extend` and `exists_seq` repeat this near every node, for every K, infinitely often, with λ < 2 at y in the rows between. The lemma `next_ball` gives nested closed sets, and t is a point in all of them. Between two peaks λ_n(t) < 2, and a peak is used only when `threshold` gives polynomials so near to all the functions that the error is small. For (b), the lemma `cover` finds by compactness finitely many functions that make L_n large at every point, and `part_b` sums them with small coefficients chosen one after the other. The sums form a compact set, and for each t a choice of the terms gives a function with L_n f(t) unbounded.",
+      "covers": "part",
+      "missing": [
+        "Question (ii) of the problem, an array with λ_n unbounded at every point such that each continuous f has a point of convergence. Price and QuietMethod answered it with yes. For one sequence of nodes it is impossible, by `node_bounded`.",
+        "Which families F have a common point. Only countable unions of compact sets are treated.",
+        "Whether in question (ii) some array has a common point for every countable family of functions."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos671.CommonPoint.Seg",
+          "means": "The interval [−1,1] of real numbers, as a type."
+        },
+        {
+          "lean": "Erdos671.CommonPoint.ell",
+          "means": "The fundamental polynomial of the node c for the finite set of nodes X, at the point t. It is the product of (t − d)/(c − d) over the nodes d different from c."
+        },
+        {
+          "lean": "Erdos671.CommonPoint.lam",
+          "means": "The Lebesgue function of X at t, the sum of |ell X c t| over the nodes c."
+        },
+        {
+          "lean": "Erdos671.CommonPoint.interp",
+          "means": "The Lagrange interpolant of f at the nodes X, at the point t, the sum of f(c) times ell X c t over the nodes c."
+        },
+        {
+          "lean": "Erdos671.CommonPoint.row",
+          "means": "The set of the first n terms of the sequence x, which are x 0, …, x (n − 1)."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The questions are of Erdős. Question (i) is Problem 2.40 of Some of Paul's favorite problems (Budapest, 1999).",
+          "url": "https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf"
+        },
+        {
+          "for": "The answers to both questions are of Liam Price and of QuietMethod. The frame of the proof of (a) is also in their construction, with nested intervals, rows with λ ≤ 2 near a node, one large row per stage and the bound with 1 + λ. We know it from the notes of Colby J.",
+          "url": "https://github.com/Jxstrr0/Kelbo-Research"
+        },
+        {
+          "for": "The fact that λ_n(x) is bounded if and only if L_n f(x) tends to f(x) for all continuous f, from the theorem of Banach and Steinhaus, and the statement of the theorem of Erdős and Vértesi. The proof of (b) is a gliding hump argument, made uniform in the point by compactness.",
+          "url": "https://arxiv.org/abs/1610.05026"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos671.CommonPoint.common_point",
+          "statement": "Erdos671.CommonPoint.common_point : (∃ x,\n    Function.Injective x ∧\n      ∀ (F : ℕ → Set C(Erdos671.CommonPoint.Seg, ℝ)),\n        (∀ (j : ℕ), IsCompact (F j)) →\n          ∃ t,\n            (∀ (K : ℝ) (N : ℕ), ∃ n ≥ N, K < Erdos671.CommonPoint.lam (Erdos671.CommonPoint.row x n) t) ∧\n              ∀ (j : ℕ),\n                ∀ ε > 0,\n                  ∃ N, ∀ n ≥ N, ∀ f ∈ F j, |Erdos671.CommonPoint.interp (Erdos671.CommonPoint.row x n) f t - f t| < ε) ∧\n  ∀ (X : ℕ → Finset Erdos671.CommonPoint.Seg),\n    (∀ (n : ℕ), (X n).card = n) →\n      (∀ (t : Erdos671.CommonPoint.Seg) (K : ℝ) (N : ℕ), ∃ n ≥ N, K < Erdos671.CommonPoint.lam (X n) t) →\n        ∃ F,\n          IsCompact F ∧\n            ∀ (t : Erdos671.CommonPoint.Seg),\n              ∃ f ∈ F, ∀ (K : ℝ) (N : ℕ), ∃ n ≥ N, K < |Erdos671.CommonPoint.interp (X n) f t|",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "d1232385d5f54de72a78664f88b46f086015908bf84a20703b276208e9787dc6",
+          "seconds": 138
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos702/PlaneUniqueness",
       "problem": 702,
       "name": "PlaneUniqueness",
@@ -3805,7 +3884,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "p9cj6r"
     },
     {
       "path": "problems/Erdos720/OrderedPaths",
