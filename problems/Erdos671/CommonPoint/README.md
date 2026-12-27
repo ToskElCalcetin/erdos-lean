@@ -21,7 +21,7 @@ For a finite set of nodes in [−1,1], L f is the Lagrange interpolant of f and 
 
 ## What was known before
 
-Problem 671 is already solved. Liam Price (July 2026, with GPT Pro) and QuietMethod (July 2026, with Codex) answered both questions with yes, and [Colby J](https://github.com/Jxstrr0/Kelbo-Research) checked their proofs. We did not open the originals and know them from his notes. Their rows are chosen one by one. By Proposition 2.2 of [Bilet, Dovgoshey and Prestin](https://arxiv.org/abs/1610.05026) no point with λ_n unbounded can serve all continuous functions. They quote the theorem of Erdős and Vértesi (1980) that for every array one continuous f has L_n f unbounded almost everywhere. The theorem here is new as far as we could find. We could not open an article of Zeraoulia and Cáceres (2026, DOI 10.13140/RG.2.2.24616.84483) whose title suggests something close to part (b).
+Problem 671 is already solved. Liam Price (July 2026, with GPT Pro) and QuietMethod (July 2026, with Codex) answered both questions with yes. Erdős himself announced a yes to the first one in 1958 (Acta Math. Acad. Sci. Hungar. 9, 381–388), as [a note in the GPT-Erdos repository](https://github.com/neelsomani/gpt-erdos/blob/main/data/solutions/671/candidate_solution.md) says. We did not open his article and do not know whether it has a proof. [Colby J](https://github.com/Jxstrr0/Kelbo-Research) checked the proofs of Price and QuietMethod. We did not open the originals and know them from his notes. Their rows are chosen one by one. By Proposition 2.2 of [Bilet, Dovgoshey and Prestin](https://arxiv.org/abs/1610.05026) no point with λ_n unbounded can serve all continuous functions. They quote the theorem of Erdős and Vértesi (1980) that for every array one continuous f has L_n f unbounded almost everywhere. The theorem here is new as far as we could find. We could not open an article of Zeraoulia and Cáceres (2026, DOI 10.13140/RG.2.2.24616.84483) whose title suggests something close to part (b).
 
 ## In Lean
 
@@ -74,12 +74,12 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 
 - Question (ii) of the problem, an array with λ_n unbounded at every point such that each continuous f has a point of convergence. Price and QuietMethod answered it with yes. For one sequence of nodes it is impossible, by `node_bounded`.
 - Which families F have a common point. Only countable unions of compact sets are treated.
-- Whether in question (ii) some array has a common point for every countable family of functions.
+- A common point for every countable family of functions in question (ii). It seems to follow from Price's construction, and it is not written here.
 
 ## Credits
 
 - The questions are of Erdős. Question (i) is Problem 2.40 of Some of Paul's favorite problems (Budapest, 1999). See https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf
-- The answers to both questions are of Liam Price and of QuietMethod. The frame of the proof of (a) is also in their construction, with nested intervals, rows with λ ≤ 2 near a node, one large row per stage and the bound with 1 + λ. We know it from the notes of Colby J. See https://github.com/Jxstrr0/Kelbo-Research
+- The proofs of the answers that we know of are of Liam Price and of QuietMethod, and Erdős announced a yes to the first question in 1958. The frame of the proof of (a) is also in their construction, with nested intervals, rows with λ ≤ 2 near a node, at the chosen point one large row per stage and the bound with 1 + λ. We know it from the notes of Colby J. See https://github.com/Jxstrr0/Kelbo-Research
 - The fact that λ_n(x) is bounded if and only if L_n f(x) tends to f(x) for all continuous f, from the theorem of Banach and Steinhaus, and the statement of the theorem of Erdős and Vértesi. The proof of (b) is a gliding hump argument, made uniform in the point by compactness. See https://arxiv.org/abs/1610.05026
 
 ## How to check it
