@@ -712,6 +712,88 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
+      "submission": "23kttv"
+    },
+    {
+      "path": "problems/Erdos119/MostIndices",
+      "problem": 119,
+      "name": "MostIndices",
+      "title": "For any sequence of points on the unit circle and 0 < c < 1/2, the n with M_n > n^c have lower density at least 1 − 2c, with a count in every long window",
+      "says": "Take any infinite sequence z of points on the unit circle in the complex plane. Points may repeat. M_n is the largest value, for w on the circle, of the product of the distances from w to the first n points, and M_0 = 1. The theorem has three parts. First, take whole numbers a and h and a real number T ≥ 1, and let G be the number of n with a ≤ n < a + h and M_n ≤ T. Then the factorial of G + 1 is at most T^(2(h+1)) · 4^(h+1−G). So M_n cannot be small for many n. Second, let 0 < c < 1/2 and ε > 0. If h is at least e^(5/ε), then for every a at least (1 − 2c − ε)·h of the numbers n with a ≤ n < a + h have M_n > h^c. The size that h needs depends only on ε. Third, for 0 < c < 1/2 the numbers n with M_n > n^c have lower density at least 1 − 2c. This means that, for large N, their share among 0, …, N − 1 is in the limit at least 1 − 2c.",
+      "reading": [
+        "In `1 / 2` and `5 / ε` the division is of real numbers, and `Real.exp` is the exponential function.",
+        "`#({n ∈ Ico a (a + h) | …})` is the number of n with a ≤ n < a + h and the property after the bar. The arrow `↑` turns a whole number into a real number.",
+        "`h + 1 - #(…)` is a subtraction of natural numbers. It is never cut at 0, because the set has at most h elements.",
+        "`(#(…) + 1).factorial` is the factorial of the count plus 1.",
+        "`↑h ^ c` and `↑n ^ c` are powers with a real exponent.",
+        "The last part is the lower density. `Filter.liminf … Filter.atTop` is the lower limit as N goes to infinity of the share of the n < N that have the property. For N = 0 the share is 0 / 0, which is 0 in Lean, and this does not change the limit."
+      ],
+      "known": "The three questions of the problem were already answered. According to [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean), Wagner (1980) proved that M_n is unbounded, Beck (1991) proved that the maximum of M_n for n ≤ N is above N^c for some c > 0, and GPT 5.6 and Korsky (2026) answered the question on the sum. We did not open the papers of Wagner and Beck. [Korsky](https://hexagonmath.org/abs/2611.01443) then proved that the product of M_n² for n from 1 to N is at least (N+1)!, so M_n > √n for infinitely many n. That does not say how many n. Korsky, and [Schubr](https://zenodo.org/records/25640094) with a better bound, built sequences where M_n is at most n^(1/2+o(1)), so nothing like this holds for c > 1/2. For the discrepancy of a sequence, a count in every window was proved by Tijdeman and Wagner in 1980, as [Spiegelhofer](https://arxiv.org/abs/1710.01560) quotes it. We did not open their paper. The count for M_n is new as far as we could find.",
+      "proof": "The proof changes some columns in the determinant of Korsky. Call n good if M_n ≤ T. For each degree from a to a + h there is one polynomial, and the matrix has their coefficients of degrees a to a + h. For a good n the polynomial is p_n times an average of powers that is 1 at z_n (`good_column`), and its norm is small. This is Korsky's column. For the other n it is p_g times w^(n−g) − z_g^(n−g), where g is the last index before n with M_g ≤ T (`bad_column`), and its norm squared is at most 4T². The lemma `span_later` shows that the change in a good column is a combination of later columns, so the determinant is 1 (`det_eq_one`). Hadamard's inequality (`hadamard`), proved in the file from the Gram–Schmidt process, gives the first part (`few_small`). The second part (`window`) follows with T = h^c, because h^(G+1) is at most e^h times the factorial of G + 1. The third part (`density`) is the second one with a = 0.",
+      "covers": "related",
+      "missing": [
+        "That 1 − 2c is the best constant. We do not claim it, and we know no sequence that reaches it.",
+        "Any statement for c ≥ 1/2.",
+        "The constructions of Korsky and of Schubr that show that 1/2 is the limit for c.",
+        "The remark in the submission that Korsky's inequality alone does not give a positive proportion of the n."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos119.MostIndices.p",
+          "means": "It is used in the definition of `M`. `p z n w` is the product of w − z_i for i = 0, …, n − 1. For n = 0 it is 1. The points are counted from 0, as in Formal Conjectures."
+        },
+        {
+          "lean": "Erdos119.MostIndices.M",
+          "means": "`M z n` is the supremum of |p z n w| over the complex numbers w with |w| = 1. The circle is compact, so it is a maximum. For example, `M z 0` is 1, and if the first two points are 1 and −1, then `M z 2` is 2."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The matrix of determinant 1, the columns of `good_column` and the use of Hadamard's inequality are from Korsky's proof of his Theorem 1.1. The page of that paper says that GPT-Astra 6.2 derived the bound. The Lean proof was written for this result.",
+          "url": "https://hexagonmath.org/abs/2611.01443"
+        },
+        {
+          "for": "The definitions `p` and `M` are the ones of Formal Conjectures for this problem.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean"
+        }
+      ],
+      "borrowed": [
+        {
+          "lean": "Erdos119.MostIndices.p",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/119.lean",
+          "notice": "Copyright 2025 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "Its documentation comment was removed. It is in another namespace.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean"
+        },
+        {
+          "lean": "Erdos119.MostIndices.M",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/119.lean",
+          "notice": "Copyright 2025 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "Its documentation comment was removed. It is in another namespace.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean"
+        }
+      ],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos119.MostIndices.most_indices",
+          "statement": "Erdos119.MostIndices.most_indices : ∀ (z : ℕ → ℂ),\n  (∀ (i : ℕ), ‖z i‖ = 1) →\n    (∀ (a h : ℕ) (T : ℝ),\n        1 ≤ T →\n          ↑({n ∈ Ico a (a + h) | Erdos119.MostIndices.M z n ≤ T}.card + 1).factorial ≤\n            T ^ (2 * (h + 1)) * 4 ^ (h + 1 - {n ∈ Ico a (a + h) | Erdos119.MostIndices.M z n ≤ T}.card)) ∧\n      (∀ (c ε : ℝ),\n          0 < c →\n            c < 1 / 2 →\n              0 < ε →\n                ∀ (a h : ℕ),\n                  Real.exp (5 / ε) ≤ ↑h →\n                    (1 - 2 * c - ε) * ↑h ≤ ↑{n ∈ Ico a (a + h) | ↑h ^ c < Erdos119.MostIndices.M z n}.card) ∧\n        ∀ (c : ℝ),\n          0 < c →\n            c < 1 / 2 →\n              1 - 2 * c ≤\n                Filter.liminf (fun N => ↑{n ∈ range N | ↑n ^ c < Erdos119.MostIndices.M z n}.card / ↑N) Filter.atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "168e7b3198d137fc79314912a0e055a4242f5721fd5e89723431bf9cd8975cb9",
+          "seconds": 200
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
       "submission": null
     },
     {
@@ -832,7 +914,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "wkme4f"
     },
     {
       "path": "problems/Erdos151/ClawFreeGraphs",
@@ -2376,6 +2458,62 @@
       "submission": "3vcp7q"
     },
     {
+      "path": "problems/Erdos591/OddCycles",
+      "problem": 591,
+      "name": "OddCycles",
+      "title": "For n ≥ (k+1)(k+2)/2, the pairs of ω^n have a colouring with no red set of type ω^n and no blue odd cycle of length at most 2k+1",
+      "says": "Let k and n be natural numbers with (k+1)(k+2) ≤ 2n. The ordinal ω^n is the set of sequences of n natural numbers in lexicographic order. There is a graph G on ω^n with two properties. First, no independent set of G has order type ω^n, so every subset that is as long as the whole order contains an edge. Second, every closed walk of odd length in G is longer than 2k+1, so G has no cycle of length 3, 5, and so on up to 2k+1. If the edges of G are called blue and the other pairs red, this is a red and blue colouring of the pairs of ω^n with no red copy of ω^n and no blue odd cycle of length at most 2k+1. For k = 1 it is Specker's theorem on the triangle for n ≥ 3. For k = 2 it covers the triangle and the pentagon from ω^6 on.",
+      "reading": [
+        "`Ordinal.omega0 ^ ↑n` is the ordinal ω^n, where n is a natural number seen as an ordinal. `(Ordinal.omega0 ^ ↑n).ToType` is a well-ordered set of that order type.",
+        "`Ordinal.type fun x1 x2 => x1 < x2` is the order type of the subset s with the order it inherits. In the file it is written `typeLT s`.",
+        "`G.Walk v v` is the type of closed walks from v to v, which may repeat vertices. Every cycle is one of them."
+      ],
+      "known": "Specker proved that the relation with the triangle holds for ω² and fails for ω^n with 3 ≤ n < ω. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/590.lean) states this and links a Lean proof. The closest work is on graphs whose vertices are increasing n-tuples, joined if their entries interlace as a fixed word. [Lambie-Hanson](https://arxiv.org/abs/2004.04189) proved that one such family has no odd cycle of length at most 2k+1 if n > 2k²+3k+1, and wrote that his bound can likely be improved. In [an earlier paper](https://arxiv.org/abs/1902.08177) he quotes the same for n ≥ 2k²+1 from Erdős and Hajnal (1966), which we did not open. With the lemmas `big_of_ot` and `pick` of this file, those results give the theorem for those n. The number (k+1)(k+2)/2 comes from another word and is new as far as we could find. It is not always the least possible n.",
+      "proof": "A set of sequences is called big if, at each step, infinitely many first digits leave a big set of rests. The lemma `big_of_ot` says that a set of order type ω^n is big, and `pick` says that a big set has two elements whose digits interlace in any given way. The graph joins x and y if their digits interlace as one fixed word, which comes from a triangle of indices with rows of 1, 2, ..., k+1 places (`Before`). So every set of type ω^n has an edge. For the cycles, `no_short` starts a closed walk of odd length at the last place where the number of forward steps minus the number of backward steps is least. Then `core` follows one digit along the walk. If the length is at most 2k+1, the digit never leaves the triangle, and at the end the last digit of the triangle in the first vertex is less than another digit of the triangle in the same vertex, which is false because the digits increase.",
+      "covers": "related",
+      "missing": [
+        "Problem 591 itself, which asks about ω^(ω²) and the triangle. Schipperus and Darby solved it, and nothing here is used for it or taken from it.",
+        "The least n for each k. The file does not claim that (k+1)(k+2)/2 is the least. For k = 6 it is not, by a word of width 27 that was checked with programs and is not in Lean.",
+        "That for a finite bipartite graph the relation holds for every ω^n. This is a published theorem, and it is not in the file."
+      ],
+      "assumes": [],
+      "definitions": [],
+      "credits": [
+        {
+          "for": "The case k = 1 is a theorem of Specker. We did not open his paper, and we read the statement in Formal Conjectures.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/590.lean"
+        },
+        {
+          "for": "The study of odd cycles in graphs of tuples that interlace as a fixed word is due to Erdős and Hajnal. We read their statement in Lambie-Hanson, Theorem 2.4.",
+          "url": "https://arxiv.org/abs/1902.08177"
+        },
+        {
+          "for": "The published proof closest to this one, for another word and n > 2k²+3k+1, is of Lambie-Hanson (Theorem 5).",
+          "url": "https://arxiv.org/abs/2004.04189"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos591.OddCycles.odd_cycles_omega_pow",
+          "statement": "Erdos591.OddCycles.odd_cycles_omega_pow : ∀ (k n : ℕ),\n  (k + 1) * (k + 2) ≤ 2 * n →\n    ∃ G,\n      (∀ (s : Set (Ordinal.omega0 ^ ↑n).ToType),\n          G.IsIndepSet s → (Ordinal.type fun x1 x2 => x1 < x2) ≠ Ordinal.omega0 ^ ↑n) ∧\n        ∀ (v : (Ordinal.omega0 ^ ↑n).ToType) (p : G.Walk v v), Odd p.length → 2 * k + 1 < p.length",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "b10506c1d9821ce8cb9a0bd4633613c9d68c2462eee46353bbf5a88af25161ae",
+          "seconds": 119
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos596/CrownGraphPairs",
       "problem": 596,
       "name": "CrownGraphPairs",
@@ -3438,6 +3576,79 @@
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
       "submission": "k7ut7p"
+    },
+    {
+      "path": "problems/Erdos720/OrderedPaths",
+      "problem": 720,
+      "name": "OrderedPaths",
+      "title": "If r grows slower than every power of s, the ordered size Ramsey number of the increasing paths P_r and P_s is more than any constant times r²s",
+      "says": "An ordered graph is a finite graph whose vertices are 1 < 2 < … < n. The increasing path P_r has r edges and its vertices go up. The number r̃(P_r, P_s) is the least number of edges of an ordered graph in which every colouring of the edges with red and blue has a red P_r or a blue P_s. The theorem has three parts. First, if r ≥ 2, k ≥ 1 and (3kr)^k ≤ s, then r̃(P_r, P_s) is more than k·⌊r²/4⌋·⌊s/2⌋, where ⌊x⌋ is x rounded down. Second, if 2 ≤ r ≤ s, then r̃(P_r, P_s) is more than (1/27)·r²·s·ln s / ln(3·r·ln s), where ln is the natural logarithm. Third, for every whole number C there are m and s₀ such that r̃(P_r, P_s) > C·r²·s for all r ≥ 2 and s ≥ s₀ with r^m ≤ s.",
+      "reading": [
+        "In `r ^ 2 / 4` and `s / 2` the division is of natural numbers, so it rounds down.",
+        "In the second part all the operations are of real numbers. `1 / 27` is one over twenty-seven, and the arrow `↑` turns a natural number into a real one.",
+        "`Real.log` is the natural logarithm. In the second part r and s are at least 2, so 3·r·ln s is more than 4, its logarithm is more than 1, and there is no division by zero."
+      ],
+      "known": "[Balogh, Clemen, Heath and Lavrov](https://arxiv.org/abs/1810.08325) proved r²s/8 ≤ r̃(P_r, P_s) ≤ C·r²·s·(log s)³ for 2 ≤ r ≤ s, and wrote that it would be interesting to determine the true order. For fixed r, that r²s is not the order follows in a few lines from an inequality of [Erdős, Graham and Szemerédi (1975)](https://mathweb.ucsd.edu/~ronspubs/75_07_dense_paths.pdf). The case where r grows is new as far as we could find. It is a short consequence of the idea of 1975, which is also in Valiant (1977), and of the colouring of Balogh and others. If r = s it says nothing new.",
+      "proof": "If every vertex has two labels, one below r and one below s, and on every edge one of them goes up, then the graph has a colouring with no red P_r and no blue P_s (`not_arrows_of_labels`). Suppose that G has at most k·⌊r²/4⌋·⌊s/2⌋ edges. The vertices with at least ⌊r/2⌋ later neighbours are few, and their positions are written in base 3kr. The scale of an edge is the highest digit that changes. One of k scales has few edges (`exists_small_class`). The vertices with many edges of that scale go into blocks (`not_arrows_of_split`). For the others, a greedy colouring with ⌊r/2⌋ colours (`exists_colour`) takes care of the edges of that scale, and the remaining digits take care of the rest. This is `scale_bound`, and `fits` checks that the second label stays below s. The second part (`log_bound`) chooses k from r and s, and uses `base_bound` when s is small. The third part is `uniform_bound`. The lemma `complete_graph_arrows` shows that the minimum in the definition is over a non-empty set.",
+      "covers": "related",
+      "missing": [
+        "Problem 720 itself, which has no order on the vertices. Beck solved it in 1983.",
+        "The true order of r̃(P_r, P_s). The upper bound of Balogh, Clemen, Heath and Lavrov is not in this file, and there is still a gap between the two bounds, also for fixed r.",
+        "The case r = s, where the known bound n³/8 is better than the ones here."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos720.OrderedPaths.HasIncreasingPath",
+          "means": "`HasIncreasingPath H m` says that the graph H has an increasing path with m edges. It is a strictly increasing list of m + 1 vertices in which every two consecutive ones are joined by an edge of H."
+        },
+        {
+          "lean": "Erdos720.OrderedPaths.Arrows",
+          "means": "`Arrows G r s` says that every colouring of the edges of G with red and blue has a red increasing path with r edges or a blue one with s edges. The red edges are any graph `red` contained in G, and `G \\ red` is the graph of the other edges, the blue ones."
+        },
+        {
+          "lean": "Erdos720.OrderedPaths.orderedSizeRamsey",
+          "means": "`orderedSizeRamsey r s` is r̃(P_r, P_s), the least number of edges of a graph G on the vertices 0 < 1 < … < n − 1, for any n, with `Arrows G r s`. In Lean `sInf` of an empty set of natural numbers is 0, but this set is never empty."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question, the function r̃(P_r, P_s) and the colouring are of Balogh, Clemen, Heath and Lavrov. The colouring puts the vertices with many neighbours into blocks and colours the others greedily. They extend an argument of Reimer (The Ramsey size number of dipaths, 2002), which we did not open, and use a colouring of Erdős and Szekeres (1935), which we did not open either. The lemma `base_bound` is, up to the constant, their lower bound.",
+          "url": "https://arxiv.org/abs/1810.08325"
+        },
+        {
+          "for": "The idea of splitting the edges by scale and using the class with the fewest edges is in the proof of Theorem 2 of Erdős, Graham and Szemerédi.",
+          "url": "https://mathweb.ucsd.edu/~ronspubs/75_07_dense_paths.pdf"
+        },
+        {
+          "for": "The same idea is in the depth reduction lemma of Valiant (Graph-theoretic arguments in low-level complexity, 1977). We did not open that paper, and we read the lemma as Lemma 4.7 here.",
+          "url": "https://arxiv.org/abs/1805.08554"
+        },
+        {
+          "for": "The proof of `complete_graph_arrows` is the argument of Erdős and Szekeres. Balogh, Clemen, Heath and Lavrov state it for ordered graphs in their introduction.",
+          "url": "https://arxiv.org/abs/1810.08325"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos720.OrderedPaths.ordered_size_ramsey",
+          "statement": "Erdos720.OrderedPaths.ordered_size_ramsey : (∀ (r s k : ℕ),\n    2 ≤ r → 1 ≤ k → (3 * k * r) ^ k ≤ s → k * (r ^ 2 / 4) * (s / 2) < Erdos720.OrderedPaths.orderedSizeRamsey r s) ∧\n  (∀ (r s : ℕ),\n      2 ≤ r →\n        r ≤ s →\n          1 / 27 * ↑r ^ 2 * ↑s * Real.log ↑s / Real.log (3 * ↑r * Real.log ↑s) <\n            ↑(Erdos720.OrderedPaths.orderedSizeRamsey r s)) ∧\n    ∀ (C : ℕ),\n      ∃ m s₀, ∀ (r s : ℕ), 2 ≤ r → r ^ m ≤ s → s₀ ≤ s → C * (r ^ 2 * s) < Erdos720.OrderedPaths.orderedSizeRamsey r s",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "b0a47708a4100c17965e9e0cd34920b995e866a9d7495197b14e7a8e8a1df544",
+          "seconds": 192
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
     },
     {
       "path": "problems/Erdos743/SmallClique",
@@ -5560,13 +5771,13 @@
         "The sums over `Finset.range n` go from 0 to n - 1. The values of f are real numbers.",
         "The usual definition of an Erdős-Ulam ideal also asks that f(n) divided by the sum up to n tends to 0. The theorem does not ask it, so it covers all of those ideals and more."
       ],
-      "known": "The question of the problem is independent of ZFC. Just and Krawczyk (On certain Boolean algebras P(ω)/I, Trans. Amer. Math. Soc. 285 (1984)) proved that under the continuum hypothesis the quotients of all Erdős-Ulam ideals are isomorphic, and [Just](https://doi.org/10.4153/CJM-1990-047-5) proved that it is consistent that the two algebras of the problem are not. We did not open the paper of 1984, and we read about it in the paper of 1990. That S_h is below Z in the Rudin-Blass order is a case of Theorem 2.7.12 of [Farah, Analytic quotients](https://ifarah.mathstats.yorku.ca/files/2026/01/20-aq.pdf). [Kwela](https://arxiv.org/abs/1711.03578) asked in 2018 whether an ideal equivalent to Z in this order has to be an Erdős-Ulam ideal. Read literally, the answer is no by Tryba (Different kinds of density ideals, 2021), Corollary 3.9, as cited by [Sobota and Żuchowski](https://arxiv.org/abs/2510.19744), because an ideal isomorphic to an Erdős-Ulam ideal need not be one. We could not open Tryba's paper. That the answer is also no up to isomorphism, and for the quotients, is new as far as we could find.",
+      "known": "The question of the problem is independent of ZFC. Just and Krawczyk (On certain Boolean algebras P(ω)/I, Trans. Amer. Math. Soc. 285 (1984)) proved that under the continuum hypothesis the quotients of all Erdős-Ulam ideals are isomorphic, and [Just](https://doi.org/10.4153/CJM-1990-047-5) proved that it is consistent that the two algebras of the problem are not. We did not open the paper of 1984, and we read about it in the paper of 1990. That S_h is below Z in the Rudin-Blass order is a case of Theorem 2.7.12 of [Farah, Analytic quotients](https://ifarah.mathstats.yorku.ca/files/2026/01/20-aq.pdf). [Kwela](https://arxiv.org/abs/1711.03578) asked in 2018 whether an ideal equivalent to Z in this order has to be an Erdős-Ulam ideal. Read literally, the answer is no by Tryba (Different kinds of density ideals, 2021), Corollary 3.9, as cited by [Sobota and Żuchowski](https://arxiv.org/abs/2510.19744), because an ideal isomorphic to an Erdős-Ulam ideal need not be one. We could not open Tryba's paper. For density ideals the answer up to isomorphism is yes, even for Katětov equivalence ([Żuchowski](https://arxiv.org/abs/2403.07484), Theorem 5.5). Oliver ([2004](https://doi.org/10.2178/jsl/1096901768)) proved in ZFC that continuum many analytic P-ideals have pairwise nonisomorphic quotients. His method tells shallow ideals from copies of Fin. Z and S_h are both shallow, so it does not separate them. That the answer to Kwela's question is no in general, even up to isomorphism and for the quotients, is new as far as we could find.",
       "proof": "The lemma `rb_image` gives the map g. It lists the finitely many ways to choose one point over each number of a block from 2^m to 2^(m+1) (`choices`), and it uses that density 0 can be read block by block (`dyadic`). For the quotients, `Sys.cont` says that an isomorphism takes sets of small upper density to sets of small upper density, in a uniform way. On the side of the weight f, the lemma `spread` says that if finitely many sets are disjoint and one takes a piece of each, all of small upper density, then the union of the pieces also has small upper density, after a small part of each set is left out. The bound does not depend on how many sets there are. It comes from two short inductions, `W_thin` and `W_thick`. On the side of S_h this fails. The sets `piece` take the point number j over each k with k in a fixed class modulo M. Each one has upper density at most 1/M, but M of them together cover almost every k. The lemma `gather` counts this and `no_iso` puts the two sides together.",
       "covers": "related",
       "missing": [
         "The question of the problem, which is about the algebras of density 0 and of logarithmic density 0. It is independent of ZFC, and this theorem does not change that. It compares both with a third algebra.",
         "Maps h for which the number of points over k does not tend to infinity.",
-        "The remarks of the submission on the continuum hypothesis, on the invariants of Farah and on hypergraph ideals."
+        "The remarks of the submission on the continuum hypothesis, on density ideals, on the invariants of Farah and on hypergraph ideals."
       ],
       "assumes": [],
       "definitions": [
@@ -5632,7 +5843,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "gybdud"
     },
     {
       "path": "problems/Erdos1178/FixedSizeDensity",

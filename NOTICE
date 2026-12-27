@@ -37,6 +37,22 @@ problems/Erdos62/BipartitePlusEdge
   Licensed under the Apache License, Version 2.0.
   This is his lemma clean_girth, with 2 colours instead of 3. It uses a theorem of Mathlib on graphs without cycles instead of his lemma forest_color.
 
+problems/Erdos119/MostIndices
+  Erdos119.MostIndices.p
+  From Formal Conjectures, FormalConjectures/ErdosProblems/119.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  Its documentation comment was removed. It is in another namespace.
+
+problems/Erdos119/MostIndices
+  Erdos119.MostIndices.M
+  From Formal Conjectures, FormalConjectures/ErdosProblems/119.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  Its documentation comment was removed. It is in another namespace.
+
 problems/Erdos151/ClawFreeGraphs
   Erdos151.ClawFreeGraphs.cliqueTransversalNumber
   From Formal Conjectures
