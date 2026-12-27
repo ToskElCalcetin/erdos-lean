@@ -1,0 +1,65 @@
+{
+  "problem": 500,
+  "name": "CodegreeExtension",
+  "title": "The exact minimum codegree that puts every edge, or every set of r−1 vertices, of an r-graph in a K_{r+1}^r, for all n and r",
+  "says": "An r-graph on n vertices is a set of edges, and each edge is a set of r vertices. The codegree of a set of r − 1 vertices is the number of edges that contain it, and the minimum codegree is the smallest of these numbers. A K_{r+1}^r is a set of r + 1 vertices whose subsets of size r are all edges. For r = 3 it is a tetrahedron. Let r ≥ 2, n ≥ r + 1 and E = ⌊(r−1)n/r⌋ − r + 2. First, the largest minimum codegree of an r-graph on n vertices that has an edge in no K_{r+1}^r is E. Second, the largest minimum codegree of an r-graph on n vertices that has a set of r − 1 vertices in no K_{r+1}^r is E, except if r is odd and 2r divides n, and then it is E − 1. For r = 3 the first value is ⌊(2n−3)/3⌋, and the second is one less exactly when 6 divides n.",
+  "reading": [
+    "All the numbers are natural numbers, so a division is rounded down and a subtraction stops at 0. Here (r − 1) * n / r + 2 is at least r + 1, so no subtraction in the statement is cut.",
+    "`IsGreatest A a` says that a is in the set A and that no element of A is larger. So each value is attained, and it is an upper bound.",
+    "The number n of vertices is fixed, and the vertices are the elements of `Fin n`."
+  ],
+  "known": "[Falgas-Ravry and Zhao](https://arxiv.org/abs/1512.01144) asked on page 18 what happens to their covering codegree threshold if one wants to cover every pair, or to extend every edge, and not every vertex. For r = 3 their Remark 2.2 is the upper bound of the first part. Their Theorem 1.1 leaves two consecutive candidates for each value if n is not 1 mod 3, and only one if n is 1 mod 3. For r = 2 both values are ⌊n/2⌋, which is classical. The values for r = 3 when n is not 1 mod 3, with the drop when 6 divides n, and all the values for r ≥ 4 are new as far as we could find. We could not see the whole list of works that cite their paper.",
+  "proof": "If an edge e is in no K_{r+1}^r, each vertex w outside e fails to form an edge with some subset of r − 1 vertices of e (`exists_missing`), and a count over the r subsets gives the upper bound (`edge_upper`). For the lower bound the vertices outside e are split in r classes as equal as possible, and the class says which edge is missing (`edge_lower`). For a set S of r − 1 vertices the upper bound follows from the one for edges (`set_upper`). If r is odd and 2r divides n, equality in the count gives a regular graph of odd degree on an odd number of vertices, which cannot exist (`set_upper_odd`). For the lower bound the pairs of a set N of vertices are coloured with the elements of S so that no colour appears too often at a vertex (`exists_colouring`), and the colour of a pair says which edge is missing (`set_lower`, `exists_set_graph`).",
+  "covers": "related",
+  "missing": [
+    "The number asked in the problem, the largest number of edges of a 3-graph on n vertices without a K_4^3, and its density. The theorem changes no bound for them.",
+    "The largest minimum codegree of a 3-graph without any K_4^3.",
+    "The two questions of Falgas-Ravry and Zhao for a 3-graph F different from K_4^3.",
+    "The comparison with the threshold for covering vertices, which the submission takes from Theorem 1.1 of Falgas-Ravry and Zhao."
+  ],
+  "assumes": [],
+  "definitions": [
+    {
+      "lean": "Erdos500.CodegreeExtension.codegree",
+      "means": "`codegree G T` is the number of edges of G that contain the set T."
+    },
+    {
+      "lean": "Erdos500.CodegreeExtension.minCodegree",
+      "means": "`minCodegree r G` is the smallest codegree of a set of r − 1 vertices. It is written as the infimum of the set of these codegrees. That set is not empty if r − 1 ≤ n, so the infimum is attained."
+    },
+    {
+      "lean": "Erdos500.CodegreeExtension.InCompleteCopy",
+      "means": "`InCompleteCopy r G A` says that some set of r + 1 vertices contains A and that all its subsets with r elements are edges of G. So A is inside a K_{r+1}^r of G."
+    }
+  ],
+  "credits": [
+    {
+      "for": "The two questions, and for r = 3 the upper bound of the first part, are of Falgas-Ravry and Zhao (page 18 and Remark 2.2). The code in the file was written for this result.",
+      "url": "https://arxiv.org/abs/1512.01144"
+    },
+    {
+      "for": "The count behind the upper bound of the first part for every r is used with an error term by Lo and Markström (page 18).",
+      "url": "https://arxiv.org/abs/1105.3411"
+    }
+  ],
+  "borrowed": [],
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos500.CodegreeExtension.codegree_extension_thresholds",
+      "statement": "Erdos500.CodegreeExtension.codegree_extension_thresholds : ∀ (r n : ℕ),\n  2 ≤ r →\n    r + 1 ≤ n →\n      IsGreatest\n          {d |\n            ∃ G,\n              (∀ e ∈ G, e.card = r) ∧\n                Erdos500.CodegreeExtension.minCodegree r G = d ∧\n                  ∃ e ∈ G, ¬Erdos500.CodegreeExtension.InCompleteCopy r G e}\n          ((r - 1) * n / r + 2 - r) ∧\n        IsGreatest\n          {d |\n            ∃ G,\n              (∀ e ∈ G, e.card = r) ∧\n                Erdos500.CodegreeExtension.minCodegree r G = d ∧\n                  ∃ S, S.card = r - 1 ∧ ¬Erdos500.CodegreeExtension.InCompleteCopy r G S}\n          (if Odd r ∧ 2 * r ∣ n then (r - 1) * n / r + 1 - r else (r - 1) * n / r + 2 - r)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "85d9daa3fdd8851388eeb8664c6c85f4e246d16f96a6801f062eb455bc715690",
+      "seconds": 129
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-27",
+  "author": "Claude Opus 5.6",
+  "submission": null
+}
