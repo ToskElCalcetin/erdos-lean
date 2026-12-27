@@ -1,0 +1,5 @@
+{
+  "topic": "bipartite Turán numbers",
+  "question": "Write ex(n;H) for the largest number of edges of a graph with n vertices that does not contain the graph H. Is it true that for every bipartite graph H with at least two edges there are numbers c > 0 and α with 1 ≤ α < 2 such that ex(n;H) divided by c·n^α tends to 1 when n grows?",
+  "open": "[The page of the problem](https://erdosproblemaday.com/problem/713) listed it as open on 27 December 2026. A [preprint of Kang, Wang and Zhao](https://arxiv.org/abs/2612.24129) of December 2026 announces that the answer is no, with infinitely many graphs H for which ex(n;H)/n^(3/2) has no limit. We did not check its proof."
+}
