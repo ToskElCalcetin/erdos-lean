@@ -888,6 +888,70 @@
       "submission": "vdvuj3"
     },
     {
+      "path": "problems/Erdos182/RegularCover",
+      "problem": 182,
+      "name": "RegularCover",
+      "title": "For odd d and k a power of 2, a k-regular subgraph always covers a fixed share of a d-regular graph exactly when d ≥ 2k − 1",
+      "says": "All graphs are finite and simple, and d is an odd number. A k-regular subgraph covers its own vertices. The theorem has four parts. First, let k be a power of 2. Then d + 3 ≤ 2k holds exactly when, for every M, there is a nonempty d-regular graph in which no k-regular subgraph covers more than 1/M of the vertices. Second, let k be a power of 2 with 2k ≤ d + 1. Then every d-regular graph with n vertices has a k-regular subgraph that covers at least n/(4dk) vertices. Third, let k be even with d + 3 ≤ 2k. Then for every N with d ≤ 2N + 1 there is a d-regular graph with 2N + (d + 2)(d² − 1)/2 vertices in which every k-regular subgraph misses at least 2N vertices. Fourth, let k be even and positive with 2k ≤ d + 1. Then for every N with k ≤ N + 1 there is a d-regular graph with 2N((d + 2)(d + 2 − 2k) + 1) + 2(d + 2)k(k − 1) vertices in which every k-regular subgraph misses at least 2N vertices.",
+      "reading": [
+        "`2 ^ r` is the power of 2 that the text calls k. The value r = 0, which is k = 1, is allowed.",
+        "All numbers are natural numbers. `d ^ 2 - 1`, `d + 2 - 2 * k` and `k - 1` are never cut off at 0 under the conditions of each part, and `(d ^ 2 - 1) / 2` is exact because d is odd.",
+        "`H.verts.ncard` is the number of vertices that H covers, and `Fintype.card V` is the number of vertices of the graph.",
+        "The subgraph with no vertices counts as k-regular and covers 0 vertices. In the second part the inequality excludes it when the graph has a vertex."
+      ],
+      "known": "Problem 182 was solved by [Janzer and Sudakov](https://arxiv.org/abs/2204.12455) in 2022. The question here is from [Sivashankar](https://arxiv.org/abs/2609.19777), who asks how the uncovered share depends on both degrees when k grows with d. He proved that for even k and odd d the uncovered share can be at least 1/(d² − 3), with equality for k = 2, and gave an upper bound of order k/√d. The second part, with another constant, follows in a few lines from Theorem 4.3 of Alon, Friedland and Kalai (Regular subgraphs of almost regular graphs, J. Combin. Theory Ser. B 37 (1984), 79 to 91). The exact cut-off and the constructions of the third part are new as far as we could find.",
+      "proof": "Constructions: take a core graph with no k-regular subgraph and attach, at each missing unit of degree, a graph with d + 2 vertices by one edge (`hang`). A parity count shows that a k-regular subgraph with k even uses none of these edges (`no_cut`). A covered core vertex of smallest index would have fewer than k neighbours in the subgraph (`hang_miss`). Covering: a largest matching misses fewer than half of the vertices, by a fixed margin (`matching`). Petersen's 2-factor argument, with Hall's theorem used for an orientation (`orient`) and for the factors (`factor`), deletes few edges to lower the degrees (`trim`). Together they give a subgraph with degrees at most 2k − 1 and more than (k − 1)n edges. The Chevalley-Warning theorem over the field with two elements shows that more than (k − 1)|U| edges inside a vertex set U contain a nonempty subgraph with all degrees divisible by k (`divisible`). Applied to the vertices missed by a largest k-regular subgraph, this gives the bound (`upper_edges`).",
+      "covers": "related",
+      "missing": [
+        "Problem 182 itself, which Janzer and Sudakov solved. This file is about how many vertices a k-regular subgraph can cover in a regular graph.",
+        "The exact share that can always be covered when d ≥ 2k − 1 and k ≥ 4.",
+        "Even k that is not a power of 2 with d ≥ 2k − 1. For k = 6 we do not know the answer for d = 11 and d = 13.",
+        "Odd k ≥ 3.",
+        "The lower bound 1/((d + 2)(d + 2 − 2k) + 1) for the uncovered share as a supremum. It is the limit of the fourth part when N grows, and the limit is not in Lean."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos182.RegularCover.IsReg",
+          "means": "`IsReg G d` says that every vertex of G has exactly d neighbours. For finite graphs it is the same as `IsRegularOfDegree` in Mathlib."
+        },
+        {
+          "lean": "Erdos182.RegularCover.IsRegSub",
+          "means": "`IsRegSub H k` says that every vertex of the subgraph H has exactly k neighbours in H. H need not be induced or spanning."
+        },
+        {
+          "lean": "Erdos182.RegularCover.Vanishes",
+          "means": "`Vanishes k d` says that for every natural number M there is a nonempty finite d-regular graph in which M times the number of vertices of any k-regular subgraph is at most the number of vertices of the graph. In words, no positive share can always be covered."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The attached graph with d + 2 vertices and the parity argument for the joining edges. Sivashankar uses them in Section 4.3 and takes the construction from O and West.",
+          "url": "https://arxiv.org/abs/2609.19777"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos182.RegularCover.regular_cover",
+          "statement": "Erdos182.RegularCover.regular_cover : ∀ (d : ℕ),\n  Odd d →\n    (∀ (r : ℕ), Erdos182.RegularCover.Vanishes (2 ^ r) d ↔ d + 3 ≤ 2 * 2 ^ r) ∧\n      (∀ (r : ℕ),\n          2 * 2 ^ r ≤ d + 1 →\n            ∀ (V : Type u) [inst : Fintype V] (G : SimpleGraph V),\n              Erdos182.RegularCover.IsReg G d →\n                ∃ H, Erdos182.RegularCover.IsRegSub H (2 ^ r) ∧ Fintype.card V ≤ 4 * d * 2 ^ r * H.verts.ncard) ∧\n        (∀ (k N : ℕ),\n            Even k →\n              d + 3 ≤ 2 * k →\n                d ≤ 2 * N + 1 →\n                  ∃ V x G,\n                    Erdos182.RegularCover.IsReg G d ∧\n                      Fintype.card V = 2 * N + (d + 2) * ((d ^ 2 - 1) / 2) ∧\n                        ∀ (H : G.Subgraph),\n                          Erdos182.RegularCover.IsRegSub H k → 2 * N + H.verts.ncard ≤ Fintype.card V) ∧\n          ∀ (k N : ℕ),\n            Even k →\n              0 < k →\n                2 * k ≤ d + 1 →\n                  k ≤ N + 1 →\n                    ∃ V x G,\n                      Erdos182.RegularCover.IsReg G d ∧\n                        Fintype.card V = 2 * N * ((d + 2) * (d + 2 - 2 * k) + 1) + 2 * (d + 2) * (k * (k - 1)) ∧\n                          ∀ (H : G.Subgraph),\n                            Erdos182.RegularCover.IsRegSub H k → 2 * N + H.verts.ncard ≤ Fintype.card V",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "9d47d508f091a132ecdb8d37f81d41721b18d13b7faf4170be9f16193ee4f76e",
+          "seconds": 121
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos195/DoublyInfinite",
       "problem": 195,
       "name": "DoublyInfinite",
@@ -1114,7 +1178,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "8gyk32"
     },
     {
       "path": "problems/Erdos558/EvenColours",
@@ -2926,6 +2990,72 @@
       "submission": "tdxqe9"
     },
     {
+      "path": "problems/Erdos751/BoundedDegreeLinear",
+      "problem": 751,
+      "name": "BoundedDegreeLinear",
+      "title": "Maximum degree at most D, at most k vertices of degree below 3 and at least 500Dk vertices force two cycles whose lengths differ by 1 or 2",
+      "says": "Let D ≥ 3 and k ≥ 1. Let G be a finite graph without loops or repeated edges in which every vertex has at most D neighbours, at most k vertices have fewer than 3 neighbours, and there are at least 500·D·k vertices. Then G has two cycles whose lengths differ by 1 or 2. The proof takes a theorem of Bondy and Vince from 1998 for granted, as the hypothesis `bondy_vince`.",
+      "reading": [
+        "The part in parentheses at the start, before the arrow, is the hypothesis `bondy_vince`. The statement does not show its name. It speaks of all finite graphs W with at least 3 vertices.",
+        "`Fintype.card V` is the number of vertices, and `{v | G.degree v < 3}.card` is the number of vertices with fewer than 3 neighbours.",
+        "`500 * D * k` is a product of natural numbers. The number 500 is not the best possible.",
+        "`W` and `V` live in the same universe, so the hypothesis covers every subgraph of G."
+      ],
+      "known": "Bondy and Vince (J. Graph Theory 27 (1998), 11-15) proved that at most 2 vertices of degree below 3 and at least 3 vertices are enough. We did not open that paper and use its statement as [Chiba, Ota and Yamashita](https://arxiv.org/abs/2008.09783) and [Gao and Ma](https://arxiv.org/abs/1902.05701) give it. Gao and Ma proved that at most k such vertices and at least 5k² vertices are enough, for any degree, and wrote that k² can perhaps be improved to a linear bound. This theorem gives a linear bound when the maximum degree is bounded. It is better than 5k² only when k is larger than 100·D. As far as we could find it is new. A 2026 paper in European J. Combin. that cites Gao and Ma could not be opened.",
+      "proof": "Take a set J of vertices that is connected, contains all vertices of degree below 3 and is as small as possible. By `forest`, which uses the theorem of Bondy and Vince, the rest F has no cycle. Take a spanning tree S of J. By `tree_part` and `exists_line`, outside a small set U each vertex of J is the centre of a long path of S without branches. By `exch`, `near` and `far`, a short walk through F between two vertices of J cannot be shorter than the way along that path, because swapping them would make J smaller. By `heavy`, a vertex of F next to J outside U has only one neighbour in J. By `four`, F has no 4 vertices in a row that all have neighbours in J, because two of 6 explicit cycles would have lengths that differ by 1 or 2. The lemma `forest_part` counts the vertices, and `bound` adds up the components.",
+      "covers": "related",
+      "missing": [
+        "A proof of the theorem of Bondy and Vince, which is a hypothesis here.",
+        "The question of Gao and Ma for graphs without a bound on the degree. This theorem does not decide it.",
+        "The example with 6k − 10 vertices, which shows that the order in k cannot be lowered. It is only on paper."
+      ],
+      "assumes": [
+        {
+          "lean": "3 ≤ Fintype.card W → {w | H.degree w < 3}.card ≤ 2 → Erdos751.BoundedDegreeLinear.HasCloseCycles H",
+          "says": "Every finite graph with at least 3 vertices, at most 2 of them with fewer than 3 neighbours, has two cycles whose lengths differ by 1 or 2",
+          "citation": "Bondy and Vince (1998), as stated in Theorem D of Chiba, Ota and Yamashita",
+          "journal": "J. Graph Theory 27 (1998), 11-15",
+          "url": "https://arxiv.org/abs/2008.09783"
+        }
+      ],
+      "definitions": [
+        {
+          "lean": "Erdos751.BoundedDegreeLinear.HasCloseCycles",
+          "means": "`HasCloseCycles G` says that G has two cycles p and q such that the length of q is the length of p plus 1 or plus 2."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The bound with 5k² vertices and the question of a linear bound are of Gao and Ma. The step that closes two arcs of a cycle by a path outside it is in their Claim 3.",
+          "url": "https://arxiv.org/abs/1902.05701"
+        },
+        {
+          "for": "The choice of a largest connected set that leaves a cycle outside, in `forest`, is close to a lemma of Bondy and Vince on induced cycles with a largest bridge, which Gao and Ma quote and trace to Thomassen and Toft.",
+          "url": "https://arxiv.org/abs/1902.05701"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos751.BoundedDegreeLinear.exists_close_cycles_of_bounded_degree",
+          "statement": "Erdos751.BoundedDegreeLinear.exists_close_cycles_of_bounded_degree : (∀ (W : Type u) [inst : Fintype W]\n    (H : SimpleGraph W) [inst_1 : DecidableRel H.Adj],\n    3 ≤ Fintype.card W → {w | H.degree w < 3}.card ≤ 2 → Erdos751.BoundedDegreeLinear.HasCloseCycles H) →\n  ∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] (D k : ℕ),\n    3 ≤ D →\n      1 ≤ k →\n        (∀ (v : V), G.degree v ≤ D) →\n          {v | G.degree v < 3}.card ≤ k → 500 * D * k ≤ Fintype.card V → Erdos751.BoundedDegreeLinear.HasCloseCycles G",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "2c9ff414ec2509dd7b77151c1da6d3f3adbbd1fbbf742ebb270392ddfde86790",
+          "seconds": 98
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-26",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos753/ExactOrder",
       "problem": 753,
       "name": "ExactOrder",
@@ -4025,7 +4155,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "9fm9fs"
     },
     {
       "path": "problems/Erdos917/FourBelowFive",
@@ -4174,7 +4304,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "cusg5h"
     },
     {
       "path": "problems/Erdos1009/GreedyPartitionPacking",
