@@ -1,0 +1,5 @@
+{
+  "topic": "ordinal partition relations",
+  "question": "Let α be the ordinal ω^(ω²). Is it true that every red and blue colouring of the pairs of α has a red set of order type α or a blue triangle?",
+  "open": "Nothing is open. The answer is yes, proved by Schipperus and independently by Darby. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/591.lean) records it as solved."
+}
