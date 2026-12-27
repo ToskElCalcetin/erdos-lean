@@ -69,6 +69,14 @@ problems/Erdos151/ClawFreeGraphs
   Licensed under the Apache License, Version 2.0.
   The definition H was copied into another namespace. Its comment was removed.
 
+problems/Erdos161/AlmostMonochromatic
+  Erdos161.AlmostMonochromatic.balancedColoringThreshold
+  From Formal Conjectures, FormalConjecturesForMathlib/Combinatorics/Hypergraph/Extremal.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Combinatorics/Hypergraph/Extremal.lean
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  Its comment was removed. It was moved from the namespace Hypergraph to the namespace of this file.
+
 problems/Erdos567/FewEdgesOutside
   Erdos567.FewEdgesOutside.H5
   From Formal Conjectures, FormalConjectures/ErdosProblems/567.lean
