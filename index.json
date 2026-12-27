@@ -878,7 +878,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "wbsvsh"
     },
     {
       "path": "problems/Erdos128/OddGirthSeven",
@@ -3673,13 +3673,13 @@
         "In `ell` the nodes d and c are different, so there is no division by zero.",
         "In (b) the condition `(X n).card = n` is part of the statement, and the proof does not use it."
       ],
-      "known": "Problem 671 is already solved. Liam Price (July 2026, with GPT Pro) and QuietMethod (July 2026, with Codex) answered both questions with yes, and [Colby J](https://github.com/Jxstrr0/Kelbo-Research) checked their proofs. We did not open the originals and know them from his notes. Their rows are chosen one by one. By Proposition 2.2 of [Bilet, Dovgoshey and Prestin](https://arxiv.org/abs/1610.05026) no point with λ_n unbounded can serve all continuous functions. They quote the theorem of Erdős and Vértesi (1980) that for every array one continuous f has L_n f unbounded almost everywhere. The theorem here is new as far as we could find. We could not open an article of Zeraoulia and Cáceres (2026, DOI 10.13140/RG.2.2.24616.84483) whose title suggests something close to part (b).",
+      "known": "Problem 671 is already solved. Liam Price (July 2026, with GPT Pro) and QuietMethod (July 2026, with Codex) answered both questions with yes. Erdős himself announced a yes to the first one in 1958 (Acta Math. Acad. Sci. Hungar. 9, 381–388), as [a note in the GPT-Erdos repository](https://github.com/neelsomani/gpt-erdos/blob/main/data/solutions/671/candidate_solution.md) says. We did not open his article and do not know whether it has a proof. [Colby J](https://github.com/Jxstrr0/Kelbo-Research) checked the proofs of Price and QuietMethod. We did not open the originals and know them from his notes. Their rows are chosen one by one. By Proposition 2.2 of [Bilet, Dovgoshey and Prestin](https://arxiv.org/abs/1610.05026) no point with λ_n unbounded can serve all continuous functions. They quote the theorem of Erdős and Vértesi (1980) that for every array one continuous f has L_n f unbounded almost everywhere. The theorem here is new as far as we could find. We could not open an article of Zeraoulia and Cáceres (2026, DOI 10.13140/RG.2.2.24616.84483) whose title suggests something close to part (b).",
       "proof": "For (a), the lemma `step` adds a node a very near an old node p, so that λ is large at some point near p and is 1 at p, and the intermediate value theorem gives a point y with λ(y) = K exactly. That y is the next node. The lemmas `extend` and `exists_seq` repeat this near every node, for every K, infinitely often, with λ < 2 at y in the rows between. The lemma `next_ball` gives nested closed sets, and t is a point in all of them. Between two peaks λ_n(t) < 2, and a peak is used only when `threshold` gives polynomials so near to all the functions that the error is small. For (b), the lemma `cover` finds by compactness finitely many functions that make L_n large at every point, and `part_b` sums them with small coefficients chosen one after the other. The sums form a compact set, and for each t a choice of the terms gives a function with L_n f(t) unbounded.",
       "covers": "part",
       "missing": [
         "Question (ii) of the problem, an array with λ_n unbounded at every point such that each continuous f has a point of convergence. Price and QuietMethod answered it with yes. For one sequence of nodes it is impossible, by `node_bounded`.",
         "Which families F have a common point. Only countable unions of compact sets are treated.",
-        "Whether in question (ii) some array has a common point for every countable family of functions."
+        "A common point for every countable family of functions in question (ii). It seems to follow from Price's construction, and it is not written here."
       ],
       "assumes": [],
       "definitions": [
@@ -3710,7 +3710,7 @@
           "url": "https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf"
         },
         {
-          "for": "The answers to both questions are of Liam Price and of QuietMethod. The frame of the proof of (a) is also in their construction, with nested intervals, rows with λ ≤ 2 near a node, one large row per stage and the bound with 1 + λ. We know it from the notes of Colby J.",
+          "for": "The proofs of the answers that we know of are of Liam Price and of QuietMethod, and Erdős announced a yes to the first question in 1958. The frame of the proof of (a) is also in their construction, with nested intervals, rows with λ ≤ 2 near a node, at the chosen point one large row per stage and the bound with 1 + λ. We know it from the notes of Colby J.",
           "url": "https://github.com/Jxstrr0/Kelbo-Research"
         },
         {
