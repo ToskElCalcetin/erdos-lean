@@ -1,0 +1,5 @@
+{
+  "topic": "set intersections",
+  "question": "Let k ≥ 4, and let F be a family of subsets of {1, …, n} with k elements each. If F has more than C(n − 2, k − 2) members, must there be two members with exactly one common element? The question is for n large in terms of k.",
+  "open": "Nothing. The answer is yes, by a theorem of Frankl from 1977 for every k ≥ 4 and n large in terms of k. Erdős and Sós had conjectured it."
+}
