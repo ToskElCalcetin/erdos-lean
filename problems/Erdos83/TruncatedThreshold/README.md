@@ -13,7 +13,7 @@
 | Checked by Lean | 27 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 120 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [m8w3gs](https://erdosproblemaday.com/submission/m8w3gs) |
 
 ## In words
 
@@ -21,7 +21,7 @@ Let t ≥ 2 be a whole number and let c be a real number with 0 < c < 1/2. A fam
 
 ## What was known before
 
-[Ahlswede, Bey, Engel and Khachatrian](https://doi.org/10.1006/eujc.2002.0590) asked in 2002 for which k the family S_q, cut at size k, is a largest one (Problem 6). For fixed t and n large they proved that it is not for k ≤ (n + t)/2 + c√n, with any fixed c (Theorem 7), and that it is for k ≥ (n + t)/2 + √(n log n) (Theorem 8). [Gu and Wu](https://arxiv.org/abs/2611.25346) repeated both bounds in November 2026 and called narrowing the gap an interesting and challenging problem. The theorem here is a short consequence of the method of 2002. As far as we could find, it had not been stated. With Theorem 8 it fixes the order √(n log n) of the threshold.
+[Ahlswede, Bey, Engel and Khachatrian](https://doi.org/10.1006/eujc.2002.0590) asked in 2002 for which k the family S_q, cut at size k, is a largest one (Problem 6). For fixed t and n large they proved that it is not for k ≤ (n + t)/2 + c√n, with any fixed c (Theorem 7), and that it is for k ≥ (n + t)/2 + √(n log n) (Theorem 8). [Gu and Wu](https://arxiv.org/abs/2611.25346) repeated both bounds in November 2026 and called narrowing the gap an interesting and challenging problem. The theorem here is a short consequence of the method of 2002. As far as we could find, it had not been stated. With Theorem 8 it gives the order √(n log n) of the threshold. That order also follows from the proof of 2002 counted with more care, though it is not stated there. What the new choice of r adds is every constant below 1/2.
 
 ## In Lean
 
