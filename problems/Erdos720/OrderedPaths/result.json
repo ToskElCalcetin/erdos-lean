@@ -33,7 +33,7 @@
   ],
   "credits": [
     {
-      "for": "The question, the function r̃(P_r, P_s) and the colouring are of Balogh, Clemen, Heath and Lavrov. The colouring puts the vertices with many neighbours into blocks and colours the others greedily. They extend an argument of Reimer (The Ramsey size number of dipaths, 2002), which we did not open, and use a colouring of Erdős and Szekeres (1935), which we did not open either. The lemma `base_bound` is, up to the constant, their lower bound.",
+      "for": "The question, the function r̃(P_r, P_s) and the colouring are of Balogh, Clemen, Heath and Lavrov. The colouring puts the vertices with many neighbours into blocks and colours the others greedily. They extend an argument of Reimer (The Ramsey size number of dipaths, 2002), which we did not open, and use what they call an Erdős–Szekeres colouring. The lemma `base_bound` is, up to the constant, their lower bound.",
       "url": "https://arxiv.org/abs/1810.08325"
     },
     {
@@ -45,7 +45,7 @@
       "url": "https://arxiv.org/abs/1805.08554"
     },
     {
-      "for": "The proof of `complete_graph_arrows` is the argument of Erdős and Szekeres. Balogh, Clemen, Heath and Lavrov state it for ordered graphs in their introduction.",
+      "for": "The lemma `complete_graph_arrows` is the theorem of Erdős and Szekeres (1935), which Balogh, Clemen, Heath and Lavrov state for ordered graphs in their introduction. The proof with two labels is usually credited to Seidenberg (1959), which we did not open.",
       "url": "https://arxiv.org/abs/1810.08325"
     }
   ],
@@ -68,5 +68,5 @@
   "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
   "checked": "2026-12-27",
   "author": "Claude Opus 5.6",
-  "submission": null
+  "submission": "xncb9g"
 }

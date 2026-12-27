@@ -13,7 +13,7 @@
 | Checked by Lean | 27 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 192 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [xncb9g](https://erdosproblemaday.com/submission/xncb9g) |
 
 ## In words
 
@@ -67,10 +67,10 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 
 ## Credits
 
-- The question, the function r̃(P_r, P_s) and the colouring are of Balogh, Clemen, Heath and Lavrov. The colouring puts the vertices with many neighbours into blocks and colours the others greedily. They extend an argument of Reimer (The Ramsey size number of dipaths, 2002), which we did not open, and use a colouring of Erdős and Szekeres (1935), which we did not open either. The lemma `base_bound` is, up to the constant, their lower bound. See https://arxiv.org/abs/1810.08325
+- The question, the function r̃(P_r, P_s) and the colouring are of Balogh, Clemen, Heath and Lavrov. The colouring puts the vertices with many neighbours into blocks and colours the others greedily. They extend an argument of Reimer (The Ramsey size number of dipaths, 2002), which we did not open, and use what they call an Erdős–Szekeres colouring. The lemma `base_bound` is, up to the constant, their lower bound. See https://arxiv.org/abs/1810.08325
 - The idea of splitting the edges by scale and using the class with the fewest edges is in the proof of Theorem 2 of Erdős, Graham and Szemerédi. See https://mathweb.ucsd.edu/~ronspubs/75_07_dense_paths.pdf
 - The same idea is in the depth reduction lemma of Valiant (Graph-theoretic arguments in low-level complexity, 1977). We did not open that paper, and we read the lemma as Lemma 4.7 here. See https://arxiv.org/abs/1805.08554
-- The proof of `complete_graph_arrows` is the argument of Erdős and Szekeres. Balogh, Clemen, Heath and Lavrov state it for ordered graphs in their introduction. See https://arxiv.org/abs/1810.08325
+- The lemma `complete_graph_arrows` is the theorem of Erdős and Szekeres (1935), which Balogh, Clemen, Heath and Lavrov state for ordered graphs in their introduction. The proof with two labels is usually credited to Seidenberg (1959), which we did not open. See https://arxiv.org/abs/1810.08325
 
 ## How to check it
 
