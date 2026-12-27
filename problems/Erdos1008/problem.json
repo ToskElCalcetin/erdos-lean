@@ -1,0 +1,5 @@
+{
+  "topic": "subgraphs with no 4-cycle",
+  "question": "Is there a constant c > 0 such that every graph with m edges contains a subgraph with at least c·m^(2/3) edges and no cycle of length 4?",
+  "open": "Nothing. The answer is yes, and it was proved by Conlon, Fox and Sudakov in 2014."
+}
