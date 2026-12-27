@@ -1,0 +1,5 @@
+{
+  "topic": "trees in graphs",
+  "question": "Let n ≥ k + 1. Does every graph on n vertices with at least (k−1)n/2 + 1 edges contain every tree on k + 1 vertices?",
+  "open": "Nothing is open in the question as stated. The answer is yes. This is the Erdős–Sós conjecture, proved by GPT-6 Astra in 2026. [Riordan and Scott](https://arxiv.org/abs/2609.15893) give a simplified proof and describe the extremal graphs. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) marks it as solved."
+}
