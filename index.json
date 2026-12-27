@@ -728,7 +728,7 @@
         "`↑h ^ c` and `↑n ^ c` are powers with a real exponent.",
         "The last part is the lower density. `Filter.liminf … Filter.atTop` is the lower limit as N goes to infinity of the share of the n < N that have the property. For N = 0 the share is 0 / 0, which is 0 in Lean, and this does not change the limit."
       ],
-      "known": "The three questions of the problem were already answered. According to [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean), Wagner (1980) proved that M_n is unbounded, Beck (1991) proved that the maximum of M_n for n ≤ N is above N^c for some c > 0, and GPT 5.6 and Korsky (2026) answered the question on the sum. We did not open the papers of Wagner and Beck. [Korsky](https://hexagonmath.org/abs/2611.01443) then proved that the product of M_n² for n from 1 to N is at least (N+1)!, so M_n > √n for infinitely many n. That does not say how many n. Korsky, and [Schubr](https://zenodo.org/records/25640094) with a better bound, built sequences where M_n is at most n^(1/2+o(1)), so nothing like this holds for c > 1/2. For the discrepancy of a sequence, a count in every window was proved by Tijdeman and Wagner in 1980, as [Spiegelhofer](https://arxiv.org/abs/1710.01560) quotes it. We did not open their paper. The count for M_n is new as far as we could find.",
+      "known": "The three questions of the problem were already answered. According to [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean), Wagner (1980) proved that M_n is unbounded, Beck (1991) proved that the maximum of M_n for n ≤ N is above N^c for some c > 0, and GPT 5.6 and Korsky (2026) answered the question on the sum. On the page of his paper, Korsky says that he solved that question in May 2026 with only minimal AI assistance. We did not open the papers of Wagner and Beck. [Korsky](https://hexagonmath.org/abs/2611.01443) then proved that the product of M_n² for n from 1 to N is at least (N+1)!, so M_n > √n for infinitely many n. That does not say how many n. Korsky, and [Schubr](https://zenodo.org/records/25640094) with a better bound, built sequences where M_n is at most n^(1/2+o(1)), so nothing like this holds for c > 1/2. For the discrepancy of a sequence, a count in every window was proved by Tijdeman and Wagner in 1980, as [Spiegelhofer](https://arxiv.org/abs/1710.01560) quotes it. We did not open their paper. The count for M_n is new as far as we could find.",
       "proof": "The proof changes some columns in the determinant of Korsky. Call n good if M_n ≤ T. For each degree from a to a + h there is one polynomial, and the matrix has their coefficients of degrees a to a + h. For a good n the polynomial is p_n times an average of powers that is 1 at z_n (`good_column`), and its norm is small. This is Korsky's column. For the other n it is p_g times w^(n−g) − z_g^(n−g), where g is the last index before n with M_g ≤ T (`bad_column`), and its norm squared is at most 4T². The lemma `span_later` shows that the change in a good column is a combination of later columns, so the determinant is 1 (`det_eq_one`). Hadamard's inequality (`hadamard`), proved in the file from the Gram–Schmidt process, gives the first part (`few_small`). The second part (`window`) follows with T = h^c, because h^(G+1) is at most e^h times the factorial of G + 1. The third part (`density`) is the second one with a = 0.",
       "covers": "related",
       "missing": [
@@ -788,6 +788,90 @@
           ],
           "sha256": "168e7b3198d137fc79314912a0e055a4242f5721fd5e89723431bf9cd8975cb9",
           "seconds": 200
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": "pndt7y"
+    },
+    {
+      "path": "problems/Erdos120/CommonScales",
+      "problem": 120,
+      "name": "CommonScales",
+      "title": "One null set meets every bi-Lipschitz image of a symmetric Cantor set, and of every closed set with the same gap scales, with no condition on size",
+      "says": "Let V be a finite-dimensional real normed space with a Haar measure μ, for example ℝ or ℝⁿ with Lebesgue measure. Let d = (d_j) be positive real numbers that tend to 0, as fast as we like. A set Z has scales d at a point a of Z if, near a, every point z of Z has for every large j another point z' of Z with d_j/C ≤ |z − z'| ≤ C·d_j, where C does not depend on z or j. The theorem has five parts. First, for each d there is one set M of measure 0, a countable union of closed sets, that meets every closed set Z in V with scales d at one of its points. Second, the same M meets f(X) for every complete metric space X with scales d at a and every f from X to V that is bi-Lipschitz on a ball with centre a, and X + cM = V for every closed X in V with scales d at one of its points and every real c ≠ 0. Third, inside every compact Q, and for every ε > 0, there is a compact E with μ(Q) < μ(E) + ε that contains no set with scales d at one of its points. So E contains no copy cA + b with c ≠ 0, and no image f(X) with f bi-Lipschitz near a, of a set A or a metric space X with scales d. Fourth, if the vectors b_j are not 0 and the sum of their norms is finite, the set of all sums of some of the b_j is compact and has scales |b_j| at each of its points, and every symmetric Cantor set in ℝ is a set of this kind. Fifth, the same holds for sums along a binary tree in which each node chooses its own vector, of norm between b_j and 2·b_j at depth j, if b_{j+1} ≤ b_j/8.",
+      "reading": [
+        "In the definition of `HasScalesAt`, `d j / C` is a division of real numbers, and C ≥ 1.",
+        "`univ` is the whole space X, so `HasScalesAt d univ a` says that X itself has scales d at a. A subset of V is a metric space, so X can be any subset of V, or of another ℝⁿ.",
+        "`c • M` is the set of the points c·m with m in M, and `X + c • M` is the set of all sums x + c·m. For V = ℝ, `c • x + b` is c·x + b.",
+        "`ε` is a number in [0, ∞], and `μ Q < μ E + ε` says that E has almost all the measure of Q. The measure of a compact set is finite.",
+        "M is chosen after d and before Z, X, f and c. E is chosen after d, Q and ε, and before Z, A, X, f, c and b.",
+        "The spaces X live in one universe of types `u_2`, which is arbitrary. Subsets of ℝⁿ are in the lowest one."
+      ],
+      "known": "For copies cA + b, [Kolountzakis](https://arxiv.org/abs/2209.10823) explains that Bourgain's theorem on sums of three infinite sets covers all symmetric Cantor sets in positive measure, and he proves the full measure case under a condition on size. [Lupini](https://zenodo.org/records/23440153) has one null set for all nonconstant polynomial images of the sets of sums in part four, in ℝ, with no condition on size, so that part of X + cM = ℝ is his. For bi-Lipschitz images, [Shmerkin and Yavicoli](https://arxiv.org/abs/2503.21079) have, for every Cantor set A, one null set B such that f(A) + B misses only a null set, which depends on f. [Gallagher, Lai and Weber](https://arxiv.org/abs/2207.03077) have one set of full measure with no Cantor set of positive Newhouse thickness. [Feng, Lai and Xiong](https://arxiv.org/abs/2312.01319) ask whether a Cantor set can have a bi-Lipschitz image in every set of positive measure. The theorem says no for the sets with common scales, and in particular for symmetric Cantor sets. [Ganz](https://hexagonmath.org/abs/2612.05234) treats sums f(X) + g(Y) of two infinite sets in positive measure. As far as we could find, the statement for bi-Lipschitz images of symmetric Cantor sets of thickness 0, and one M for a whole class when d_j/d_{j+1} is not bounded, are new. The proof is a short variation of a known idea.",
+      "proof": "Pass to a subsequence e of d that decreases very fast (`exists_fast_subsequence`). For each m put K = m + 1 and take, for each j ≥ m, a net of points with mutual distances at least 4K·e_j that comes within 4K·e_j of every point (`exists_net`). The set F_m has the points at distance at least e_j/(4K) from the net, for every j ≥ m. It has measure 0 by the Lebesgue density theorem (`measure_avoiding`), and M is the union of the F_m. To find a point of Z in M, start at a and move once per scale. If the point is too near the net at scale e_j, it jumps to a neighbour in Z at distance about e_j, which leaves the hole and does not reach another one (`exists_step`). The later jumps are so short that they do not undo this (`exists_chain`), and the limit is in Z and in F_m (`exists_limit`, `exists_null_set`). Part two follows because a bi-Lipschitz map keeps the scales (`HasScalesAt.image`). Part three takes E compact outside M and uses that the closure keeps the scales (`HasScalesAt.closure`). In part four, changing one digit moves the point by exactly |b_j| (`hasScalesAt_subsetSums`), and `symmetricCantor_eq` identifies the Cantor set. Part five changes one digit and puts zeros after it (`hasScalesAt_treeSums`).",
+      "covers": "part",
+      "missing": [
+        "The problem asks about every infinite set A. This file covers only the sets A with common scales at one of their points. It says nothing about sequences that tend to 0, which have no common scales.",
+        "Cantor sets whose parts have gaps of very different sizes at the same depth, with no control.",
+        "The remark of the submission on the Cantor sets of Iosevich and Yavicoli that are linearly independent over the rational numbers."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos120.CommonScales.HasScalesAt",
+          "means": "`HasScalesAt d Z a` says that a is in Z and that there are ρ > 0, C ≥ 1 and j₀ such that for every z in Z with |z − a| < ρ and every j ≥ j₀ there is z' in Z with d_j/C ≤ |z − z'| ≤ C·d_j. For example, the set of all sums of some of the numbers 1/3^j has scales 1/3^j at each point, and a set with isolated points near a has no scales at a."
+        },
+        {
+          "lean": "Erdos120.CommonScales.BiLipschitzNear",
+          "means": "`BiLipschitzNear f a` says that f is bi-Lipschitz on some open ball with centre a. There are r > 0, K and L such that |f(x) − f(y)| ≤ K·|x − y| and |x − y| ≤ L·|f(x) − f(y)| for all x and y in the ball of centre a and radius r. `domRestrict` is the restriction of f to the ball."
+        },
+        {
+          "lean": "Erdos120.CommonScales.subsetSums",
+          "means": "`subsetSums b` is the set of the sums Σ ε_j·b_j where each ε_j is 0 or 1. The word e gives the digits, with true for 1."
+        },
+        {
+          "lean": "Erdos120.CommonScales.leftEnds",
+          "means": "`leftEnds l n` is the set of the left ends of the intervals at step n of the symmetric Cantor set with lengths l. At step 0 it is {0}. Each left end x gives the two left ends x and x + (l_n − l_{n+1}) at step n + 1."
+        },
+        {
+          "lean": "Erdos120.CommonScales.symmetricCantor",
+          "means": "`symmetricCantor l` is the symmetric Cantor set with lengths l_0 > l_1 > …. It is the set of the points that are, for every n, in an interval [x, x + l_n] with x in `leftEnds l n`."
+        },
+        {
+          "lean": "Erdos120.CommonScales.treeSums",
+          "means": "`treeSums c` is the set of the sums Σ ε_j·c(ε_0 … ε_{j−1}) where each ε_j is 0 or 1. The vector added at place j depends on the digits before it, so each node of the binary tree has its own vector."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The idea of leaving a hole through a neighbour of the set at the same scale comes from the game on diffuse sets of Broderick, Fishman, Kleinbock, Reich and Weiss, Definition 4.2 and Proposition 4.9. There the scales are geometric.",
+          "url": "https://arxiv.org/abs/1106.1621"
+        },
+        {
+          "for": "The question on Cantor sets and bi-Lipschitz images is of Feng, Lai and Xiong, page 5.",
+          "url": "https://arxiv.org/abs/2312.01319"
+        },
+        {
+          "for": "The statement X + cM = ℝ for all perfect sets X is Conjecture 4.8 of Jung and Lai.",
+          "url": "https://arxiv.org/abs/2410.01275"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos120.CommonScales.common_scales",
+          "statement": "@Erdos120.CommonScales.common_scales : ∀ {V : Type u} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]\n  [FiniteDimensional ℝ V] [inst_3 : MeasurableSpace V] [BorelSpace V] (μ : Measure V) [μ.IsAddHaarMeasure],\n  (∀ (d : ℕ → ℝ),\n      (∀ (j : ℕ), 0 < d j) →\n        Tendsto d atTop (nhds 0) →\n          (∃ M,\n              μ M = 0 ∧\n                (∃ F, (∀ (i : ℕ), IsClosed (F i)) ∧ M = ⋃ i, F i) ∧\n                  (∀ (Z : Set V), IsClosed Z → (∃ a, Erdos120.CommonScales.HasScalesAt d Z a) → (Z ∩ M).Nonempty) ∧\n                    (∀ (X : Type v) [inst_6 : MetricSpace X] [CompleteSpace X] (a : X),\n                        Erdos120.CommonScales.HasScalesAt d univ a →\n                          ∀ (f : X → V), Erdos120.CommonScales.BiLipschitzNear f a → (range f ∩ M).Nonempty) ∧\n                      ∀ (X : Set V),\n                        IsClosed X →\n                          (∃ a, Erdos120.CommonScales.HasScalesAt d X a) → ∀ (c : ℝ), c ≠ 0 → X + c • M = univ) ∧\n            ∀ (Q : Set V),\n              IsCompact Q →\n                ∀ (ε : ENNReal),\n                  0 < ε →\n                    ∃ E ⊆ Q,\n                      IsCompact E ∧\n                        μ Q < μ E + ε ∧\n                          (∀ Z ⊆ E, ∀ (a : V), ¬Erdos120.CommonScales.HasScalesAt d Z a) ∧\n                            (∀ (A : Set V),\n                                (∃ a, Erdos120.CommonScales.HasScalesAt d A a) →\n                                  ∀ (c : ℝ), c ≠ 0 → ∀ (b : V), ¬(fun x => c • x + b) '' A ⊆ E) ∧\n                              ∀ (X : Type v) [inst_6 : MetricSpace X] (a : X),\n                                Erdos120.CommonScales.HasScalesAt d univ a →\n                                  ∀ (f : X → V), Erdos120.CommonScales.BiLipschitzNear f a → ¬range f ⊆ E) ∧\n    (∀ (b : ℕ → V),\n        (∀ (j : ℕ), b j ≠ 0) →\n          (Summable fun j => ‖b j‖) →\n            IsCompact (Erdos120.CommonScales.subsetSums b) ∧\n              ∀ a ∈ Erdos120.CommonScales.subsetSums b,\n                Erdos120.CommonScales.HasScalesAt (fun j => ‖b j‖) (Erdos120.CommonScales.subsetSums b) a) ∧\n      (∀ (l : ℕ → ℝ),\n          (∀ (n : ℕ), 0 < l n) →\n            (∀ (n : ℕ), 2 * l (n + 1) < l n) →\n              Erdos120.CommonScales.symmetricCantor l = Erdos120.CommonScales.subsetSums fun n => l n - l (n + 1)) ∧\n        ∀ (b : ℕ → ℝ) (c : List Bool → V),\n          (∀ (j : ℕ), 0 < b j) →\n            (∀ (j : ℕ), 8 * b (j + 1) ≤ b j) →\n              (∀ (s : List Bool), b s.length ≤ ‖c s‖ ∧ ‖c s‖ ≤ 2 * b s.length) →\n                IsCompact (Erdos120.CommonScales.treeSums c) ∧\n                  ∀ a ∈ Erdos120.CommonScales.treeSums c,\n                    Erdos120.CommonScales.HasScalesAt b (Erdos120.CommonScales.treeSums c) a",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "98439e304a324e8e36a453146e20be4a878fad3a17df1ec9cd8207de2ad13050",
+          "seconds": 146
         }
       ],
       "lean": "v4.36.0-rc1",
@@ -2458,6 +2542,63 @@
       "submission": "3vcp7q"
     },
     {
+      "path": "problems/Erdos590/ClosedCopy",
+      "problem": 590,
+      "name": "ClosedCopy",
+      "title": "For every finite m, every graph without K_m on the ordinals below ω^ω has an independent set that is a closed copy of ω^ω",
+      "says": "The ordinals below ω^ω are the points of the graph G, and G has no m points that are pairwise joined. Then there is a function f from the ordinals below ω^ω to themselves with three properties. It is strictly increasing. It is a homeomorphism onto its image, and the image is a closed set in the order topology of ω^ω. And G joins no two points of the image. So the image is a copy of ω^ω, in order and in topology, that contains all its limit points below ω^ω, and no two of its points are joined. In the notation with arrows this is ω^ω →cl (ω^ω, m)², and also ω^ω →top (ω^ω, m)². The case m = 3 says that ω^ω is a countable topological partition ordinal different from ω.",
+      "reading": [
+        "`Set.Iio (ω ^ ω)` is the set of the ordinals below ω^ω. Its topology is the one it has inside the ordinals, which is its order topology.",
+        "`G.CliqueFree m` says that no m vertices of G are pairwise joined. `G.Adj a b` says that a and b are joined.",
+        "`Topology.IsClosedEmbedding f` says that f is a homeomorphism onto its image and that the image is closed. In particular f is continuous.",
+        "A red and blue colouring of the pairs is the same as a graph, with the blue pairs as edges."
+      ],
+      "known": "Problem 590 is already solved. Chang (1972) proved ω^ω → (ω^ω, 3)², Milner proved it with every finite m in place of 3, and Larson (1973) gave a short proof. We did not open these papers, and we read about them in [Džamonja, Koutsoukou-Argyraki and Paulson](https://arxiv.org/abs/2011.13218). There the independent set has the order type ω^ω and need not contain its limit points. For closed copies, [Caicedo and Hilton](https://arxiv.org/abs/1510.00078) proved bounds such as R^cl(ω^ω, 3) ≤ ω^(ω²) (Corollary 10.5) and asked if there is a countable topological partition ordinal other than ω (Question 11.2). [Duman, Gönül, Kaya, Saxena and Tamer](https://arxiv.org/abs/2604.23433) wrote in April 2026 that the question remains open. The theorem answers it with yes. It is new as far as we could find.",
+      "proof": "Lengths and entries of finite lists are chosen one after the other with a nonprincipal ultrafilter. A type of pair says how two lists grow by turns and to which lengths, and it has a colour. The lemma `same` treats two lists with a common start. If such a type were blue, then a list that keeps growing, with a new list that leaves it in every round, would give a clique of any size (`chain`). The lemma `cross` treats lists with different roots, and builds the clique in rounds (`pick`, `rounds`), as Larson does. So all types are red in a graph without K_m. The lemma `tree` then builds, one node at a time, a tree of lists that are pairwise not joined, with roots of every finite height and infinitely many children for each node of positive height. Each list gives an ordinal below ω^ω, and the lemma `frame` says that the points of the children converge to the point of their parent. So the set of these points is closed (`Frame.closed`), and by induction on the height its order type is ω^ω (`Frame.enum_le`). The function f is the enumeration of this set.",
+      "covers": "whole",
+      "missing": [
+        "The problem was solved in 1972. The case m = 3 of the theorem contains its statement, and what is new is that the copy is closed.",
+        "The other countable candidates for a topological partition ordinal, ω^(ω²) and the ordinals ω^(ω^(ω^β)).",
+        "That R^cl(ω^ω, m) and R^top(ω^ω, m) are not smaller than ω^ω for m ≥ 2. This holds because no smaller ordinal contains a copy of ω^ω, and it is not in Lean."
+      ],
+      "assumes": [],
+      "definitions": [],
+      "credits": [
+        {
+          "for": "The way to treat two lists with different roots is of Larson. She sorts the pairs by blocks that alternate, with the lengths below the entries, and gets for each type an m-element set whose pairs all have that type. The lemmas `pick`, `rounds` and `cross` do this with an ultrafilter. We did not open her paper, and we read about it in section 3.2 of the paper of Džamonja, Koutsoukou-Argyraki and Paulson.",
+          "url": "https://arxiv.org/abs/2011.13218"
+        },
+        {
+          "for": "The question, the relation for closed copies, the use of a nonprincipal ultrafilter in this subject (section 7) and the tree order on the ordinals (section 8) are in Caicedo and Hilton.",
+          "url": "https://arxiv.org/abs/1510.00078"
+        },
+        {
+          "for": "Mermelstein uses the same tree order to thin out closed sets of ordinals below ω^ω, and he sorts the colours of pairs below one ordinal δ < ω^ω (Proposition 3.11).",
+          "url": "https://arxiv.org/abs/1702.03878"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos590.ClosedCopy.closed_copy",
+          "statement": "Erdos590.ClosedCopy.closed_copy : ∀ (m : ℕ) (G : SimpleGraph ↑(Set.Iio (Ordinal.omega0 ^ Ordinal.omega0))),\n  G.CliqueFree m →\n    ∃ f,\n      StrictMono f ∧\n        Topology.IsClosedEmbedding f ∧ ∀ (x y : ↑(Set.Iio (Ordinal.omega0 ^ Ordinal.omega0))), ¬G.Adj (f x) (f y)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "05becd153d855da17516583da912fc7b3b218a7dfae64acceab375277ce12d81",
+          "seconds": 117
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos591/OddCycles",
       "problem": 591,
       "name": "OddCycles",
@@ -2468,7 +2609,7 @@
         "`Ordinal.type fun x1 x2 => x1 < x2` is the order type of the subset s with the order it inherits. In the file it is written `typeLT s`.",
         "`G.Walk v v` is the type of closed walks from v to v, which may repeat vertices. Every cycle is one of them."
       ],
-      "known": "Specker proved that the relation with the triangle holds for ω² and fails for ω^n with 3 ≤ n < ω. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/590.lean) states this and links a Lean proof. The closest work is on graphs whose vertices are increasing n-tuples, joined if their entries interlace as a fixed word. [Lambie-Hanson](https://arxiv.org/abs/2004.04189) proved that one such family has no odd cycle of length at most 2k+1 if n > 2k²+3k+1, and wrote that his bound can likely be improved. In [an earlier paper](https://arxiv.org/abs/1902.08177) he quotes the same for n ≥ 2k²+1 from Erdős and Hajnal (1966), which we did not open. With the lemmas `big_of_ot` and `pick` of this file, those results give the theorem for those n. The number (k+1)(k+2)/2 comes from another word and is new as far as we could find. It is not always the least possible n.",
+      "known": "Specker proved that the relation with the triangle holds for ω² and fails for ω^n with 3 ≤ n < ω. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/590.lean) states this and links a Lean proof. The closest work is on graphs whose vertices are increasing n-tuples, joined if their entries interlace as a fixed word. [Lambie-Hanson](https://arxiv.org/abs/2004.04189) proved that one such family has no odd cycle of length at most 2k+1 if n > 2k²+3k+1, and wrote that his bound can likely be improved. In [an earlier paper](https://arxiv.org/abs/1902.08177) he quotes the same for n ≥ 2k²+1 from Erdős and Hajnal (1966), which we did not open. With the lemmas `big_of_ot` and `pick` of this file, those results give the theorem for those n. Remark 1 of [Avart, Łuczak and Rödl](https://impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/226/2/88526/on-generalized-shift-graphs) states a stronger bound for another word, but it is false for n ≥ 5, as Lambie-Hanson points out. The number (k+1)(k+2)/2 comes from another word and is new as far as we could find. It is not always the least possible n.",
       "proof": "A set of sequences is called big if, at each step, infinitely many first digits leave a big set of rests. The lemma `big_of_ot` says that a set of order type ω^n is big, and `pick` says that a big set has two elements whose digits interlace in any given way. The graph joins x and y if their digits interlace as one fixed word, which comes from a triangle of indices with rows of 1, 2, ..., k+1 places (`Before`). So every set of type ω^n has an edge. For the cycles, `no_short` starts a closed walk of odd length at the last place where the number of forward steps minus the number of backward steps is least. Then `core` follows one digit along the walk. If the length is at most 2k+1, the digit never leaves the triangle, and at the end the last digit of the triangle in the first vertex is less than another digit of the triangle in the same vertex, which is false because the digits increase.",
       "covers": "related",
       "missing": [
@@ -2511,7 +2652,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "qazkru"
     },
     {
       "path": "problems/Erdos596/CrownGraphPairs",
@@ -3578,6 +3719,95 @@
       "submission": "k7ut7p"
     },
     {
+      "path": "problems/Erdos713/HangingCopies",
+      "problem": 713,
+      "name": "HangingCopies",
+      "title": "Hanging copies of K_{2,t} on every vertex of a K_{2,t} multiplies its Turán constant by 4√6/9",
+      "says": "Write ex(n;H) for the largest number of edges of a graph with n vertices that does not contain the graph H. The graph K_{2,t} has 2 vertices called centres and t vertices called rays, and each centre is joined to each ray. Take one copy of K_{2,t}, the core, and hang k new copies of K_{2,t} from each of its t + 2 vertices, so that this vertex is a centre of each new copy. Call this graph H. Let t ≥ 2 and k ≥ 1. The theorem has five parts. First, there is a number C such that ex(n;H) ≤ (2/3)^(3/2)·√(t−1)·n^(3/2) + C·n for every n. Second, if k ≥ 2 or t = 2, then ex(3m;H) ≥ 2·ex(2m;K_{2,t}) for every m. Third, if k ≥ 2 or t = 2, and if ex(n;K_{2,t})/n^(3/2) tends to √(t−1)/2, then ex(n;H)/n^(3/2) tends to (2/3)^(3/2)·√(t−1). The last two parts are about the graph H' in which the new copies hang only from the 2 centres of the core. Fourth, there is a number C such that ex(n;K_{2,t}) ≤ ex(n;H') ≤ (√(t−1)/2)·n^(3/2) + C·n for every n. Fifth, if ex(n;K_{2,t})/n^(3/2) tends to √(t−1)/2, then so does ex(n;H')/n^(3/2). The condition in the third and fifth parts is a theorem of Füredi. For t = 2 and k = 1, H is a 4-cycle with another 4-cycle hanging from each vertex, and its constant is 2√6/9 = 0.5443, while the constant of one 4-cycle is 1/2.",
+      "reading": [
+        "In `(2 / 3) ^ (3 / 2)`, `↑n ^ (3 / 2)` and `√(↑t - 1) / 2` the numbers are real, so 3 / 2 is one and a half and the powers are real powers.",
+        "`↑t`, `↑n` and the arrow before `SimpleGraph.extremalNumber` turn a natural number into a real number. So `↑t - 1` is a subtraction of real numbers. In `2 * m` and `3 * m` the numbers are natural.",
+        "`2 ≤ k ∨ t = 2` means that k ≥ 2 or t = 2.",
+        "The theorem of Füredi appears inside the statement, as the condition of the third and the fifth part. The other parts do not depend on it."
+      ],
+      "known": "[Füredi and Simonovits](https://arxiv.org/abs/1306.5167) state the theorem of Füredi (1996) that ex(n;K_{2,t})/n^(3/2) tends to √(t−1)/2. We did not open the paper of Füredi. [A submission of Txena](https://erdosproblemaday.com/submission/9bm5rd) proves that the constant is still √(t−1)/2 for connected graphs made of edges and blocks K_{2,s} with s ≤ t, if all the large blocks share a vertex that is a centre in all of them or a ray in all of them. [Zhao, Cheng, Chi, Győri, Tompkins and Wang](https://arxiv.org/abs/2604.11366) prove that the constant is between 0.518 and 0.603 for two 4-cycles that share an edge. [Dong, Gao and Liu](https://arxiv.org/abs/2501.12953) show that gluing two copies of a connected bipartite graph at a vertex of the same part does not change the order of the extremal number, and they give no constants. The exact constant of the graphs here is new as far as we could find. It shows that the common vertex cannot simply be dropped from the theorem of Txena.",
+      "proof": "For the first part, call a vertex rich if it is a centre of copies of K_{2,t} that avoid any given small set. After deleting a number of edges linear in n (`cleaned_sum`), a vertex that is not rich has at most t − 1 common neighbours with almost every other vertex (`poor_common`), and two rich vertices have at most t − 1 rich common neighbours, because otherwise the copies can be hung one at a time (`hang_isContained`). The lemma `weighted` counts paths of length two with the weight 1 + r(v)/d(v) on a vertex v that is not rich, where d(v) is its degree and r(v) its number of rich neighbours, and weight 1 on a rich vertex. By the inequality `key_pointwise` and Cauchy-Schwarz, the square of the sum of the degrees is at most s·(t − 1)·(2n − s)², up to a term of order n times that sum, for some s between 0 and n. The largest value of s·(2n − s)² is 32n³/27 (`cubic_bound`). For the second part, take a graph with 2m vertices and no K_{2,t}, and add a copy of each of m vertices with large degrees (`lower_all`). A new vertex is a centre of copies of K_{2,t} with only one possible second centre (`clone_partner`), so it cannot be in the core (`clone_free`).",
+      "covers": "part",
+      "missing": [
+        "The theorem of Füredi on K_{2,t}. It is a condition in the two parts about limits.",
+        "The question of the problem for all bipartite graphs. The theorem gives the asymptotic only for the graphs described here.",
+        "The announced negative answer of Kang, Wang and Zhao. It is not used and it was not checked.",
+        "The constant for k = 1 and t ≥ 3 when the copies hang from every vertex. There the file has only the upper bound.",
+        "The constant for two copies of K_{2,t} with t ≥ 3 where a centre of one is a ray of the other.",
+        "The remark of the submission that the limit is the same for every graph between two of these graphs. It follows because ex(n;H) does not decrease when H grows."
+      ],
+      "assumes": [
+        {
+          "lean": "Erdos713.HangingCopies.TuranConstant (Erdos713.HangingCopies.K2 t) (√(↑t - 1) / 2)",
+          "says": "This is the condition of the third and the fifth part. It says that ex(n;K_{2,t})/n^(3/2) tends to √(t−1)/2 when n grows, for the number t of the statement. It is a theorem of Füredi. The survey of Füredi and Simonovits states it as Theorem 3.11, on page 30, for every fixed t, with K_{2,t+1} in place of K_{2,t} and with an error of order n^(4/3). We did not open the original paper.",
+          "citation": "Füredi (1996)",
+          "journal": "Journal of Combinatorial Theory, Series A",
+          "url": "https://arxiv.org/abs/1306.5167"
+        }
+      ],
+      "definitions": [
+        {
+          "lean": "Erdos713.HangingCopies.K2",
+          "means": "`K2 t` is the graph K_{2,t}. Its vertices are 2 centres and t rays, and each centre is joined to each ray."
+        },
+        {
+          "lean": "Erdos713.HangingCopies.hang",
+          "means": "`hang K r t` starts from the graph K. For each index j it adds a new vertex `(j, none)` and t new vertices `(j, some i)`, and it joins these t vertices to `(j, none)` and to the vertex `r j` of K. So a new copy of K_{2,t} hangs from `r j`, with `r j` and `(j, none)` as its centres."
+        },
+        {
+          "lean": "Erdos713.HangingCopies.HungAll",
+          "means": "`HungAll t k` is the graph H. It is K_{2,t} with k new copies of K_{2,t} hanging from each of its t + 2 vertices. For t = 2 and k = 1 it has 16 vertices and 20 edges."
+        },
+        {
+          "lean": "Erdos713.HangingCopies.HungCenters",
+          "means": "`HungCenters t k` is the graph H'. It is K_{2,t} with k new copies of K_{2,t} hanging from each of its 2 centres, and none from its rays."
+        },
+        {
+          "lean": "Erdos713.HangingCopies.TuranConstant",
+          "means": "`TuranConstant H c` says that ex(n;H)/n^(3/2) tends to c when n grows. Here ex(n;H) is `SimpleGraph.extremalNumber n H` of Mathlib, the largest number of edges of a graph with n vertices that does not contain H."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The condition in the parts about limits is a theorem of Füredi (1996), read in the survey of Füredi and Simonovits. On page 66 the survey also multiplies the vertices of a graph with no 4-cycle to get a lower bound for another graph.",
+          "url": "https://arxiv.org/abs/1306.5167"
+        },
+        {
+          "for": "The idea of deleting a linear number of edges, so that a vertex that is not a centre of many copies has few common neighbours with almost every other vertex, is in Proposition 2 of the submission of Txena. The code in the file was written for this result.",
+          "url": "https://erdosproblemaday.com/submission/9bm5rd"
+        },
+        {
+          "for": "Zhao, Cheng, Chi, Győri, Tompkins and Wang also add copies of some of the vertices of a graph with no 4-cycle, for two 4-cycles that share an edge (page 6).",
+          "url": "https://arxiv.org/abs/2604.11366"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos713.HangingCopies.hanging_constant",
+          "statement": "Erdos713.HangingCopies.hanging_constant : ∀ (t k : ℕ),\n  2 ≤ t →\n    1 ≤ k →\n      (∃ C,\n          ∀ (n : ℕ),\n            ↑(extremalNumber n (Erdos713.HangingCopies.HungAll t k)) ≤\n              (2 / 3) ^ (3 / 2) * √(↑t - 1) * ↑n ^ (3 / 2) + C * ↑n) ∧\n        (2 ≤ k ∨ t = 2 →\n            ∀ (m : ℕ),\n              2 * extremalNumber (2 * m) (Erdos713.HangingCopies.K2 t) ≤\n                extremalNumber (3 * m) (Erdos713.HangingCopies.HungAll t k)) ∧\n          (2 ≤ k ∨ t = 2 →\n              Erdos713.HangingCopies.TuranConstant (Erdos713.HangingCopies.K2 t) (√(↑t - 1) / 2) →\n                Erdos713.HangingCopies.TuranConstant (Erdos713.HangingCopies.HungAll t k)\n                  ((2 / 3) ^ (3 / 2) * √(↑t - 1))) ∧\n            (∃ C,\n                ∀ (n : ℕ),\n                  extremalNumber n (Erdos713.HangingCopies.K2 t) ≤\n                      extremalNumber n (Erdos713.HangingCopies.HungCenters t k) ∧\n                    ↑(extremalNumber n (Erdos713.HangingCopies.HungCenters t k)) ≤\n                      √(↑t - 1) / 2 * ↑n ^ (3 / 2) + C * ↑n) ∧\n              (Erdos713.HangingCopies.TuranConstant (Erdos713.HangingCopies.K2 t) (√(↑t - 1) / 2) →\n                Erdos713.HangingCopies.TuranConstant (Erdos713.HangingCopies.HungCenters t k) (√(↑t - 1) / 2))",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "25eb9f07e1729d33ed6ba6afa0616d71175fbd6e8b49e92ff954b5ca9aded804",
+          "seconds": 117
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos720/OrderedPaths",
       "problem": 720,
       "name": "OrderedPaths",
@@ -3613,7 +3843,7 @@
       ],
       "credits": [
         {
-          "for": "The question, the function r̃(P_r, P_s) and the colouring are of Balogh, Clemen, Heath and Lavrov. The colouring puts the vertices with many neighbours into blocks and colours the others greedily. They extend an argument of Reimer (The Ramsey size number of dipaths, 2002), which we did not open, and use a colouring of Erdős and Szekeres (1935), which we did not open either. The lemma `base_bound` is, up to the constant, their lower bound.",
+          "for": "The question, the function r̃(P_r, P_s) and the colouring are of Balogh, Clemen, Heath and Lavrov. The colouring puts the vertices with many neighbours into blocks and colours the others greedily. They extend an argument of Reimer (The Ramsey size number of dipaths, 2002), which we did not open, and use what they call an Erdős–Szekeres colouring. The lemma `base_bound` is, up to the constant, their lower bound.",
           "url": "https://arxiv.org/abs/1810.08325"
         },
         {
@@ -3625,7 +3855,7 @@
           "url": "https://arxiv.org/abs/1805.08554"
         },
         {
-          "for": "The proof of `complete_graph_arrows` is the argument of Erdős and Szekeres. Balogh, Clemen, Heath and Lavrov state it for ordered graphs in their introduction.",
+          "for": "The lemma `complete_graph_arrows` is the theorem of Erdős and Szekeres (1935), which Balogh, Clemen, Heath and Lavrov state for ordered graphs in their introduction. The proof with two labels is usually credited to Seidenberg (1959), which we did not open.",
           "url": "https://arxiv.org/abs/1810.08325"
         }
       ],
@@ -3648,7 +3878,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "xncb9g"
     },
     {
       "path": "problems/Erdos743/SmallClique",
