@@ -1,0 +1,5 @@
+{
+  "topic": "Erdős–Faber–Lovász conjecture",
+  "question": "If a graph is the union of n copies of the complete graph on n vertices, and no two copies share an edge, is its chromatic number n?",
+  "open": "[The page of the problem](https://erdosproblemaday.com/problem/19) listed it as open on 27 December 2026. Kang, Kelly, Kühn, Methuku and Osthus proved it for all large n."
+}
