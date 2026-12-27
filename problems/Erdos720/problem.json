@@ -1,0 +1,5 @@
+{
+  "topic": "size Ramsey numbers",
+  "question": "The size Ramsey number of a graph G is the least number of edges of a graph H such that every colouring of the edges of H with two colours has a copy of G in one colour. If P_n is the path of length n, does its size Ramsey number divided by n tend to infinity?",
+  "open": "Nothing is open in the question. Beck proved in 1983 that the size Ramsey number of the path is at most a constant times n, so the answer is no."
+}
