@@ -1,0 +1,5 @@
+{
+  "topic": "edge budgets and chromatic number",
+  "question": "An edge budget g is admissible for r if every finite graph G in which each subgraph with n vertices can be coloured with r colours after deleting at most g(n) edges has chromatic number at most r + 1. Let f_r be the maximal admissible budget. Does f_r(n) grow at least linearly in n, for r = 2 and for every r ≥ 2?",
+  "open": "Nothing in the question as asked. The answer is no, by Rödl in 1982, who showed that f_r(n) = o(n) for every fixed r ≥ 2."
+}
