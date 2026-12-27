@@ -13,7 +13,7 @@
 | Checked by Lean | 27 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 200 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [pndt7y](https://erdosproblemaday.com/submission/pndt7y) |
 
 ## In words
 
@@ -21,7 +21,7 @@ Take any infinite sequence z of points on the unit circle in the complex plane. 
 
 ## What was known before
 
-The three questions of the problem were already answered. According to [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean), Wagner (1980) proved that M_n is unbounded, Beck (1991) proved that the maximum of M_n for n ≤ N is above N^c for some c > 0, and GPT 5.6 and Korsky (2026) answered the question on the sum. We did not open the papers of Wagner and Beck. [Korsky](https://hexagonmath.org/abs/2611.01443) then proved that the product of M_n² for n from 1 to N is at least (N+1)!, so M_n > √n for infinitely many n. That does not say how many n. Korsky, and [Schubr](https://zenodo.org/records/25640094) with a better bound, built sequences where M_n is at most n^(1/2+o(1)), so nothing like this holds for c > 1/2. For the discrepancy of a sequence, a count in every window was proved by Tijdeman and Wagner in 1980, as [Spiegelhofer](https://arxiv.org/abs/1710.01560) quotes it. We did not open their paper. The count for M_n is new as far as we could find.
+The three questions of the problem were already answered. According to [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/119.lean), Wagner (1980) proved that M_n is unbounded, Beck (1991) proved that the maximum of M_n for n ≤ N is above N^c for some c > 0, and GPT 5.6 and Korsky (2026) answered the question on the sum. On the page of his paper, Korsky says that he solved that question in May 2026 with only minimal AI assistance. We did not open the papers of Wagner and Beck. [Korsky](https://hexagonmath.org/abs/2611.01443) then proved that the product of M_n² for n from 1 to N is at least (N+1)!, so M_n > √n for infinitely many n. That does not say how many n. Korsky, and [Schubr](https://zenodo.org/records/25640094) with a better bound, built sequences where M_n is at most n^(1/2+o(1)), so nothing like this holds for c > 1/2. For the discrepancy of a sequence, a count in every window was proved by Tijdeman and Wagner in 1980, as [Spiegelhofer](https://arxiv.org/abs/1710.01560) quotes it. We did not open their paper. The count for M_n is new as far as we could find.
 
 ## In Lean
 
