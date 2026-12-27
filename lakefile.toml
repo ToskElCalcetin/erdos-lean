@@ -12,6 +12,7 @@ srcDir = "problems"
 globs = [
   "Erdos62.BipartitePlusEdge.+",
   "Erdos65.LargeGirth.+",
+  "Erdos83.TruncatedThreshold.+",
   "Erdos86.ExactRuns.+",
   "Erdos103.DiameterLowerBound.+",
   "Erdos112.FourFifthsUpperBound.+",
@@ -67,6 +68,7 @@ globs = [
   "Erdos1038.DegreeRate.+",
   "Erdos1045.RadialInterpolations.+",
   "Erdos1066.NormedPlanes.+",
+  "Erdos1092.ConstantBudgets.+",
   "Erdos1104.MinimumDegree.+",
   "Erdos1178.FixedSizeDensity.+",
   "Erdos1178.UniformDensityAllHypergraphs.+",

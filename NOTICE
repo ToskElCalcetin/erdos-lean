@@ -252,3 +252,11 @@ problems/Erdos1066/NormedPlanes
   The author is Tom de Groot. His files carry no copyright line. His README says: "Tom de Groot directed the project. AI agents contributed to the mathematics, Lean development, calculations and manuscript." It also says: "This repository is licensed under the Apache License, Version 2.0 (SPDX identifier Apache-2.0)."
   Licensed under the Apache License, Version 2.0.
   This theorem and everything else in the namespace AdaptedFromDeGroot come from 16 files of his folder Penny/Lower, which are Average, Boundary, Clearance, Coordinates, Cut, Incoming, Interface, Interleave, Middle, Order, Passage, Plot, Steps, Sweep, Tracks and Transition. We modified them. They were joined in one file, without their comments, and the namespace has another name. The structure Frame was rewritten. It had two coordinates and two conditions for the Euclidean distance, and now it has two coordinates, a width k, the relations Touch and Step, and the list of properties that the rest of the argument uses. The short lemmas of Steps now read those properties from the structure, and the Euclidean computations of Coordinates, Steps, Clearance and Middle were removed. In Tracks, Plot, Middle, Incoming, Sweep and Cut the width 1/2 became k or strict inequalities became non-strict. The points may be in a type of any universe. The proof of OnTrace.apart is another one. The proof of Tracks.no_middle is also another one, and it calls a lemma that is outside this namespace and is ours.
+
+problems/Erdos1092/ConstantBudgets
+  Erdos1092.ConstantBudgets.IsAdmissible
+  From Formal Conjectures, FormalConjectures/ErdosProblems/1092.lean
+  https://github.com/google-deepmind/formal-conjectures/blob/60862c8e7d10b723cfacb867d4ecd480026c3a72/FormalConjectures/ErdosProblems/1092.lean
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0.
+  The definition was copied into another namespace. Its comment was removed.

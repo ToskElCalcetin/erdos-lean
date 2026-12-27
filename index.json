@@ -163,6 +163,72 @@
       "submission": "ngdag9"
     },
     {
+      "path": "problems/Erdos83/TruncatedThreshold",
+      "problem": 83,
+      "name": "TruncatedThreshold",
+      "title": "Among sets of size at most k, the last Frankl family is not a largest t-intersecting family for k up to (n+t)/2 + c√(n log n), c < 1/2",
+      "says": "Let t ≥ 2 be a whole number and let c be a real number with 0 < c < 1/2. A family of sets is t-intersecting if any two of its members, equal or not, share at least t elements. Let q be (n − t)/2 rounded down, and let S_q be the family of the subsets of {0, …, n−1} that have at least t + q of the first t + 2q elements. The theorem says that there is n₀ such that, for every n ≥ n₀ and every whole number k with t ≤ k ≤ (n + t)/2 + c√(n log n), there is a t-intersecting family F of subsets of {0, …, n−1}, all with at most k elements, that has more members than S_q has with at most k elements. So S_q, cut at size k, is not a largest such family.",
+      "reading": [
+        "In `(n - t) / 2` inside `franklFamily` the subtraction and the division are of natural numbers, so it is (n − t)/2 rounded down. For n < t the subtraction would give 0, but the theorem cannot hold there, so n₀ is at least t.",
+        "In `(↑n + ↑t) / 2 + c * √(↑n * Real.log ↑n)` everything is real, and `Real.log` is the natural logarithm.",
+        "`Fin n` is the set {0, …, n−1}, and it stands for [n]."
+      ],
+      "known": "[Ahlswede, Bey, Engel and Khachatrian](https://doi.org/10.1006/eujc.2002.0590) asked in 2002 for which k the family S_q, cut at size k, is a largest one (Problem 6). For fixed t and n large they proved that it is not for k ≤ (n + t)/2 + c√n, with any fixed c (Theorem 7), and that it is for k ≥ (n + t)/2 + √(n log n) (Theorem 8). [Gu and Wu](https://arxiv.org/abs/2611.25346) repeated both bounds in November 2026 and called narrowing the gap an interesting and challenging problem. The theorem here is a short consequence of the method of 2002. As far as we could find, it had not been stated. With Theorem 8 it fixes the order √(n log n) of the threshold.",
+      "proof": "The family F is S_r, cut at size k, for a smaller r. Every set with more than k elements is in S_q, so S_r wins if the sets with more than k elements outside S_r are more than |S_q| − |S_r| (`compare`). The complement map gives |S_q| ≤ 2^(n−1) and shows that S_r has almost 2^(n−1) members (`half_identity`, `strip_upper`). The sets outside S_r are counted separately inside and outside the first t + 2r elements (`card_split`). Both counts use the same estimate for binomial coefficients near the middle (`ratio`). This gives an inequality with finite numbers (`criterion`). The choice r = L² + L with L = ⌊n^β⌋ and 2c² < β < 1/2 satisfies it for n large (`growth`).",
+      "covers": "related",
+      "missing": [
+        "Problem #83 itself, which Ahlswede and Khachatrian solved in 1997. The theorem is about a related question, where the sets may have any size up to k.",
+        "The other side of the threshold. That S_q is a largest family for k ≥ (n + t)/2 + √(n log n) and n large is Theorem 8 of the 2002 paper, and it is not in Lean.",
+        "The observation of the submission on that side, with any c > 1/√2 in place of 1. It is on paper only.",
+        "The exact value of the threshold, and the constant of √(n log n)."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos83.TruncatedThreshold.PairwiseMeet",
+          "means": "`PairwiseMeet t F` says that any two members of F share at least t elements, also when the two are the same set. So every member has at least t elements."
+        },
+        {
+          "lean": "Erdos83.TruncatedThreshold.franklFamily",
+          "means": "`franklFamily n t r` is the family S_r. Its members are the subsets of {0, …, n−1} with at least t + r elements among 0, …, t + 2r − 1."
+        },
+        {
+          "lean": "Erdos83.TruncatedThreshold.upTo",
+          "means": "`upTo k F` is the family of the members of F with at most k elements."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question, the comparison of S_q with a smaller S_r, and the two earlier bounds are of Ahlswede, Bey, Engel and Khachatrian (2002). No code was taken from others.",
+          "url": "https://doi.org/10.1006/eujc.2002.0590"
+        },
+        {
+          "for": "Gu and Wu named the threshold k_*(n,t) and stated again the gap that this theorem narrows.",
+          "url": "https://arxiv.org/abs/2611.25346"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos83.TruncatedThreshold.truncated_threshold",
+          "statement": "Erdos83.TruncatedThreshold.truncated_threshold : ∀ (t : ℕ),\n  2 ≤ t →\n    ∀ (c : ℝ),\n      0 < c →\n        c < 1 / 2 →\n          ∃ n₀,\n            ∀ (n : ℕ),\n              n₀ ≤ n →\n                ∀ (k : ℕ),\n                  t ≤ k →\n                    ↑k ≤ (↑n + ↑t) / 2 + c * √(↑n * Real.log ↑n) →\n                      ∃ F,\n                        (∀ A ∈ F, A.card ≤ k) ∧\n                          Erdos83.TruncatedThreshold.PairwiseMeet t F ∧\n                            (Erdos83.TruncatedThreshold.upTo k\n                                  (Erdos83.TruncatedThreshold.franklFamily n t ((n - t) / 2))).card <\n                              F.card",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "07fe5aad9eee4a5bac724ba873ca229a8d6fd66e56558b23632bad4cd5d756a1",
+          "seconds": 120
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos86/ExactRuns",
       "problem": 86,
       "name": "ExactRuns",
@@ -4856,6 +4922,97 @@
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
       "submission": "2eanbr"
+    },
+    {
+      "path": "problems/Erdos1092/ConstantBudgets",
+      "problem": 1092,
+      "name": "ConstantBudgets",
+      "title": "For r ≥ 3 the nondecreasing edge budgets that force chromatic number at most r + 1 are found exactly, and all of them are at most 2",
+      "says": "All graphs are simple, and r is a whole number. The theorem has four parts. The first one is about any r ≥ 1, t ≥ 0 and N ≥ 2t. Let m(r, t) be the least number m ≥ 1 of boxes such that r objects can be put into m boxes with at most t pairs of objects sharing a box. Take a graph, finite or infinite, in which every set of at most N vertices can be coloured with r colours, and which can be coloured with r colours after deleting at most t edges. Then its chromatic number is at most 2r − m(r, t), and some graph with r·r·(N + 1) vertices has exactly this chromatic number. The other three parts are about budgets. A function g from the natural numbers to the natural numbers is admissible for r if every finite graph G with the following property has chromatic number at most r + 1. Every subgraph of G, with n vertices say, can be coloured with r colours after deleting at most g(n) of its edges. The second part says that for r ≥ 4 a nondecreasing g is admissible for r exactly when g(n) ≤ 1 for all n. The third part says that a nondecreasing g is admissible for 3 exactly when g(n) ≤ 1 for all n, or g(4) = 0 and g(n) ≤ 2 for all n. The fourth part says that for r ≥ 3 no function that tends to infinity is admissible, monotone or not.",
+      "reading": [
+        "`↑(2 * r - leastParts r t)` is a natural number seen as an element of `ℕ∞`, where chromatic numbers live. The subtraction does not get cut at 0, because leastParts r t is at most r when r ≥ 1.",
+        "`Fin r × Fin r × Fin (N + 1)` is the set of vertices of the graph that attains the bound. It has r·r·(N + 1) elements.",
+        "`Tendsto g atTop atTop` means that g(n) tends to infinity."
+      ],
+      "known": "The problem was already solved. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/60862c8e7d10b723cfacb867d4ecd480026c3a72/FormalConjectures/ErdosProblems/1092.lean) quotes Rödl (Nearly bipartite graphs with large chromatic number, Combinatorica 2 (1982), 377 to 383), who showed that the maximal admissible function for r is o(n) for every fixed r ≥ 2. We did not open that paper. [Wang060919](https://github.com/Wang060919/erdos1092-lean) has a Lean proof that no admissible function grows at least linearly. For r = 2 there are admissible functions that tend to infinity, by Theorem 2 of [Adamczewski and Bloom](https://arxiv.org/abs/2609.25050), whose proof is by GPT-6 Astra. [A pull request of lean-genius](https://github.com/rjwalters/lean-genius/pull/43572) shows that, with one constant budget for all the subgraphs of a graph on n vertices, the largest budget that forces r + 1 colours is 1 for r ≥ 2 and n ≥ r + 2. The result here is a short consequence of two lemmas of [Schmerl](https://doi.org/10.4153/CJM-1980-062-7) of 1980. That the admissible functions are bounded for r ≥ 3 follows in a few lines from his construction, and for r ≥ 4 also from joining two long odd cycles and a clique. The exact number 2r − m(r, t) and the exact answer for r = 3 are new as far as we could find. We did not open the paper of Erdős, Hajnal and Szemerédi of 1982 where the question comes from.",
+      "proof": "For the upper bound, `greedy_parts` gives an independent set in a graph on the r colours, as in the greedy proof of Turán's theorem, and `exists_independent` says that it has at least m(r, t) elements. Then `colorable_of_budget` recolours the ends of the deleted edges with r − m(r, t) new colours. For the lower bound, `layered` is a graph with N + 1 layers, each one an r × r grid in which two cells are joined if they differ in row and in column. With at most 2r − 2 colours, in each layer every row repeats a colour or every column does (`rows_or_columns`), and this cannot change from rows to columns in the next layer (`rows_and_columns`). The extra edges in the first and in the last layer force different types there (`layered_not_colorable`). If N vertices are taken, some layer is missed and r colours are enough (`layered_colorableUpTo`). The parts about budgets use this graph (`not_isAdmissible_of_leastParts`), one more graph for r = 3 (`not_isAdmissible_three`), the upper bound (`isAdmissible_three`) and the easy case of budget 1 (`isAdmissible_of_le_one`).",
+      "covers": "part",
+      "missing": [
+        "The case r = 2 of the question, which is the first one it asks. For r = 2 the first part only says that a constant budget gives at most 3 colours.",
+        "Rödl's theorem, that the maximal admissible function for r is o(n) for every r ≥ 2. For r ≥ 3 the parts about budgets say more, but only for budgets that are nondecreasing or tend to infinity.",
+        "Budgets that are not monotone, except in the fourth part.",
+        "Whether, for r ≥ 3, some budget that tends to infinity forces at most 2r − 1 colours."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos1092.ConstantBudgets.IsAdmissible",
+          "means": "`IsAdmissible r g` says that every graph G on a finite set of vertices has chromatic number at most r + 1 if each of its subgraphs H has a set E of at most g(n) edges of H, where n is the number of vertices of H, such that H without E has chromatic number at most r. It is the definition of Formal Conjectures."
+        },
+        {
+          "lean": "Erdos1092.ConstantBudgets.ColorableUpTo",
+          "means": "`ColorableUpTo r N G` says that every set of at most N vertices of G induces a graph that can be coloured with r colours."
+        },
+        {
+          "lean": "Erdos1092.ConstantBudgets.ColorableAfterDeleting",
+          "means": "`ColorableAfterDeleting r t G` says that there is a set F of at most t pairs of vertices such that G without the edges in F can be coloured with r colours. Pairs in F that are not edges of G change nothing."
+        },
+        {
+          "lean": "Erdos1092.ConstantBudgets.leastParts",
+          "means": "`leastParts r t` is m(r, t), the least number m ≥ 1 for which there is a map κ from r objects to m boxes with at most t pairs of objects in the same box."
+        },
+        {
+          "lean": "Erdos1092.ConstantBudgets.pairsTogether",
+          "means": "It is used in `leastParts`. `pairsTogether κ` is the number of pairs p < q of objects that the map κ puts in the same box."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The core of the lower bound. The lemmas `rows_or_columns` and `rows_and_columns` are Lemmas 2.1 and 2.2 of Schmerl, Recursive colorings of graphs, up to exchanging rows and columns in every second copy, and `layered` is his construction on a path, with extra edges in the two end layers.",
+          "url": "https://doi.org/10.4153/CJM-1980-062-7"
+        },
+        {
+          "for": "Bogdanov has graphs with 2r − 1 colours made of layers with a clique at each end. For m(r, t) = 1 the graph `layered` is much like his.",
+          "url": "https://arxiv.org/abs/1311.2844"
+        },
+        {
+          "for": "The argument for budget 1 in `isAdmissible_of_le_one`, which gives a new colour to one end of the deleted edge, is also in the pull request 43572 of lean-genius. No code was copied.",
+          "url": "https://github.com/rjwalters/lean-genius/pull/43572"
+        },
+        {
+          "for": "Joining a clique, as in `withEdge`, is how Przemek Chojecki passes from r = 2 to every r, according to the credits in the repository of Wang060919. We did not open his comment. No code was copied.",
+          "url": "https://github.com/Wang060919/erdos1092-lean"
+        }
+      ],
+      "borrowed": [
+        {
+          "lean": "Erdos1092.ConstantBudgets.IsAdmissible",
+          "from": "Formal Conjectures, FormalConjectures/ErdosProblems/1092.lean",
+          "notice": "Copyright 2025 The Formal Conjectures Authors.",
+          "license": "Apache-2.0",
+          "changes": "The definition was copied into another namespace. Its comment was removed.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/60862c8e7d10b723cfacb867d4ecd480026c3a72/FormalConjectures/ErdosProblems/1092.lean"
+        }
+      ],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos1092.ConstantBudgets.constant_budgets",
+          "statement": "Erdos1092.ConstantBudgets.constant_budgets : (∀ (r t N : ℕ),\n    1 ≤ r →\n      2 * t ≤ N →\n        (∀ (V : Type u) (G : SimpleGraph V),\n            Erdos1092.ConstantBudgets.ColorableUpTo r N G →\n              Erdos1092.ConstantBudgets.ColorableAfterDeleting r t G →\n                G.chromaticNumber ≤ ↑(2 * r - Erdos1092.ConstantBudgets.leastParts r t)) ∧\n          ∃ G,\n            Erdos1092.ConstantBudgets.ColorableUpTo r N G ∧\n              Erdos1092.ConstantBudgets.ColorableAfterDeleting r t G ∧\n                G.chromaticNumber = ↑(2 * r - Erdos1092.ConstantBudgets.leastParts r t)) ∧\n  (∀ (r : ℕ) (g : ℕ → ℕ), 4 ≤ r → Monotone g → (Erdos1092.ConstantBudgets.IsAdmissible r g ↔ ∀ (n : ℕ), g n ≤ 1)) ∧\n    (∀ (g : ℕ → ℕ),\n        Monotone g →\n          (Erdos1092.ConstantBudgets.IsAdmissible 3 g ↔ (∀ (n : ℕ), g n ≤ 1) ∨ g 4 = 0 ∧ ∀ (n : ℕ), g n ≤ 2)) ∧\n      ∀ (r : ℕ) (g : ℕ → ℕ),\n        3 ≤ r → Filter.Tendsto g Filter.atTop Filter.atTop → ¬Erdos1092.ConstantBudgets.IsAdmissible r g",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "d080168c9cdfea8ddaf5cd9dc03c3bca5d0a459d1ee780743b8fec7684c387f1",
+          "seconds": 110
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
     },
     {
       "path": "problems/Erdos1104/MinimumDegree",
