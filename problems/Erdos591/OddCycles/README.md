@@ -13,7 +13,7 @@
 | Checked by Lean | 27 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 119 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [qazkru](https://erdosproblemaday.com/submission/qazkru) |
 
 ## In words
 
@@ -21,7 +21,7 @@ Let k and n be natural numbers with (k+1)(k+2) ≤ 2n. The ordinal ω^n is the s
 
 ## What was known before
 
-Specker proved that the relation with the triangle holds for ω² and fails for ω^n with 3 ≤ n < ω. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/590.lean) states this and links a Lean proof. The closest work is on graphs whose vertices are increasing n-tuples, joined if their entries interlace as a fixed word. [Lambie-Hanson](https://arxiv.org/abs/2004.04189) proved that one such family has no odd cycle of length at most 2k+1 if n > 2k²+3k+1, and wrote that his bound can likely be improved. In [an earlier paper](https://arxiv.org/abs/1902.08177) he quotes the same for n ≥ 2k²+1 from Erdős and Hajnal (1966), which we did not open. With the lemmas `big_of_ot` and `pick` of this file, those results give the theorem for those n. The number (k+1)(k+2)/2 comes from another word and is new as far as we could find. It is not always the least possible n.
+Specker proved that the relation with the triangle holds for ω² and fails for ω^n with 3 ≤ n < ω. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/590.lean) states this and links a Lean proof. The closest work is on graphs whose vertices are increasing n-tuples, joined if their entries interlace as a fixed word. [Lambie-Hanson](https://arxiv.org/abs/2004.04189) proved that one such family has no odd cycle of length at most 2k+1 if n > 2k²+3k+1, and wrote that his bound can likely be improved. In [an earlier paper](https://arxiv.org/abs/1902.08177) he quotes the same for n ≥ 2k²+1 from Erdős and Hajnal (1966), which we did not open. With the lemmas `big_of_ot` and `pick` of this file, those results give the theorem for those n. Remark 1 of [Avart, Łuczak and Rödl](https://impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/226/2/88526/on-generalized-shift-graphs) states a stronger bound for another word, but it is false for n ≥ 5, as Lambie-Hanson points out. The number (k+1)(k+2)/2 comes from another word and is new as far as we could find. It is not always the least possible n.
 
 ## In Lean
 
