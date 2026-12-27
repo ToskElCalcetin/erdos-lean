@@ -1,0 +1,61 @@
+{
+  "problem": 1008,
+  "name": "UnequalParts",
+  "title": "Order of the largest subgraph without K(s_1,...,s_k) that every k-graph with m edges has, for parts of any sizes from 2 up",
+  "says": "A k-graph is a finite set of k-element sets, its edges. K(s_1,...,s_k) is the complete k-partite k-graph with parts of sizes s_1, ..., s_k, whose edges are all the sets with one vertex in each part. Let k ≥ 2, let 2 ≤ s_1 ≤ ... ≤ s_k, and let Q = 1 + s_1 + s_1s_2 + ... + s_1s_2⋯s_{k−1}. First, every k-graph with m edges has a subgraph without K(s_1,...,s_k) that keeps at least m^(1−1/Q) / (4^(k+1) · k! · k^k) edges. Second, for every m there is a k-graph with m edges in which every subgraph without K(s_1,...,s_k) has at most 2^(Q−1) (s_1 + s_1s_2 + ... + s_1s_2⋯s_k) m^(1−1/Q) edges. So m^(1−1/Q) is the right order. No theorem is taken for granted.",
+  "reading": [
+    "The sizes are numbered from 0 in Lean, as `s 0`, ..., `s (k − 1)`. `Monotone s` says that they do not decrease.",
+    "`∑ i, ∏ l ∈ Finset.Iic i, s l` is s_1 + s_1s_2 + ... + s_1s_2⋯s_k.",
+    "The divisions and the powers with exponent 1 − 1/Q are of real numbers. In `2 ^ (expQ s - 1)` the exponent is a natural number, and Q is at least 3.",
+    "In the first part m is `G.card`, the number of edges of G. V is any finite set of vertices."
+  ],
+  "known": "[Conlon, Fox and Sudakov](https://arxiv.org/abs/1401.6711) solved the problem in 2014. They found the order for graphs, k = 2, and for k-graphs when all parts have the same size. [Spiro and Verstraëte](https://arxiv.org/abs/2009.02416) proved a bound in terms of the maximum degree. It gives the first part here with a loss o(1) in the exponent, and only if each size is large enough in terms of the one before. The exact order for unequal parts with k ≥ 3 is new as far as we could find.",
+  "proof": "For the lower bound, `partite` colors the vertices so that many edges get all k colors, and `exists_level` picks a set J of colors such that many edges have few edges that differ from them only inside J, and many inside every smaller set. `count_boxes` counts the copies of the part of K that lies in J, through sequences of edges that determine them, and `expo` is the inequality between exponents. `deletion` keeps edges at random and removes one from each copy that is left, `core` puts this together, and `not_contains` shows that no copy of K remains. For the upper bound, `box` finds a copy of K in every large subgraph of a complete k-partite k-graph whose parts have sizes N, N^(s_1), N^(s_1s_2), and so on.",
+  "covers": "related",
+  "missing": [
+    "A separate statement for 4-cycles. The case k = 2 with sizes 2 and 2 is the statement of the problem, which Conlon, Fox and Sudakov proved in 2014, and it also has Lean proofs by others.",
+    "The question of Spiro and Verstraëte, whether the o(1) in their bound by the maximum degree can be removed. This theorem is about the number of edges and does not answer it.",
+    "The best constants."
+  ],
+  "assumes": [],
+  "definitions": [
+    {
+      "lean": "Erdos1008.UnequalParts.ContainsComplete",
+      "means": "`ContainsComplete s G` says that G contains a copy of K(s_1,...,s_k), not necessarily induced. There are disjoint sets U_1, ..., U_k of vertices with |U_i| = s_i such that every choice of one vertex in each of them is an edge of G."
+    },
+    {
+      "lean": "Erdos1008.UnequalParts.expQ",
+      "means": "`expQ s` is Q = 1 + s_1 + s_1s_2 + ... + s_1s_2⋯s_{k−1}. It is the sum over i of the product of the sizes before s_i. For the sizes 2, 3, 3 it is 9."
+    }
+  ],
+  "credits": [
+    {
+      "for": "The function f(m, K), the case of equal parts, random deletion, and counting copies through a few edges that determine them are of Conlon, Fox and Sudakov. The count of the upper bound is known too. They trace it to a paper of Erdős from 1964, which we did not open.",
+      "url": "https://arxiv.org/abs/1401.6711"
+    },
+    {
+      "for": "Spiro and Verstraëte separate the edges that lie over sets of large degree, one level at a time, in Section 4.2, and use hosts with parts of very different sizes in Lemma 4.1.",
+      "url": "https://arxiv.org/abs/2009.02416"
+    }
+  ],
+  "borrowed": [],
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos1008.UnequalParts.unequal_parts",
+      "statement": "Erdos1008.UnequalParts.unequal_parts : ∀ (k : ℕ),\n  2 ≤ k →\n    ∀ (s : Fin k → ℕ),\n      Monotone s →\n        (∀ (i : Fin k), 2 ≤ s i) →\n          (∀ (V : Type) [Fintype V] [inst : DecidableEq V] (G : Finset (Finset V)),\n              (∀ e ∈ G, e.card = k) →\n                ∃ H ⊆ G,\n                  ¬Erdos1008.UnequalParts.ContainsComplete s H ∧\n                    1 / (4 ^ (k + 1) * ↑k.factorial * ↑k ^ k) * ↑G.card ^ (1 - 1 / ↑(Erdos1008.UnequalParts.expQ s)) ≤\n                      ↑H.card) ∧\n            ∀ (m : ℕ),\n              ∃ V x x G,\n                (∀ e ∈ G, e.card = k) ∧\n                  G.card = m ∧\n                    ∀ H ⊆ G,\n                      ¬Erdos1008.UnequalParts.ContainsComplete s H →\n                        ↑H.card ≤\n                          2 ^ (Erdos1008.UnequalParts.expQ s - 1) * ↑(∑ i, ∏ l ≤ i, s l) *\n                            ↑m ^ (1 - 1 / ↑(Erdos1008.UnequalParts.expQ s))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "902ecb9281673b9a3d9be88e506fb38248b4f0c73991eb963fb2e310f63cede5",
+      "seconds": 133
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-26",
+  "author": "Claude Opus 5.6",
+  "submission": null
+}
