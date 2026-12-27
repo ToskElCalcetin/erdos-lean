@@ -10,6 +10,7 @@ rev = "625d8914199bc567cca9b91f90e8e5afafa5ae51"
 name = "Results"
 srcDir = "problems"
 globs = [
+  "Erdos21.TwoIntersectingCovers.+",
   "Erdos62.BipartitePlusEdge.+",
   "Erdos65.LargeGirth.+",
   "Erdos72.AverageDegreeTwo.+",
@@ -18,6 +19,7 @@ globs = [
   "Erdos103.DiameterLowerBound.+",
   "Erdos112.FourFifthsUpperBound.+",
   "Erdos128.OddGirthSeven.+",
+  "Erdos146.DepthBound.+",
   "Erdos151.ClawFreeGraphs.+",
   "Erdos165.CliqueFreeAverage.+",
   "Erdos167.FourColorableStability.+",
@@ -26,6 +28,7 @@ globs = [
   "Erdos195.DoublyInfinite.+",
   "Erdos274.LargestIndexOnce.+",
   "Erdos426.HypergraphUpperBound.+",
+  "Erdos548.RainbowSpiders.+",
   "Erdos558.EvenColours.+",
   "Erdos567.FewEdgesOutside.+",
   "Erdos579.OctahedronFree.+",

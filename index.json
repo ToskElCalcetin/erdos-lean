@@ -2,6 +2,88 @@
   "repository": "https://github.com/ToskElCalcetin/erdos-lean",
   "results": [
     {
+      "path": "problems/Erdos21/TwoIntersectingCovers",
+      "problem": 21,
+      "name": "TwoIntersectingCovers",
+      "title": "For every r ≥ 4, the r-sets of 2r − 2 points are not the only 2-intersecting family of r-sets with cover number r − 1",
+      "says": "A family E of sets with r points each is 2-intersecting if every two of its members share at least 2 points. Its cover number is the least size of a set of points that meets every member. For such a family it is at most r − 1. The family of all r-sets of a set of 2r − 2 points reaches r − 1. The theorem has two parts. First, for every r ≥ 4 there is a finite 2-intersecting family of r-sets with cover number r − 1 that has fewer than C(2r − 2, r) members, and that is not the family of all r-sets of any set of 2r − 2 points. Second, for every r ≥ 3, every finite 2-intersecting family of r-sets with cover number r − 1 has at least r(r − 1)/2 + 1 members, and if it has exactly that many it is a biplane. A biplane is a family in which two members share exactly 2 points, two points lie together in exactly 2 members, and there are as many points as members.",
+      "reading": [
+        "`r * (r - 1) / 2` is a division of natural numbers. It is exact, because r(r − 1) is even.",
+        "The subtractions `r - 1` and `2 * r - 2` are of natural numbers. Here r ≥ 3, so none of them is cut off at 0.",
+        "`Fin n` is a set of n points, and `(2 * r - 2).choose r` is the number of r-sets of 2r − 2 points.",
+        "In the second part `α` is any type of points, finite or not. The family E and its members are finite."
+      ],
+      "known": "[Barát](https://arxiv.org/abs/2011.04444) asked in Problem 2.1 whether the family of all r-sets of 2r − 2 points is the only example for infinitely many r, and whether there are infinitely many other examples. He gave one more example for r = 4, the complement of the Fano plane, and one for r = 5, the biplane on 11 points, and he showed that for r = 3 there is no other. He proved the bound r(r − 1)/2 + 1 when no two members share 3 or more points, and a bound of more than 5r for large r without that condition. [Yan and Peng](https://arxiv.org/abs/2410.23723v3) studied close families, for sets that share at least 1 point, and asked in Question 4 a related question for t points. The examples for r ≥ 6, the bound without the extra condition and the case of equality are new as far as we could find. The bound has a very short proof.",
+      "proof": "Take m pairs of points with m odd, a block of 0 or 6 points and one extra point z. A transversal takes one point from each pair and half of the block, and it has a color, 0 or 1, from a parity rule. The complement of a transversal has the other color (`tr_compl`, `col_compl`). The family has the transversals of color 1 with z added, and the sets of r points without z that contain no transversal of color 0. Two members share 2 points by `meet` and `meet_two`. No r − 2 points cover the family, by `avoid_one` when z is not among them and by `avoid_two` when it is. The lemma `count` shows that the family has fewer members than all the r-sets of 2r − 2 points. This gives r even and r ≥ 7 odd (`family`, `coloring_empty`, `coloring_hex`). The case r = 5 is the biplane on 11 points (`five`). For the lower bound, fix a member e. For each pair A in e there is a member that meets e exactly in A (`pair_member`), and `lower_bound` counts them. With equality this is a bijection, and double counting gives the biplane (`biplane_of_eq`).",
+      "covers": "related",
+      "missing": [
+        "The question of the problem, about families in which two members share at least 1 point. Kahn answered it in 1994. This file says nothing about it.",
+        "The least number of members for large r. It is at least r(r − 1)/2 + 1, and the families of this file are much larger.",
+        "A list of all the examples for a given r."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos21.TwoIntersectingCovers.IsUniform",
+          "means": "`IsUniform r E` says that every member of the family E has exactly r points."
+        },
+        {
+          "lean": "Erdos21.TwoIntersectingCovers.TwoIntersecting",
+          "means": "`TwoIntersecting E` says that every two different members of E share at least 2 points."
+        },
+        {
+          "lean": "Erdos21.TwoIntersectingCovers.IsCover",
+          "means": "It is used in `coverNumber`. `IsCover E T` says that the set T of points meets every member of E."
+        },
+        {
+          "lean": "Erdos21.TwoIntersectingCovers.coverNumber",
+          "means": "`coverNumber E` is the least number of points of a set that meets every member of E. If no such set existed it would be 0, which happens only if the empty set is a member."
+        },
+        {
+          "lean": "Erdos21.TwoIntersectingCovers.IsCompleteCopy",
+          "means": "`IsCompleteCopy r E` says that there is a set S of 2r − 2 points such that E is the family of all the subsets of S with r points. Every copy of the standard example inside the same points has this form."
+        },
+        {
+          "lean": "Erdos21.TwoIntersectingCovers.IsBiplane",
+          "means": "`IsBiplane E` says that two different members of E share exactly 2 points, that two different points of the union lie together in exactly 2 members, and that the union has as many points as E has members."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question is Problem 2.1 of Barát. The biplane on 11 points as an example for r = 5, and the bound r(r − 1)/2 + 1 when no two members share 3 or more points, are in the same paper.",
+          "url": "https://arxiv.org/abs/2011.04444"
+        },
+        {
+          "for": "Yan and Peng present Frankl's family of sets with odd sum, which already uses a parity condition, and they add common points to get families whose members share more points (Corollary 3.5).",
+          "url": "https://arxiv.org/abs/2410.23723v3"
+        },
+        {
+          "for": "Wang, Wang and Yue count the members that meet a fixed member in a given single point (Lemma 2.1). The lower bound here does the same with pairs of points.",
+          "url": "https://arxiv.org/abs/2611.01915v2"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos21.TwoIntersectingCovers.two_intersecting_covers",
+          "statement": "Erdos21.TwoIntersectingCovers.two_intersecting_covers : (∀ (r : ℕ),\n    4 ≤ r →\n      ∃ n E,\n        Erdos21.TwoIntersectingCovers.IsUniform r E ∧\n          Erdos21.TwoIntersectingCovers.TwoIntersecting E ∧\n            Erdos21.TwoIntersectingCovers.coverNumber E = r - 1 ∧\n              E.card < (2 * r - 2).choose r ∧ ¬Erdos21.TwoIntersectingCovers.IsCompleteCopy r E) ∧\n  ∀ (r : ℕ),\n    3 ≤ r →\n      ∀ (α : Type u) [inst : DecidableEq α] (E : Finset (Finset α)),\n        Erdos21.TwoIntersectingCovers.IsUniform r E →\n          Erdos21.TwoIntersectingCovers.TwoIntersecting E →\n            Erdos21.TwoIntersectingCovers.coverNumber E = r - 1 →\n              r * (r - 1) / 2 + 1 ≤ E.card ∧ (E.card = r * (r - 1) / 2 + 1 → Erdos21.TwoIntersectingCovers.IsBiplane E)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "07e7e49b45593821874cb5fe298ea4911a8dc1190d72f9eb2dab4260d8869e26",
+          "seconds": 111
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos62/BipartitePlusEdge",
       "problem": 62,
       "name": "BipartitePlusEdge",
@@ -175,7 +257,7 @@
         "In the third part the vertices of the graph are the numbers from 0 to n − 1. It is the form that answers the problem, which asks only about graphs on sufficiently many vertices.",
         "`¬` means not."
       ],
-      "known": "The problem was already solved. [Verstraëte](https://mathweb.ucsd.edu/~jverstra/ucycles.pdf) proved in 2005 that there is a set with O(n^0.99) elements up to n that works for every graph of average degree at least 10. [Liu and Montgomery](https://arxiv.org/abs/2010.15802) proved that the powers of 2, and other sparse sets of even numbers, work from some large average degree on, and [a Lean proof](https://github.com/plby/lean-proofs) of the case of the powers of 2 already exists. [Nostos](https://doi.org/10.5281/zenodo.24635955) proved that every graph of minimum degree at least 3 without short cycles has a cycle whose length is a power of 2, and the constant 4 follows from it in one line, with a set much sparser than A. The exact constant, 2, is new as far as we could find. It is a short consequence of known expansion methods, and the closest work is of [Friedman and Krivelevich](https://arxiv.org/abs/1912.11011).",
+      "known": "The problem was already solved. [Verstraëte](https://mathweb.ucsd.edu/~jverstra/ucycles.pdf) proved in 2005 that there is a set with O(n^0.99) elements up to n that works for every graph of average degree at least 10. [Liu and Montgomery](https://arxiv.org/abs/2010.15802) proved that the powers of 2, and other sparse sets of even numbers, work from some large average degree on, and [a Lean proof](https://github.com/plby/lean-proofs) of the case of the powers of 2 already exists. [Nostos](https://doi.org/10.5281/zenodo.24635955) proved that every graph of minimum degree at least 3 without short cycles has a cycle whose length is a power of 2, and the constant 4 follows from it in one line, with a set much sparser than A. The exact constant, 2, is new as far as we could find. It is a short consequence of known expansion methods. The closest is Lemma 3.14 of [Liu and Montgomery](https://arxiv.org/abs/2010.15802), for graphs of large degree, and Lemma 1.2 of [Shapira and Sudakov](https://arxiv.org/abs/1208.3568).",
       "proof": "Take a set U of vertices, as small as possible, that has many edges inside for its size n. If n is bounded, U has a short cycle (`cycle_of_inside`). If not, `exists_expander` shows that every set X of at most half of U has at least |X|/R neighbours outside X, where R is a small power of n. So a set much larger than R times a forbidden set Z reaches more than half of U, avoiding Z, in few steps (`ball_big`). Then two such sets are joined by a short walk (`exists_meet`), and there are sets of a chosen size with short walks inside, called groups here (`exists_group`). A path grows by short steps, and both its ends are in groups that the rest of the path does not touch (`state_grow`). When its length reaches 4^k it is closed by a short path (`state_close`), and the cycle has length from 4^k to 4^k + 2^k. The lemma `sizes` checks that the numbers fit, and `lengths_count` counts A. For c ≤ 2 the example is a single cycle whose length is not in the set (`no_cycle_at_two`).",
       "covers": "whole",
       "missing": [
@@ -207,6 +289,14 @@
           "url": "https://mathweb.ucsd.edu/~jverstra/ucycles.pdf"
         },
         {
+          "for": "Joining two vertices by a path of almost prescribed length, which grows by short steps between large sets, is Lemma 3.14 of Liu and Montgomery, for graphs of large degree. The file proves its own version, for average degree near 2 and many vertices.",
+          "url": "https://arxiv.org/abs/2010.15802"
+        },
+        {
+          "for": "A subgraph with weak expansion and almost the same average degree is Lemma 1.2 of Shapira and Sudakov. The file proves a weaker version that is enough here.",
+          "url": "https://arxiv.org/abs/1208.3568"
+        },
+        {
           "for": "Finding cycles of almost prescribed length in an expanding graph is in Friedman and Krivelevich, for a fixed expansion. The file does not use their theorem, and proves what it needs for an expansion that decays with the number of vertices.",
           "url": "https://arxiv.org/abs/1912.11011"
         },
@@ -234,7 +324,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "c27xeg"
     },
     {
       "path": "problems/Erdos83/TruncatedThreshold",
@@ -599,6 +689,69 @@
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
       "submission": "3gp8t7"
+    },
+    {
+      "path": "problems/Erdos146/DepthBound",
+      "problem": 146,
+      "name": "DepthBound",
+      "title": "For every bipartite r-degenerate graph H, the exponent 2 − 1/(4r) in the general upper bound for ex(n, H) can be lowered by an amount that depends on H",
+      "says": "Let r ≥ 1. The number ex(n, H) is the largest number of edges of a graph with n vertices that does not contain H as a subgraph. A graph H has depth at most l if its vertices can be put on levels 0, 1, …, l so that adjacent vertices are on different levels and each vertex has at most r neighbours on lower levels. The theorem has two parts. First, for all l, h ≥ 1 there is a constant C > 0, which depends only on r, l and h, such that every bipartite graph H with h vertices and depth at most l satisfies ex(n, H) ≤ C · n^(2 − 1/((4 − 2/2^l) r)) for every n ≥ 1. Second, for every bipartite r-degenerate graph H there is ε > 0, which depends on H, such that ex(n, H) = O(n^(2 − 1/(4r) − ε)).",
+      "reading": [
+        "`extremalNumber n H` is Mathlib's ex(n, H). The arrow `↑` turns it into a real number.",
+        "All the divisions and powers in the exponents are of real numbers. `2 / 2 ^ l` is 2 divided by 2 to the power l, so `4 - 2 / 2 ^ l` is 3 for l = 1, 3.5 for l = 2, and tends to 4.",
+        "`SimpleGraph (Fin h)` is a graph with the h vertices 0, 1, …, h − 1. `H.IsBipartite` says that H has a proper colouring with 2 colours.",
+        "`f =O[Filter.atTop] g` says that |f(n)| is at most a constant times |g(n)| for all large n. The constant can depend on H.",
+        "In the first part C is chosen before H and n. In the second part ε is chosen after H."
+      ],
+      "known": "The problem asked if ex(n, H) = O(n^(2 − 1/r)) for all these graphs. OpenAI answered no in 2026. We did not open that paper. The general upper bound with exponent 2 − 1/(4r) is Theorem 3.5 of [Alon, Krivelevich and Sudakov](https://people.math.ethz.ch/~sudakovb/bipartite-turan-numbers.pdf) (2003), who ask to reduce the constant 4. [Jiang and Longbrake](https://arxiv.org/abs/2201.10699) say that it is the best known bound. For depth 1 the exponent 2 − 1/r was already known. [Grzesik, Janzer and Nagy](https://arxiv.org/abs/1904.07219) and [Quintero](https://github.com/king-tero/layered-graph-turan-exponents) have better exponents for some families. An exponent below 2 − 1/(4r) for every H is new as far as we could find. It is a short consequence of the method of 2003, with the way to place H of [Fox and Sudakov](https://arxiv.org/abs/0707.4159).",
+      "proof": "Let G be a graph with n vertices and density p. The lemma `joined_lower` counts pairs of 2r-tuples of vertices that are completely joined. By `small_sum`, few of these pairs have a small common neighbourhood. By `bad_sum`, the r-tuples inside one common neighbourhood that have few common neighbours in the other one are few on average. The lemma `select` picks one good pair, for all the thresholds at the same time. In `contains_of_dense` the thresholds fall with the level of the vertex, by the rule x_k² = w · x_(k−1), and the smallest one is large exactly when n · p^D is large, with D = (4 − 2/2^l) r. Then `embed` places H level by level. It counts seeds, which choose one place in a list for each vertex. The lemmas `run_unique` and `fiber_count` say how many seeds give fixed images to some vertices. Few seeds meet a bad tuple or send two vertices to the same place, so one seed gives a copy of H. The lemma `exists_parents` first adds 2r vertices to H, so that every vertex above level 0 has exactly r lower neighbours. For the second part, `depth_of_degenerate` orders the vertices of a degenerate graph.",
+      "covers": "related",
+      "missing": [
+        "An improvement of 2 − 1/(4r) that depends only on r. Here the gain depends on H and tends to 0 when the depth grows.",
+        "The question of the problem, if ex(n, H) = O(n^(2 − 1/r)). It is false, and this file does not prove that it is false.",
+        "Lower bounds for ex(n, H). The file does not say that the new exponent is the best one."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos146.DepthBound.DepthAtMost",
+          "means": "`DepthAtMost H r l` says that there is a function `lam` from the vertices of H to the numbers 0, …, l such that adjacent vertices have different values, and each vertex v has at most r neighbours u with `lam u < lam v`. `ncard` is the number of elements of a set."
+        },
+        {
+          "lean": "Erdos146.DepthBound.IsDegenerate",
+          "means": "`IsDegenerate H r` says that every nonempty finite set s of vertices has a vertex with at most r neighbours inside s. It has the same meaning as `SimpleGraph.IsDegenerate` in Formal Conjectures."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The count of joined 2r-tuples and of bad r-tuples follows the proof of Theorem 3.5 of Alon, Krivelevich and Sudakov",
+          "url": "https://people.math.ethz.ch/~sudakovb/bipartite-turan-numbers.pdf"
+        },
+        {
+          "for": "The idea of accepting a few bad tuples and placing H one vertex at a time is in Theorem 3.1 and Lemma 3.2 of Fox and Sudakov",
+          "url": "https://arxiv.org/abs/0707.4159"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos146.DepthBound.depth_bound",
+          "statement": "Erdos146.DepthBound.depth_bound : ∀ (r : ℕ),\n  0 < r →\n    (∀ (l h : ℕ),\n        0 < l →\n          0 < h →\n            ∃ C,\n              0 < C ∧\n                ∀ (H : SimpleGraph (Fin h)),\n                  H.IsBipartite →\n                    Erdos146.DepthBound.DepthAtMost H r l →\n                      ∀ (n : ℕ), 0 < n → ↑(extremalNumber n H) ≤ C * ↑n ^ (2 - 1 / ((4 - 2 / 2 ^ l) * ↑r))) ∧\n      ∀ (q : ℕ) (H : SimpleGraph (Fin q)),\n        H.IsBipartite →\n          Erdos146.DepthBound.IsDegenerate H r →\n            ∃ ε, 0 < ε ∧ (fun n => ↑(extremalNumber n H)) =O[Filter.atTop] fun n => ↑n ^ (2 - 1 / (4 * ↑r) - ε)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "d063d82e6274aadeeb58e294d5855af54bb2e18a72dd367dc092d0d2aa82a195",
+          "seconds": 141
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
     },
     {
       "path": "problems/Erdos151/ClawFreeGraphs",
@@ -1319,6 +1472,86 @@
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
       "submission": "8gyk32"
+    },
+    {
+      "path": "problems/Erdos548/RainbowSpiders",
+      "problem": 548,
+      "name": "RainbowSpiders",
+      "title": "The rainbow Erdős–Sós conjecture on the hypercube holds for spiders with legs of length 1 or 2 and at least one leg of length 1",
+      "says": "A spider here is a tree with a centre, a legs of length 2 and m legs of length 1, so it has k = 2a + m edges. A colouring of the edges of a graph is proper if two edges that share a vertex have different colours, and a copy of a tree is rainbow if its edges have pairwise different colours. Let m ≥ 1. The theorem has three parts. First, let G be a finite graph without triangles in which two different vertices have at most 2 common neighbours. If the average degree of G is greater than k − 1, then every proper edge colouring of G contains a rainbow copy of the spider. Second, let Q_n be the hypercube, whose vertices are the 2^n strings of n bits, with an edge between two strings that differ in exactly one place. Every subgraph of Q_n with more than (k−1)·2^(n−1) edges contains, in every proper edge colouring, a rainbow copy of the spider. Third, let ex*(Q_n, T) be the largest number of edges of a subgraph of Q_n that has a proper edge colouring without a rainbow copy of T. For every n this number is min(k−1, n)·2^(n−1) for the spider, and it is the same for the star with k edges. So the bound of the second part is exact when n ≥ k − 1.",
+      "reading": [
+        "`2 * a + m - 1` is k − 1. It is a subtraction of natural numbers, and it is the usual one because m ≥ 1.",
+        "`2 ^ (n - 1)` is 1 when n = 0, by the convention that 0 − 1 = 0. Then Q_0 has 1 vertex and no edges, and the second and third parts are still true as printed.",
+        "`Nat.card V` is the number of vertices of G, and `ncard` is the number of elements of a finite set. So `(2 * a + m - 1) * Nat.card V < 2 * G.edgeSet.ncard` says that the average degree is greater than k − 1.",
+        "`G.CliqueFree 3` says that G has no triangles, and `H ≤ cube n` says that H is a subgraph of Q_n.",
+        "`completeBipartiteGraph (Fin 1) (Fin (2 * a + m))` is the star with k edges.",
+        "A colouring is given as a function on all pairs of vertices. Only its values on the edges are used."
+      ],
+      "known": "Problem 548 itself, the Erdős–Sós conjecture, was proved by GPT-6 Astra in 2026, and [Riordan and Scott](https://arxiv.org/abs/2609.15893) simplified the proof. The question answered here for one family is Conjecture 2 of [Crawford, King and Spiro](https://arxiv.org/abs/2502.00135), a version with colours on the hypercube. They proved it for paths with 3 or 4 edges and for trees with a vertex next to more than 3k/4 leaves. [Crawford, Sankar, Schildkraut and Spiro](https://arxiv.org/abs/2508.14186) proved the version with minimum degree and left the version with average degree open. [Shevtsov](https://zenodo.org/records/24692750) proved the case of double stars, which gives a ≤ 1. For m ≥ 2a − 1 the result on the hypercube also follows in a few lines from Theorem 3.2 of the second paper. The cases a ≥ 2 with 1 ≤ m ≤ 2a − 2 are new as far as we could find.",
+      "proof": "The lemma `exists_center` chooses, by an average with weights, a vertex c of degree at least k whose neighbours do not have too small degrees. A leg is a path of length 2 from c, and a system is a set of legs with all colours different and all ends different (`Sys`). Take a largest system M (`exists_max`). If M has at least a legs, `copy_of_sys` takes a of them and adds m neighbours of c with unused colours. If M has fewer than a legs, let P be the set of neighbours of c whose colour M does not use (`free_count`). An exchange that removes 1 leg of M and adds 2 (`good_le`), with the condition on common neighbours (`pair_count` and `bad_le`), bounds the sum of the degrees over P (`legs_le`, `degree_sum_le`). In `general_case` the Cauchy–Schwarz inequality turns this into a contradiction with the choice of c. For the hypercube, `cube_tri` and `cube_noThree` check the two conditions and `cube_case` gives the second part. For the third part, the graph `slab` has the edges of the first min(k−1, n) directions, coloured by direction, and `exStar_cube` puts both bounds together.",
+      "covers": "related",
+      "missing": [
+        "Conjecture 2 of Crawford, King and Spiro for the other trees. It is open. Spiders with a ≥ 3 legs of length 2 and no leg of length 1, and spiders with longer legs, are not covered.",
+        "Problem 548 itself. It asks for a copy of every tree in a graph without colours, and it is already solved.",
+        "The remark of the submission that the case m ≥ 2a − 1 on the hypercube follows from Theorem 3.2 of arXiv 2508.14186."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos548.RainbowSpiders.SpiderVertex",
+          "means": "The vertices of the spider. They are the centre, the middle vertex and the tip of each of the a long legs, and the m leaves next to the centre."
+        },
+        {
+          "lean": "Erdos548.RainbowSpiders.spider",
+          "means": "`spider a m` is the spider with a legs of length 2 and m legs of length 1. The centre is joined to each middle vertex and to each leaf, and each middle vertex is joined to its own tip. The lemma `spider_ncard` proves that it has 2a + m edges."
+        },
+        {
+          "lean": "Erdos548.RainbowSpiders.cube",
+          "means": "`cube n` is the hypercube Q_n. Its vertices are the functions from n places to {true, false}, and two of them are joined if they differ in exactly one place, which is Hamming distance 1."
+        },
+        {
+          "lean": "Erdos548.RainbowSpiders.IsProper",
+          "means": "`IsProper G χ` says that χ gives different colours to any two different edges of G that share a vertex."
+        },
+        {
+          "lean": "Erdos548.RainbowSpiders.HasRainbowCopy",
+          "means": "`HasRainbowCopy T G χ` says that there is a copy of T in G, in the sense of Mathlib's `SimpleGraph.Copy`, whose edges have pairwise different colours. The copy does not have to be an induced subgraph."
+        },
+        {
+          "lean": "Erdos548.RainbowSpiders.exStar",
+          "means": "`exStar G T` is the number ex*(G, T) of Crawford, King and Spiro. It is the largest number of edges of a subgraph H of G that has a proper edge colouring without a rainbow copy of T. The colours are natural numbers. For a finite graph this is enough."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question, the number ex*(G, T) and the example with min(k−1, n) directions are of Crawford, King and Spiro (Conjecture 2 and Proposition 1). Placing the leaves of the centre at the end, on neighbours with unused colours, is in their proof of Theorem 6, part 4.",
+          "url": "https://arxiv.org/abs/2502.00135"
+        },
+        {
+          "for": "The exchange that removes 1 element of a largest system and adds 2 is a usual step for rainbow matchings. Lo uses it in Claims 2.2 and 2.3.",
+          "url": "https://arxiv.org/abs/1108.5273"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos548.RainbowSpiders.rainbow_spiders",
+          "statement": "Erdos548.RainbowSpiders.rainbow_spiders : ∀ (a m : ℕ),\n  1 ≤ m →\n    (∀ (V : Type u) (C : Type v) [Finite V] (G : SimpleGraph V) (χ : Sym2 V → C),\n        G.CliqueFree 3 →\n          (∀ (x y : V), x ≠ y → (G.commonNeighbors x y).ncard ≤ 2) →\n            (2 * a + m - 1) * Nat.card V < 2 * G.edgeSet.ncard →\n              Erdos548.RainbowSpiders.IsProper G χ →\n                Erdos548.RainbowSpiders.HasRainbowCopy (Erdos548.RainbowSpiders.spider a m) G χ) ∧\n      (∀ (n : ℕ) (C : Type v) (H : SimpleGraph (Fin n → Bool)) (χ : Sym2 (Fin n → Bool) → C),\n          H ≤ Erdos548.RainbowSpiders.cube n →\n            (2 * a + m - 1) * 2 ^ (n - 1) < H.edgeSet.ncard →\n              Erdos548.RainbowSpiders.IsProper H χ →\n                Erdos548.RainbowSpiders.HasRainbowCopy (Erdos548.RainbowSpiders.spider a m) H χ) ∧\n        ∀ (n : ℕ),\n          Erdos548.RainbowSpiders.exStar (Erdos548.RainbowSpiders.cube n) (Erdos548.RainbowSpiders.spider a m) =\n              min (2 * a + m - 1) n * 2 ^ (n - 1) ∧\n            Erdos548.RainbowSpiders.exStar (Erdos548.RainbowSpiders.cube n)\n                (completeBipartiteGraph (Fin 1) (Fin (2 * a + m))) =\n              min (2 * a + m - 1) n * 2 ^ (n - 1)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "f0dd54bebc432a51fe81776ca87d5758cc8f63b48ed235715888e7041d285a8f",
+          "seconds": 139
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
     },
     {
       "path": "problems/Erdos558/EvenColours",
@@ -3119,7 +3352,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "k7ut7p"
     },
     {
       "path": "problems/Erdos743/SmallClique",
