@@ -10,6 +10,7 @@ rev = "625d8914199bc567cca9b91f90e8e5afafa5ae51"
 name = "Results"
 srcDir = "problems"
 globs = [
+  "Erdos19.EqualityCases.+",
   "Erdos21.TwoIntersectingCovers.+",
   "Erdos62.BipartitePlusEdge.+",
   "Erdos65.LargeGirth.+",

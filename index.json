@@ -2,6 +2,76 @@
   "repository": "https://github.com/ToskElCalcetin/erdos-lean",
   "results": [
     {
+      "path": "problems/Erdos19/EqualityCases",
+      "problem": 19,
+      "name": "EqualityCases",
+      "title": "For n even, which linear spaces on n points need n colours, if their large lines are pairwise disjoint or at most two",
+      "says": "A linear space on n points is a family of sets of at least 2 points, called lines, such that every two different points are in exactly one line. A line is large if it has 3 or more points. The chromatic index is the smallest number of colours for the lines such that two different lines that meet get different colours. Let n ≥ 2 be even, and let H be a linear space on n points whose large lines are pairwise disjoint, or are at most two. Then the chromatic index of H is n if and only if H has exactly one large line and its size is odd. In all other cases it is at most n − 1.",
+      "reading": [
+        "The points are the elements of any finite type `V`, and `hV` says that there are n of them. The lines are finite sets of points, and `H` is the finite set of the lines.",
+        "The number n is even and positive, so it is at least 2, and `n - 1` is not cut at 0. For n = 0 there are no lines, the chromatic index is 0, and the statement would be false.",
+        "`largeLines H = {L}` says that L is the only large line of H."
+      ],
+      "known": "[Kirchweger, Peitl and Szeider](https://repositum.tuwien.at/handle/20.500.12708/190010) found by computer all linear spaces with at most 12 points and chromatic index n, and wrote on page 13:13 that one is almost tempted to conjecture that for n even the spaces with exactly one large line, of odd size, are the only ones. [Kang, Kelly, Kühn, Methuku and Osthus](https://arxiv.org/abs/2106.13733) asked on page 17 when equality holds. That one large line of odd size needs n colours is Theorem 22 of the first paper. Its Theorem 27 is the bound n − 1 if all lines have even size and the large ones are disjoint. [Hughes](https://zenodo.org/records/24735034) has the value for one large line, for every n. The bound n − 1 here also follows from a theorem of Chetwynd and Hilton of 1989, which this file does not use. The case of an odd number of odd large lines with at least one more large line, and the case of two large lines of any sizes that meet, are new for all even n as far as we could find.",
+      "proof": "The points go on the positions 0 to n − 1, and the pairs get the classical colouring of the complete graph with n − 1 colours (`base_inj`). Its colours 0 and 1 are the pairs of neighbours on a cycle through all the positions (`base_zero`, `base_one`). The large lines are placed as intervals and get the colours 0 and 1. A pair inside a large line is not a line, so its colour is free, and the few pairs that still clash move to colour 1 or 2 (`layout`). The places are given for disjoint lines (`disjoint_case`) and for two lines that meet (`touching_near`, `touching_far`). For one large line L of odd size, the pairs with the colour of L would split the points outside L into pairs, and their number is odd (`not_colorable`).",
+      "covers": "related",
+      "missing": [
+        "The conjecture for any new n. The theorem improves no bound, because at most n colours was easy for this family.",
+        "Three or more large lines when two of them meet, as three through one point or three that form a triangle.",
+        "All odd n.",
+        "The translation from the graph of the problem to linear spaces, which the submission explains."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos19.EqualityCases.IsLinearSpace",
+          "means": "`IsLinearSpace H` says that every line of H has at least 2 points and that every two different points are in exactly one line of H."
+        },
+        {
+          "lean": "Erdos19.EqualityCases.largeLines",
+          "means": "`largeLines H` is the set of the lines of H with 3 or more points."
+        },
+        {
+          "lean": "Erdos19.EqualityCases.LineColorable",
+          "means": "`LineColorable H m` says that the lines of H can be coloured with m colours so that two different lines that are not disjoint get different colours."
+        },
+        {
+          "lean": "Erdos19.EqualityCases.lineChromaticIndex",
+          "means": "`lineChromaticIndex H` is the smallest m with `LineColorable H m`. There is always such an m, because one colour for each line works, so the infimum is attained."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The question for n even, the exception with its proof (Theorem 22), and the colouring by sums with even lines that are unions of pairs of one colour (Theorem 27) are of Kirchweger, Peitl and Szeider. The code in the file was written for this result.",
+          "url": "https://repositum.tuwien.at/handle/20.500.12708/190010"
+        },
+        {
+          "for": "The general question of when equality holds is of Kang, Kelly, Kühn, Methuku and Osthus (page 17).",
+          "url": "https://arxiv.org/abs/2106.13733"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos19.EqualityCases.equality_cases",
+          "statement": "@Erdos19.EqualityCases.equality_cases : ∀ {V : Type u} [inst : Fintype V] (n : ℕ),\n  Fintype.card V = n →\n    0 < n →\n      Even n →\n        ∀ (H : Finset (Finset V)),\n          Erdos19.EqualityCases.IsLinearSpace H →\n            (∀ A ∈ Erdos19.EqualityCases.largeLines H, ∀ B ∈ Erdos19.EqualityCases.largeLines H, A ≠ B → Disjoint A B) ∨\n                (Erdos19.EqualityCases.largeLines H).card ≤ 2 →\n              (Erdos19.EqualityCases.lineChromaticIndex H = n ↔\n                  ∃ L, Erdos19.EqualityCases.largeLines H = {L} ∧ Odd L.card) ∧\n                ((¬∃ L, Erdos19.EqualityCases.largeLines H = {L} ∧ Odd L.card) →\n                  Erdos19.EqualityCases.lineChromaticIndex H ≤ n - 1)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "61afdd911fd3cca5cc944228ac9d2fefcefe318fe03108136e64296bcd503085",
+          "seconds": 125
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos21/TwoIntersectingCovers",
       "problem": 21,
       "name": "TwoIntersectingCovers",

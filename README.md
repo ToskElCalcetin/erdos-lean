@@ -2,7 +2,7 @@
 
 These are the Lean 4 proofs of results that ToskElCalcetin sends to [erdosproblemaday.com](https://erdosproblemaday.com). Each result has its own folder, with the proof and a page that says what it proves, how much of the problem it covers and what it takes for granted.
 
-Now there are 82 results on 65 problems. 34 cover a part of a problem, 5 answer a whole problem, and 43 are about related questions and decide no part of their problems.
+Now there are 83 results on 66 problems. 34 cover a part of a problem, 5 answer a whole problem, and 44 are about related questions and decide no part of their problems.
 
 ## Before you trust this
 
@@ -19,6 +19,7 @@ ToskElCalcetin is the name that signs the submissions. In these pages, "we" mean
 
 | Problem | What is proved | Solves the problem? | What it takes for granted | Read it |
 |---|---|---|---|---|
+| [19](problems/Erdos19/README.md), Erdős–Faber–Lovász conjecture | For n even, which linear spaces on n points need n colours, if their large lines are pairwise disjoint or at most two. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos19/EqualityCases/README.md), [Lean](problems/Erdos19/EqualityCases/Main.lean) |
 | [21](problems/Erdos21/README.md), intersecting families | For every r ≥ 4, the r-sets of 2r − 2 points are not the only 2-intersecting family of r-sets with cover number r − 1. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos21/TwoIntersectingCovers/README.md), [Lean](problems/Erdos21/TwoIntersectingCovers/Main.lean) |
 | [62](problems/Erdos62/README.md), subgraphs common to ℵ₁-chromatic graphs | One graph with chromatic number ℵ₁ omits, for every g, a 3-chromatic bipartite graph plus one edge, of girth at least g and bounded degree. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos62/BipartitePlusEdge/README.md), [Lean](problems/Erdos62/BipartitePlusEdge/Main.lean) |
 | [65](problems/Erdos65/README.md), cycle lengths | For fixed α > 1, graphs with at least α\|V\| edges and girth g have a sum of reciprocals of cycle lengths that grows linearly in g. | No. It is about a related question and decides no part of the problem | Nothing beyond Mathlib | [page](problems/Erdos65/LargeGirth/README.md), [Lean](problems/Erdos65/LargeGirth/Main.lean) |
@@ -120,7 +121,7 @@ Then this command checks every result.
 lake build
 ```
 
-The page of each result has the command that checks only that one, such as `lake build Erdos21.TwoIntersectingCovers.Check`.
+The page of each result has the command that checks only that one, such as `lake build Erdos19.EqualityCases.Check`.
 
 `Build completed successfully` means that Lean accepted the proofs and that they use only the axioms listed on their pages. A `sorry` or an extra axiom makes the build fail, because the file `Check.lean` of each result compares its axioms with that list.
 
