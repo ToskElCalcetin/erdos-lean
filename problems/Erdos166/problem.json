@@ -1,0 +1,5 @@
+{
+  "topic": "Ramsey numbers",
+  "question": "Is the Ramsey number R(4,k) at least a constant times k³ divided by a fixed power of log k?",
+  "open": "Nothing of the question is open. Sam Mattheus and Jacques Verstraëte answered it with yes."
+}
