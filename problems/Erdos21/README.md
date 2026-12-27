@@ -18,4 +18,4 @@ The page of each result lists what it does not prove.
 
 ## What is still open
 
-The question is solved. Kahn proved in 1994 that f(n) is at most a constant times n. The best constant is not known. Erdős and Lovász proved that f(n) ≥ 8n/3 − 3, and [Sivashankar](https://arxiv.org/abs/2606.24878) improved it to 3n − 4.
+The question is solved. Kahn proved in 1994 that f(n) is at most a constant times n. The best constant is not known. Erdős and Lovász proved that f(n) ≥ 8n/3 − 3, and [Sivashankar](https://arxiv.org/abs/2606.24878) improved it to 3n − 4, and to about 3.053n for large n.

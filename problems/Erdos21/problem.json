@@ -1,5 +1,5 @@
 {
   "topic": "intersecting families",
   "question": "Let f(n) be the least number of members of a family of sets with n points each, such that every two members share a point and no set of at most n − 1 points meets all of them. Is f(n) at most a constant times n?",
-  "open": "The question is solved. Kahn proved in 1994 that f(n) is at most a constant times n. The best constant is not known. Erdős and Lovász proved that f(n) ≥ 8n/3 − 3, and [Sivashankar](https://arxiv.org/abs/2606.24878) improved it to 3n − 4."
+  "open": "The question is solved. Kahn proved in 1994 that f(n) is at most a constant times n. The best constant is not known. Erdős and Lovász proved that f(n) ≥ 8n/3 − 3, and [Sivashankar](https://arxiv.org/abs/2606.24878) improved it to 3n − 4, and to about 3.053n for large n."
 }
