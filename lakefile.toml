@@ -58,6 +58,7 @@ globs = [
   "Erdos905.BoundedBook.+",
   "Erdos914.EquitableUpToOne.+",
   "Erdos917.FourBelowFive.+",
+  "Erdos1008.UnequalParts.+",
   "Erdos1009.GreedyPartitionPacking.+",
   "Erdos1017.CliquePartitionExactValue.+",
   "Erdos1017.CliquePartitionUpToConstant.+",
