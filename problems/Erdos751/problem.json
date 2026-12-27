@@ -1,0 +1,5 @@
+{
+  "topic": "cycle lengths",
+  "question": "Let G be a graph with chromatic number 4 and let m_1 < m_2 < ... be the lengths of its cycles. Can the smallest gap between consecutive lengths be arbitrarily large?",
+  "open": "Nothing. Bondy and Vince proved in 1998 that the answer is no."
+}
