@@ -13,7 +13,7 @@
 | Checked by Lean | 27 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 186 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [gybdud](https://erdosproblemaday.com/submission/gybdud) |
 
 ## In words
 
@@ -21,7 +21,7 @@ Let h be a map from the natural numbers onto the natural numbers. Suppose that o
 
 ## What was known before
 
-The question of the problem is independent of ZFC. Just and Krawczyk (On certain Boolean algebras P(ω)/I, Trans. Amer. Math. Soc. 285 (1984)) proved that under the continuum hypothesis the quotients of all Erdős-Ulam ideals are isomorphic, and [Just](https://doi.org/10.4153/CJM-1990-047-5) proved that it is consistent that the two algebras of the problem are not. We did not open the paper of 1984, and we read about it in the paper of 1990. That S_h is below Z in the Rudin-Blass order is a case of Theorem 2.7.12 of [Farah, Analytic quotients](https://ifarah.mathstats.yorku.ca/files/2026/01/20-aq.pdf). [Kwela](https://arxiv.org/abs/1711.03578) asked in 2018 whether an ideal equivalent to Z in this order has to be an Erdős-Ulam ideal. Read literally, the answer is no by Tryba (Different kinds of density ideals, 2021), Corollary 3.9, as cited by [Sobota and Żuchowski](https://arxiv.org/abs/2510.19744), because an ideal isomorphic to an Erdős-Ulam ideal need not be one. We could not open Tryba's paper. That the answer is also no up to isomorphism, and for the quotients, is new as far as we could find.
+The question of the problem is independent of ZFC. Just and Krawczyk (On certain Boolean algebras P(ω)/I, Trans. Amer. Math. Soc. 285 (1984)) proved that under the continuum hypothesis the quotients of all Erdős-Ulam ideals are isomorphic, and [Just](https://doi.org/10.4153/CJM-1990-047-5) proved that it is consistent that the two algebras of the problem are not. We did not open the paper of 1984, and we read about it in the paper of 1990. That S_h is below Z in the Rudin-Blass order is a case of Theorem 2.7.12 of [Farah, Analytic quotients](https://ifarah.mathstats.yorku.ca/files/2026/01/20-aq.pdf). [Kwela](https://arxiv.org/abs/1711.03578) asked in 2018 whether an ideal equivalent to Z in this order has to be an Erdős-Ulam ideal. Read literally, the answer is no by Tryba (Different kinds of density ideals, 2021), Corollary 3.9, as cited by [Sobota and Żuchowski](https://arxiv.org/abs/2510.19744), because an ideal isomorphic to an Erdős-Ulam ideal need not be one. We could not open Tryba's paper. For density ideals the answer up to isomorphism is yes, even for Katětov equivalence ([Żuchowski](https://arxiv.org/abs/2403.07484), Theorem 5.5). Oliver ([2004](https://doi.org/10.2178/jsl/1096901768)) proved in ZFC that continuum many analytic P-ideals have pairwise nonisomorphic quotients. His method tells shallow ideals from copies of Fin. Z and S_h are both shallow, so it does not separate them. That the answer to Kwela's question is no in general, even up to isomorphism and for the quotients, is new as far as we could find.
 
 ## In Lean
 
@@ -90,7 +90,7 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 
 - The question of the problem, which is about the algebras of density 0 and of logarithmic density 0. It is independent of ZFC, and this theorem does not change that. It compares both with a third algebra.
 - Maps h for which the number of points over k does not tend to infinity.
-- The remarks of the submission on the continuum hypothesis, on the invariants of Farah and on hypergraph ideals.
+- The remarks of the submission on the continuum hypothesis, on density ideals, on the invariants of Farah and on hypergraph ideals.
 
 ## Credits
 
