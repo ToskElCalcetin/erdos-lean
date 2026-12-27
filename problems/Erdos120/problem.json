@@ -1,0 +1,5 @@
+{
+  "topic": "similar copies",
+  "question": "Let A be an infinite set of real numbers. Must there be a set E of real numbers of positive measure that contains no set of the form aA + b with a ≠ 0?",
+  "open": "The question is open for general infinite sets, and also for general sequences that tend to 0. [Jung, Lai and Mooroogen](https://arxiv.org/abs/2412.11062) give a survey of what is known."
+}
