@@ -18,4 +18,4 @@ The page of each result lists what it does not prove.
 
 ## What is still open
 
-Nothing of the two questions is open. Liam Price and QuietMethod answered both with yes in July 2026.
+Nothing of the two questions is open. Liam Price and QuietMethod answered both with yes in July 2026, and Erdős had announced a yes to the first one in 1958.
