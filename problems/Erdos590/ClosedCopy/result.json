@@ -1,0 +1,56 @@
+{
+  "problem": 590,
+  "name": "ClosedCopy",
+  "title": "For every finite m, every graph without K_m on the ordinals below ω^ω has an independent set that is a closed copy of ω^ω",
+  "says": "The ordinals below ω^ω are the points of the graph G, and G has no m points that are pairwise joined. Then there is a function f from the ordinals below ω^ω to themselves with three properties. It is strictly increasing. It is a homeomorphism onto its image, and the image is a closed set in the order topology of ω^ω. And G joins no two points of the image. So the image is a copy of ω^ω, in order and in topology, that contains all its limit points below ω^ω, and no two of its points are joined. In the notation with arrows this is ω^ω →cl (ω^ω, m)², and also ω^ω →top (ω^ω, m)². The case m = 3 says that ω^ω is a countable topological partition ordinal different from ω.",
+  "reading": [
+    "`Set.Iio (ω ^ ω)` is the set of the ordinals below ω^ω. Its topology is the one it has inside the ordinals, which is its order topology.",
+    "`G.CliqueFree m` says that no m vertices of G are pairwise joined. `G.Adj a b` says that a and b are joined.",
+    "`Topology.IsClosedEmbedding f` says that f is a homeomorphism onto its image and that the image is closed. In particular f is continuous.",
+    "A red and blue colouring of the pairs is the same as a graph, with the blue pairs as edges."
+  ],
+  "known": "Problem 590 is already solved. Chang (1972) proved ω^ω → (ω^ω, 3)², Milner proved it with every finite m in place of 3, and Larson (1973) gave a short proof. We did not open these papers, and we read about them in [Džamonja, Koutsoukou-Argyraki and Paulson](https://arxiv.org/abs/2011.13218). There the independent set has the order type ω^ω and need not contain its limit points. For closed copies, [Caicedo and Hilton](https://arxiv.org/abs/1510.00078) proved bounds such as R^cl(ω^ω, 3) ≤ ω^(ω²) (Corollary 10.5) and asked if there is a countable topological partition ordinal other than ω (Question 11.2). [Duman, Gönül, Kaya, Saxena and Tamer](https://arxiv.org/abs/2604.23433) wrote in April 2026 that the question remains open. The theorem answers it with yes. It is new as far as we could find.",
+  "proof": "Lengths and entries of finite lists are chosen one after the other with a nonprincipal ultrafilter. A type of pair says how two lists grow by turns and to which lengths, and it has a colour. The lemma `same` treats two lists with a common start. If such a type were blue, then a list that keeps growing, with a new list that leaves it in every round, would give a clique of any size (`chain`). The lemma `cross` treats lists with different roots, and builds the clique in rounds (`pick`, `rounds`), as Larson does. So all types are red in a graph without K_m. The lemma `tree` then builds, one node at a time, a tree of lists that are pairwise not joined, with roots of every finite height and infinitely many children for each node of positive height. Each list gives an ordinal below ω^ω, and the lemma `frame` says that the points of the children converge to the point of their parent. So the set of these points is closed (`Frame.closed`), and by induction on the height its order type is ω^ω (`Frame.enum_le`). The function f is the enumeration of this set.",
+  "covers": "whole",
+  "missing": [
+    "The problem was solved in 1972. The case m = 3 of the theorem contains its statement, and what is new is that the copy is closed.",
+    "The other countable candidates for a topological partition ordinal, ω^(ω²) and the ordinals ω^(ω^(ω^β)).",
+    "That R^cl(ω^ω, m) and R^top(ω^ω, m) are not smaller than ω^ω for m ≥ 2. This holds because no smaller ordinal contains a copy of ω^ω, and it is not in Lean."
+  ],
+  "assumes": [],
+  "definitions": [],
+  "credits": [
+    {
+      "for": "The way to treat two lists with different roots is of Larson. She sorts the pairs by blocks that alternate, with the lengths below the entries, and gets for each type an m-element set whose pairs all have that type. The lemmas `pick`, `rounds` and `cross` do this with an ultrafilter. We did not open her paper, and we read about it in section 3.2 of the paper of Džamonja, Koutsoukou-Argyraki and Paulson.",
+      "url": "https://arxiv.org/abs/2011.13218"
+    },
+    {
+      "for": "The question, the relation for closed copies, the use of a nonprincipal ultrafilter in this subject (section 7) and the tree order on the ordinals (section 8) are in Caicedo and Hilton.",
+      "url": "https://arxiv.org/abs/1510.00078"
+    },
+    {
+      "for": "Mermelstein uses the same tree order to thin out closed sets of ordinals below ω^ω, and he sorts the colours of pairs below one ordinal δ < ω^ω (Proposition 3.11).",
+      "url": "https://arxiv.org/abs/1702.03878"
+    }
+  ],
+  "borrowed": [],
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos590.ClosedCopy.closed_copy",
+      "statement": "Erdos590.ClosedCopy.closed_copy : ∀ (m : ℕ) (G : SimpleGraph ↑(Set.Iio (Ordinal.omega0 ^ Ordinal.omega0))),\n  G.CliqueFree m →\n    ∃ f,\n      StrictMono f ∧\n        Topology.IsClosedEmbedding f ∧ ∀ (x y : ↑(Set.Iio (Ordinal.omega0 ^ Ordinal.omega0))), ¬G.Adj (f x) (f y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "05becd153d855da17516583da912fc7b3b218a7dfae64acceab375277ce12d81",
+      "seconds": 117
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-27",
+  "author": "Claude Opus 5.6",
+  "submission": null
+}
