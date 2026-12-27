@@ -1,0 +1,79 @@
+{
+  "problem": 548,
+  "name": "RainbowSpiders",
+  "title": "The rainbow Erdős–Sós conjecture on the hypercube holds for spiders with legs of length 1 or 2 and at least one leg of length 1",
+  "says": "A spider here is a tree with a centre, a legs of length 2 and m legs of length 1, so it has k = 2a + m edges. A colouring of the edges of a graph is proper if two edges that share a vertex have different colours, and a copy of a tree is rainbow if its edges have pairwise different colours. Let m ≥ 1. The theorem has three parts. First, let G be a finite graph without triangles in which two different vertices have at most 2 common neighbours. If the average degree of G is greater than k − 1, then every proper edge colouring of G contains a rainbow copy of the spider. Second, let Q_n be the hypercube, whose vertices are the 2^n strings of n bits, with an edge between two strings that differ in exactly one place. Every subgraph of Q_n with more than (k−1)·2^(n−1) edges contains, in every proper edge colouring, a rainbow copy of the spider. Third, let ex*(Q_n, T) be the largest number of edges of a subgraph of Q_n that has a proper edge colouring without a rainbow copy of T. For every n this number is min(k−1, n)·2^(n−1) for the spider, and it is the same for the star with k edges. So the bound of the second part is exact when n ≥ k − 1.",
+  "reading": [
+    "`2 * a + m - 1` is k − 1. It is a subtraction of natural numbers, and it is the usual one because m ≥ 1.",
+    "`2 ^ (n - 1)` is 1 when n = 0, by the convention that 0 − 1 = 0. Then Q_0 has 1 vertex and no edges, and the second and third parts are still true as printed.",
+    "`Nat.card V` is the number of vertices of G, and `ncard` is the number of elements of a finite set. So `(2 * a + m - 1) * Nat.card V < 2 * G.edgeSet.ncard` says that the average degree is greater than k − 1.",
+    "`G.CliqueFree 3` says that G has no triangles, and `H ≤ cube n` says that H is a subgraph of Q_n.",
+    "`completeBipartiteGraph (Fin 1) (Fin (2 * a + m))` is the star with k edges.",
+    "A colouring is given as a function on all pairs of vertices. Only its values on the edges are used."
+  ],
+  "known": "Problem 548 itself, the Erdős–Sós conjecture, was proved by GPT-6 Astra in 2026, and [Riordan and Scott](https://arxiv.org/abs/2609.15893) simplified the proof. The question answered here for one family is Conjecture 2 of [Crawford, King and Spiro](https://arxiv.org/abs/2502.00135), a version with colours on the hypercube. They proved it for paths with 3 or 4 edges and for trees with a vertex next to more than 3k/4 leaves. [Crawford, Sankar, Schildkraut and Spiro](https://arxiv.org/abs/2508.14186) proved the version with minimum degree and left the version with average degree open. [Shevtsov](https://zenodo.org/records/24692750) proved the case of double stars, which gives a ≤ 1. For m ≥ 2a − 1 the result on the hypercube also follows in a few lines from Theorem 3.2 of the second paper. The cases a ≥ 2 with 1 ≤ m ≤ 2a − 2 are new as far as we could find.",
+  "proof": "The lemma `exists_center` chooses, by an average with weights, a vertex c of degree at least k whose neighbours do not have too small degrees. A leg is a path of length 2 from c, and a system is a set of legs with all colours different and all ends different (`Sys`). Take a largest system M (`exists_max`). If M has at least a legs, `copy_of_sys` takes a of them and adds m neighbours of c with unused colours. If M has fewer than a legs, let P be the set of neighbours of c whose colour M does not use (`free_count`). An exchange that removes 1 leg of M and adds 2 (`good_le`), with the condition on common neighbours (`pair_count` and `bad_le`), bounds the sum of the degrees over P (`legs_le`, `degree_sum_le`). In `general_case` the Cauchy–Schwarz inequality turns this into a contradiction with the choice of c. For the hypercube, `cube_tri` and `cube_noThree` check the two conditions and `cube_case` gives the second part. For the third part, the graph `slab` has the edges of the first min(k−1, n) directions, coloured by direction, and `exStar_cube` puts both bounds together.",
+  "covers": "related",
+  "missing": [
+    "Conjecture 2 of Crawford, King and Spiro for the other trees. It is open. Spiders with a ≥ 3 legs of length 2 and no leg of length 1, and spiders with longer legs, are not covered.",
+    "Problem 548 itself. It asks for a copy of every tree in a graph without colours, and it is already solved.",
+    "The remark of the submission that the case m ≥ 2a − 1 on the hypercube follows from Theorem 3.2 of arXiv 2508.14186."
+  ],
+  "assumes": [],
+  "definitions": [
+    {
+      "lean": "Erdos548.RainbowSpiders.SpiderVertex",
+      "means": "The vertices of the spider. They are the centre, the middle vertex and the tip of each of the a long legs, and the m leaves next to the centre."
+    },
+    {
+      "lean": "Erdos548.RainbowSpiders.spider",
+      "means": "`spider a m` is the spider with a legs of length 2 and m legs of length 1. The centre is joined to each middle vertex and to each leaf, and each middle vertex is joined to its own tip. The lemma `spider_ncard` proves that it has 2a + m edges."
+    },
+    {
+      "lean": "Erdos548.RainbowSpiders.cube",
+      "means": "`cube n` is the hypercube Q_n. Its vertices are the functions from n places to {true, false}, and two of them are joined if they differ in exactly one place, which is Hamming distance 1."
+    },
+    {
+      "lean": "Erdos548.RainbowSpiders.IsProper",
+      "means": "`IsProper G χ` says that χ gives different colours to any two different edges of G that share a vertex."
+    },
+    {
+      "lean": "Erdos548.RainbowSpiders.HasRainbowCopy",
+      "means": "`HasRainbowCopy T G χ` says that there is a copy of T in G, in the sense of Mathlib's `SimpleGraph.Copy`, whose edges have pairwise different colours. The copy does not have to be an induced subgraph."
+    },
+    {
+      "lean": "Erdos548.RainbowSpiders.exStar",
+      "means": "`exStar G T` is the number ex*(G, T) of Crawford, King and Spiro. It is the largest number of edges of a subgraph H of G that has a proper edge colouring without a rainbow copy of T. The colours are natural numbers. For a finite graph this is enough."
+    }
+  ],
+  "credits": [
+    {
+      "for": "The question, the number ex*(G, T) and the example with min(k−1, n) directions are of Crawford, King and Spiro (Conjecture 2 and Proposition 1). Placing the leaves of the centre at the end, on neighbours with unused colours, is in their proof of Theorem 6, part 4.",
+      "url": "https://arxiv.org/abs/2502.00135"
+    },
+    {
+      "for": "The exchange that removes 1 element of a largest system and adds 2 is a usual step for rainbow matchings. Lo uses it in Claims 2.2 and 2.3.",
+      "url": "https://arxiv.org/abs/1108.5273"
+    }
+  ],
+  "borrowed": [],
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos548.RainbowSpiders.rainbow_spiders",
+      "statement": "Erdos548.RainbowSpiders.rainbow_spiders : ∀ (a m : ℕ),\n  1 ≤ m →\n    (∀ (V : Type u) (C : Type v) [Finite V] (G : SimpleGraph V) (χ : Sym2 V → C),\n        G.CliqueFree 3 →\n          (∀ (x y : V), x ≠ y → (G.commonNeighbors x y).ncard ≤ 2) →\n            (2 * a + m - 1) * Nat.card V < 2 * G.edgeSet.ncard →\n              Erdos548.RainbowSpiders.IsProper G χ →\n                Erdos548.RainbowSpiders.HasRainbowCopy (Erdos548.RainbowSpiders.spider a m) G χ) ∧\n      (∀ (n : ℕ) (C : Type v) (H : SimpleGraph (Fin n → Bool)) (χ : Sym2 (Fin n → Bool) → C),\n          H ≤ Erdos548.RainbowSpiders.cube n →\n            (2 * a + m - 1) * 2 ^ (n - 1) < H.edgeSet.ncard →\n              Erdos548.RainbowSpiders.IsProper H χ →\n                Erdos548.RainbowSpiders.HasRainbowCopy (Erdos548.RainbowSpiders.spider a m) H χ) ∧\n        ∀ (n : ℕ),\n          Erdos548.RainbowSpiders.exStar (Erdos548.RainbowSpiders.cube n) (Erdos548.RainbowSpiders.spider a m) =\n              min (2 * a + m - 1) n * 2 ^ (n - 1) ∧\n            Erdos548.RainbowSpiders.exStar (Erdos548.RainbowSpiders.cube n)\n                (completeBipartiteGraph (Fin 1) (Fin (2 * a + m))) =\n              min (2 * a + m - 1) n * 2 ^ (n - 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "f0dd54bebc432a51fe81776ca87d5758cc8f63b48ed235715888e7041d285a8f",
+      "seconds": 139
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-27",
+  "author": "Claude Opus 5.6",
+  "submission": null
+}
