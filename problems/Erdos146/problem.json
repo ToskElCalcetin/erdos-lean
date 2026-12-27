@@ -1,0 +1,5 @@
+{
+  "topic": "Turán numbers",
+  "question": "Let H be a bipartite graph that is r-degenerate, that is, every induced subgraph of H has a vertex of degree at most r. Is ex(n, H) at most a constant times n^(2 − 1/r)?",
+  "open": "Nothing of the question as it was asked. The answer is no, by OpenAI (2026). The best exponent that holds for all these graphs is not known"
+}
