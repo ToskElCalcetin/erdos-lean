@@ -1,0 +1,81 @@
+{
+  "problem": 21,
+  "name": "TwoIntersectingCovers",
+  "title": "For every r ≥ 4, the r-sets of 2r − 2 points are not the only 2-intersecting family of r-sets with cover number r − 1",
+  "says": "A family E of sets with r points each is 2-intersecting if every two of its members share at least 2 points. Its cover number is the least size of a set of points that meets every member. For such a family it is at most r − 1. The family of all r-sets of a set of 2r − 2 points reaches r − 1. The theorem has two parts. First, for every r ≥ 4 there is a finite 2-intersecting family of r-sets with cover number r − 1 that has fewer than C(2r − 2, r) members, and that is not the family of all r-sets of any set of 2r − 2 points. Second, for every r ≥ 3, every finite 2-intersecting family of r-sets with cover number r − 1 has at least r(r − 1)/2 + 1 members, and if it has exactly that many it is a biplane. A biplane is a family in which two members share exactly 2 points, two points lie together in exactly 2 members, and there are as many points as members.",
+  "reading": [
+    "`r * (r - 1) / 2` is a division of natural numbers. It is exact, because r(r − 1) is even.",
+    "The subtractions `r - 1` and `2 * r - 2` are of natural numbers. Here r ≥ 3, so none of them is cut off at 0.",
+    "`Fin n` is a set of n points, and `(2 * r - 2).choose r` is the number of r-sets of 2r − 2 points.",
+    "In the second part `α` is any type of points, finite or not. The family E and its members are finite."
+  ],
+  "known": "[Barát](https://arxiv.org/abs/2011.04444) asked in Problem 2.1 whether the family of all r-sets of 2r − 2 points is the only example for infinitely many r, and whether there are infinitely many other examples. He gave one more example for r = 4, the complement of the Fano plane, and one for r = 5, the biplane on 11 points, and he showed that for r = 3 there is no other. He proved the bound r(r − 1)/2 + 1 when no two members share 3 or more points, and a bound of more than 5r for large r without that condition. [Yan and Peng](https://arxiv.org/abs/2410.23723v3) studied close families, for sets that share at least 1 point, and asked in Question 4 a related question for t points. The examples for r ≥ 6, the bound without the extra condition and the case of equality are new as far as we could find. The bound has a very short proof.",
+  "proof": "Take m pairs of points with m odd, a block of 0 or 6 points and one extra point z. A transversal takes one point from each pair and half of the block, and it has a color, 0 or 1, from a parity rule. The complement of a transversal has the other color (`tr_compl`, `col_compl`). The family has the transversals of color 1 with z added, and the sets of r points without z that contain no transversal of color 0. Two members share 2 points by `meet` and `meet_two`. No r − 2 points cover the family, by `avoid_one` when z is not among them and by `avoid_two` when it is. The lemma `count` shows that the family has fewer members than all the r-sets of 2r − 2 points. This gives r even and r ≥ 7 odd (`family`, `coloring_empty`, `coloring_hex`). The case r = 5 is the biplane on 11 points (`five`). For the lower bound, fix a member e. For each pair A in e there is a member that meets e exactly in A (`pair_member`), and `lower_bound` counts them. With equality this is a bijection, and double counting gives the biplane (`biplane_of_eq`).",
+  "covers": "related",
+  "missing": [
+    "The question of the problem, about families in which two members share at least 1 point. Kahn answered it in 1994. This file says nothing about it.",
+    "The least number of members for large r. It is at least r(r − 1)/2 + 1, and the families of this file are much larger.",
+    "A list of all the examples for a given r."
+  ],
+  "assumes": [],
+  "definitions": [
+    {
+      "lean": "Erdos21.TwoIntersectingCovers.IsUniform",
+      "means": "`IsUniform r E` says that every member of the family E has exactly r points."
+    },
+    {
+      "lean": "Erdos21.TwoIntersectingCovers.TwoIntersecting",
+      "means": "`TwoIntersecting E` says that every two different members of E share at least 2 points."
+    },
+    {
+      "lean": "Erdos21.TwoIntersectingCovers.IsCover",
+      "means": "It is used in `coverNumber`. `IsCover E T` says that the set T of points meets every member of E."
+    },
+    {
+      "lean": "Erdos21.TwoIntersectingCovers.coverNumber",
+      "means": "`coverNumber E` is the least number of points of a set that meets every member of E. If no such set existed it would be 0, which happens only if the empty set is a member."
+    },
+    {
+      "lean": "Erdos21.TwoIntersectingCovers.IsCompleteCopy",
+      "means": "`IsCompleteCopy r E` says that there is a set S of 2r − 2 points such that E is the family of all the subsets of S with r points. Every copy of the standard example inside the same points has this form."
+    },
+    {
+      "lean": "Erdos21.TwoIntersectingCovers.IsBiplane",
+      "means": "`IsBiplane E` says that two different members of E share exactly 2 points, that two different points of the union lie together in exactly 2 members, and that the union has as many points as E has members."
+    }
+  ],
+  "credits": [
+    {
+      "for": "The question is Problem 2.1 of Barát. The biplane on 11 points as an example for r = 5, and the bound r(r − 1)/2 + 1 when no two members share 3 or more points, are in the same paper.",
+      "url": "https://arxiv.org/abs/2011.04444"
+    },
+    {
+      "for": "Yan and Peng present Frankl's family of sets with odd sum, which already uses a parity condition, and they add common points to get families whose members share more points (Corollary 3.5).",
+      "url": "https://arxiv.org/abs/2410.23723v3"
+    },
+    {
+      "for": "Wang, Wang and Yue count the members that meet a fixed member in a given single point (Lemma 2.1). The lower bound here does the same with pairs of points.",
+      "url": "https://arxiv.org/abs/2611.01915v2"
+    }
+  ],
+  "borrowed": [],
+  "files": [
+    {
+      "file": "Main.lean",
+      "theorem": "Erdos21.TwoIntersectingCovers.two_intersecting_covers",
+      "statement": "Erdos21.TwoIntersectingCovers.two_intersecting_covers : (∀ (r : ℕ),\n    4 ≤ r →\n      ∃ n E,\n        Erdos21.TwoIntersectingCovers.IsUniform r E ∧\n          Erdos21.TwoIntersectingCovers.TwoIntersecting E ∧\n            Erdos21.TwoIntersectingCovers.coverNumber E = r - 1 ∧\n              E.card < (2 * r - 2).choose r ∧ ¬Erdos21.TwoIntersectingCovers.IsCompleteCopy r E) ∧\n  ∀ (r : ℕ),\n    3 ≤ r →\n      ∀ (α : Type u) [inst : DecidableEq α] (E : Finset (Finset α)),\n        Erdos21.TwoIntersectingCovers.IsUniform r E →\n          Erdos21.TwoIntersectingCovers.TwoIntersecting E →\n            Erdos21.TwoIntersectingCovers.coverNumber E = r - 1 →\n              r * (r - 1) / 2 + 1 ≤ E.card ∧ (E.card = r * (r - 1) / 2 + 1 → Erdos21.TwoIntersectingCovers.IsBiplane E)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sha256": "07e7e49b45593821874cb5fe298ea4911a8dc1190d72f9eb2dab4260d8869e26",
+      "seconds": 111
+    }
+  ],
+  "lean": "v4.36.0-rc1",
+  "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "checked": "2026-12-27",
+  "author": "Claude Opus 5.6",
+  "submission": null
+}
