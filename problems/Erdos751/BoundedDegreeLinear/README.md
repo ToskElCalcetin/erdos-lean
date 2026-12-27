@@ -13,7 +13,7 @@
 | Checked by Lean | 26 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 98 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [j3rszb](https://erdosproblemaday.com/submission/j3rszb) |
 
 ## In words
 
@@ -21,7 +21,7 @@ Let D ≥ 3 and k ≥ 1. Let G be a finite graph without loops or repeated edges
 
 ## What was known before
 
-Bondy and Vince (J. Graph Theory 27 (1998), 11-15) proved that at most 2 vertices of degree below 3 and at least 3 vertices are enough. We did not open that paper and use its statement as [Chiba, Ota and Yamashita](https://arxiv.org/abs/2008.09783) and [Gao and Ma](https://arxiv.org/abs/1902.05701) give it. Gao and Ma proved that at most k such vertices and at least 5k² vertices are enough, for any degree, and wrote that k² can perhaps be improved to a linear bound. This theorem gives a linear bound when the maximum degree is bounded. It is better than 5k² only when k is larger than 100·D. As far as we could find it is new. A 2026 paper in European J. Combin. that cites Gao and Ma could not be opened.
+Bondy and Vince (J. Graph Theory 27 (1998), 11-15) proved that at most 2 vertices of degree below 3 and at least 3 vertices are enough. We did not open that paper and use its statement as [Chiba, Ota and Yamashita](https://arxiv.org/abs/2008.09783) and [Gao and Ma](https://arxiv.org/abs/1902.05701) give it. Gao and Ma proved that at most k such vertices and at least 5k² vertices are enough, for any degree, and wrote that k² can perhaps be improved to a linear bound. This theorem gives a linear bound when the maximum degree is bounded. It is better than 5k² only when k is larger than 100·D. As far as we could find it is new.
 
 ## In Lean
 

@@ -9,7 +9,7 @@
     "`500 * D * k` is a product of natural numbers. The number 500 is not the best possible.",
     "`W` and `V` live in the same universe, so the hypothesis covers every subgraph of G."
   ],
-  "known": "Bondy and Vince (J. Graph Theory 27 (1998), 11-15) proved that at most 2 vertices of degree below 3 and at least 3 vertices are enough. We did not open that paper and use its statement as [Chiba, Ota and Yamashita](https://arxiv.org/abs/2008.09783) and [Gao and Ma](https://arxiv.org/abs/1902.05701) give it. Gao and Ma proved that at most k such vertices and at least 5k² vertices are enough, for any degree, and wrote that k² can perhaps be improved to a linear bound. This theorem gives a linear bound when the maximum degree is bounded. It is better than 5k² only when k is larger than 100·D. As far as we could find it is new. A 2026 paper in European J. Combin. that cites Gao and Ma could not be opened.",
+  "known": "Bondy and Vince (J. Graph Theory 27 (1998), 11-15) proved that at most 2 vertices of degree below 3 and at least 3 vertices are enough. We did not open that paper and use its statement as [Chiba, Ota and Yamashita](https://arxiv.org/abs/2008.09783) and [Gao and Ma](https://arxiv.org/abs/1902.05701) give it. Gao and Ma proved that at most k such vertices and at least 5k² vertices are enough, for any degree, and wrote that k² can perhaps be improved to a linear bound. This theorem gives a linear bound when the maximum degree is bounded. It is better than 5k² only when k is larger than 100·D. As far as we could find it is new.",
   "proof": "Take a set J of vertices that is connected, contains all vertices of degree below 3 and is as small as possible. By `forest`, which uses the theorem of Bondy and Vince, the rest F has no cycle. Take a spanning tree S of J. By `tree_part` and `exists_line`, outside a small set U each vertex of J is the centre of a long path of S without branches. By `exch`, `near` and `far`, a short walk through F between two vertices of J cannot be shorter than the way along that path, because swapping them would make J smaller. By `heavy`, a vertex of F next to J outside U has only one neighbour in J. By `four`, F has no 4 vertices in a row that all have neighbours in J, because two of 6 explicit cycles would have lengths that differ by 1 or 2. The lemma `forest_part` counts the vertices, and `bound` adds up the components.",
   "covers": "related",
   "missing": [
@@ -61,5 +61,5 @@
   "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
   "checked": "2026-12-26",
   "author": "Claude Opus 5.6",
-  "submission": null
+  "submission": "j3rszb"
 }
