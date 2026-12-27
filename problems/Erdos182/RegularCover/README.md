@@ -13,7 +13,7 @@
 | Checked by Lean | 27 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 121 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [f3q9ha](https://erdosproblemaday.com/submission/f3q9ha) |
 
 ## In words
 
@@ -21,7 +21,7 @@ All graphs are finite and simple, and d is an odd number. A k-regular subgraph c
 
 ## What was known before
 
-Problem 182 was solved by [Janzer and Sudakov](https://arxiv.org/abs/2204.12455) in 2022. The question here is from [Sivashankar](https://arxiv.org/abs/2609.19777), who asks how the uncovered share depends on both degrees when k grows with d. He proved that for even k and odd d the uncovered share can be at least 1/(d² − 3), with equality for k = 2, and gave an upper bound of order k/√d. The second part, with another constant, follows in a few lines from Theorem 4.3 of Alon, Friedland and Kalai (Regular subgraphs of almost regular graphs, J. Combin. Theory Ser. B 37 (1984), 79 to 91). The exact cut-off and the constructions of the third part are new as far as we could find.
+Problem 182 was solved by [Janzer and Sudakov](https://arxiv.org/abs/2204.12455) in 2022. The question here is from [Sivashankar](https://arxiv.org/abs/2609.19777), who asks how the uncovered share depends on both degrees when k grows with d. He proved that for even k and odd d the uncovered share can be at least 1/(d² − 3), with equality for k = 2, and gave an upper bound of order k/√d. The second part, with a better constant than the one here, follows in a few lines from Theorem 4.3 of Alon, Friedland and Kalai (Regular subgraphs of almost regular graphs, J. Combin. Theory Ser. B 37 (1984), 79 to 91). For the third part, [Tashkinov](https://www.mathnet.ru/eng/mzm4388) (Mat. Zametki 43 (1988), 263 to 275, Theorem 6) proved that for every r ≥ 5 some r-regular graph has no (r − 1)-regular subgraph, so the case d = k + 1 was known, and so was the cut-off for k ≤ 4. The third part for d ≥ k + 3 and the exact cut-off for k ≥ 8 are new as far as we could find.
 
 ## In Lean
 
