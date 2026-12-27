@@ -1,0 +1,5 @@
+{
+  "topic": "intersecting families",
+  "question": "Take a family of subsets of {1, …, 4n}, each with 2n elements, such that any two of them share at least 2 elements. Is it true that the family has at most (C(4n, 2n) − C(2n, n)²)/2 members, where C(a, b) is the binomial coefficient?",
+  "open": "Nothing is open in the question. Erdős, Ko and Rado conjectured the bound, and Ahlswede and Khachatrian proved it in 1997, as a case of their complete intersection theorem."
+}
