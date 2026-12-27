@@ -163,6 +163,80 @@
       "submission": "ngdag9"
     },
     {
+      "path": "problems/Erdos72/AverageDegreeTwo",
+      "problem": 72,
+      "name": "AverageDegreeTwo",
+      "title": "A set of cycle lengths of density zero that every graph of average degree at least c must hit exists exactly when c > 2",
+      "says": "Graphs are finite and simple, with at least one vertex. The average degree of a graph is twice the number of edges divided by the number of vertices. A set of whole numbers has density zero if the share of the numbers from 1 to x that are in it tends to 0 when x grows. Let A be the set of the whole numbers from 4^k to 4^k + 2^k, for k = 0, 1, 2 and so on. The theorem has three parts. First, A has at most 3√x elements from 1 to x, and for every real c > 2 there is a number M such that every graph of average degree at least c has a cycle whose length is in A or is at most M. Second, for a real number c, there is a set of density zero such that every graph of average degree at least c has a cycle with length in the set if and only if c > 2. Third, if c ≤ 2, then for every set of density zero and every N there is a graph with at least N vertices and average degree at least c that has no cycle with length in the set.",
+      "reading": [
+        "`lengths` is the set A. `Set.Iic M` is the set of the whole numbers from 0 to M, so `lengths ∪ Set.Iic M` says that the length is in A or is at most M.",
+        "`(lengths ∩ Set.Icc 1 x).ncard` is the number of elements of A from 1 to x, as a real number, and `√↑x` is the real square root of x.",
+        "In the first part M depends on c and not on the graph.",
+        "In the third part the vertices of the graph are the numbers from 0 to n − 1. It is the form that answers the problem, which asks only about graphs on sufficiently many vertices.",
+        "`¬` means not."
+      ],
+      "known": "The problem was already solved. [Verstraëte](https://mathweb.ucsd.edu/~jverstra/ucycles.pdf) proved in 2005 that there is a set with O(n^0.99) elements up to n that works for every graph of average degree at least 10. [Liu and Montgomery](https://arxiv.org/abs/2010.15802) proved that the powers of 2, and other sparse sets of even numbers, work from some large average degree on, and [a Lean proof](https://github.com/plby/lean-proofs) of the case of the powers of 2 already exists. [Nostos](https://doi.org/10.5281/zenodo.24635955) proved that every graph of minimum degree at least 3 without short cycles has a cycle whose length is a power of 2, and the constant 4 follows from it in one line, with a set much sparser than A. The exact constant, 2, is new as far as we could find. It is a short consequence of known expansion methods, and the closest work is of [Friedman and Krivelevich](https://arxiv.org/abs/1912.11011).",
+      "proof": "Take a set U of vertices, as small as possible, that has many edges inside for its size n. If n is bounded, U has a short cycle (`cycle_of_inside`). If not, `exists_expander` shows that every set X of at most half of U has at least |X|/R neighbours outside X, where R is a small power of n. So a set much larger than R times a forbidden set Z reaches more than half of U, avoiding Z, in few steps (`ball_big`). Then two such sets are joined by a short walk (`exists_meet`), and there are sets of a chosen size with short walks inside, called groups here (`exists_group`). A path grows by short steps, and both its ends are in groups that the rest of the path does not touch (`state_grow`). When its length reaches 4^k it is closed by a short path (`state_close`), and the cycle has length from 4^k to 4^k + 2^k. The lemma `sizes` checks that the numbers fit, and `lengths_count` counts A. For c ≤ 2 the example is a single cycle whose length is not in the set (`no_cycle_at_two`).",
+      "covers": "whole",
+      "missing": [
+        "The cases that Erdős named, as the powers of 2, the squares and the numbers p ± 1 with p prime. The theorem is about a set that can be chosen.",
+        "How sparse the set can be for a given c, and the best value of M."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos72.AverageDegreeTwo.avgDegree",
+          "means": "`avgDegree G` is the average degree of G, which is twice the number of edges divided by the number of vertices, as a real number."
+        },
+        {
+          "lean": "Erdos72.AverageDegreeTwo.DensityZero",
+          "means": "`DensityZero A` says that the number of elements of A from 1 to x, divided by x, tends to 0."
+        },
+        {
+          "lean": "Erdos72.AverageDegreeTwo.HasCycleIn",
+          "means": "`HasCycleIn A G` says that G has a cycle whose length is in A. The length is the number of edges."
+        },
+        {
+          "lean": "Erdos72.AverageDegreeTwo.lengths",
+          "means": "`lengths` is the set of the whole numbers m with 4^k ≤ m ≤ 4^k + 2^k for some whole number k ≥ 0."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The answer to the problem, with average degree at least 10, is of Verstraëte. His proof is different and is not used here.",
+          "url": "https://mathweb.ucsd.edu/~jverstra/ucycles.pdf"
+        },
+        {
+          "for": "Finding cycles of almost prescribed length in an expanding graph is in Friedman and Krivelevich, for a fixed expansion. The file does not use their theorem, and proves what it needs for an expansion that decays with the number of vertices.",
+          "url": "https://arxiv.org/abs/1912.11011"
+        },
+        {
+          "for": "Passing to a subgraph with weak expansion is a known method. The survey of Montgomery tells its history.",
+          "url": "https://arxiv.org/abs/2607.26049"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos72.AverageDegreeTwo.average_degree_two",
+          "statement": "Erdos72.AverageDegreeTwo.average_degree_two : ((∀ (x : ℕ),\n      1 ≤ x → ↑(Erdos72.AverageDegreeTwo.lengths ∩ Set.Icc 1 x).ncard ≤ 3 * √↑x) ∧\n    ∀ (c : ℝ),\n      2 < c →\n        ∃ M,\n          ∀ (V : Type u) [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),\n            c ≤ Erdos72.AverageDegreeTwo.avgDegree G →\n              Erdos72.AverageDegreeTwo.HasCycleIn (Erdos72.AverageDegreeTwo.lengths ∪ Set.Iic M) G) ∧\n  (∀ (c : ℝ),\n      (∃ A,\n          Erdos72.AverageDegreeTwo.DensityZero A ∧\n            ∀ (V : Type u) [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),\n              c ≤ Erdos72.AverageDegreeTwo.avgDegree G → Erdos72.AverageDegreeTwo.HasCycleIn A G) ↔\n        2 < c) ∧\n    ∀ c ≤ 2,\n      ∀ (A : Set ℕ),\n        Erdos72.AverageDegreeTwo.DensityZero A →\n          ∀ (N : ℕ),\n            ∃ n, N ≤ n ∧ ∃ G, c ≤ Erdos72.AverageDegreeTwo.avgDegree G ∧ ¬Erdos72.AverageDegreeTwo.HasCycleIn A G",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "1ea08606db1390992ff08631f9745c9131fef2953a34ef143389ccda9f2c841c",
+          "seconds": 143
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos83/TruncatedThreshold",
       "problem": 83,
       "name": "TruncatedThreshold",
@@ -173,7 +247,7 @@
         "In `(↑n + ↑t) / 2 + c * √(↑n * Real.log ↑n)` everything is real, and `Real.log` is the natural logarithm.",
         "`Fin n` is the set {0, …, n−1}, and it stands for [n]."
       ],
-      "known": "[Ahlswede, Bey, Engel and Khachatrian](https://doi.org/10.1006/eujc.2002.0590) asked in 2002 for which k the family S_q, cut at size k, is a largest one (Problem 6). For fixed t and n large they proved that it is not for k ≤ (n + t)/2 + c√n, with any fixed c (Theorem 7), and that it is for k ≥ (n + t)/2 + √(n log n) (Theorem 8). [Gu and Wu](https://arxiv.org/abs/2611.25346) repeated both bounds in November 2026 and called narrowing the gap an interesting and challenging problem. The theorem here is a short consequence of the method of 2002. As far as we could find, it had not been stated. With Theorem 8 it fixes the order √(n log n) of the threshold.",
+      "known": "[Ahlswede, Bey, Engel and Khachatrian](https://doi.org/10.1006/eujc.2002.0590) asked in 2002 for which k the family S_q, cut at size k, is a largest one (Problem 6). For fixed t and n large they proved that it is not for k ≤ (n + t)/2 + c√n, with any fixed c (Theorem 7), and that it is for k ≥ (n + t)/2 + √(n log n) (Theorem 8). [Gu and Wu](https://arxiv.org/abs/2611.25346) repeated both bounds in November 2026 and called narrowing the gap an interesting and challenging problem. The theorem here is a short consequence of the method of 2002. As far as we could find, it had not been stated. With Theorem 8 it gives the order √(n log n) of the threshold. That order also follows from the proof of 2002 counted with more care, though it is not stated there. What the new choice of r adds is every constant below 1/2.",
       "proof": "The family F is S_r, cut at size k, for a smaller r. Every set with more than k elements is in S_q, so S_r wins if the sets with more than k elements outside S_r are more than |S_q| − |S_r| (`compare`). The complement map gives |S_q| ≤ 2^(n−1) and shows that S_r has almost 2^(n−1) members (`half_identity`, `strip_upper`). The sets outside S_r are counted separately inside and outside the first t + 2r elements (`card_split`). Both counts use the same estimate for binomial coefficients near the middle (`ratio`). This gives an inequality with finite numbers (`criterion`). The choice r = L² + L with L = ⌊n^β⌋ and 2c² < β < 1/2 satisfies it for n large (`growth`).",
       "covers": "related",
       "missing": [
@@ -226,7 +300,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "m8w3gs"
     },
     {
       "path": "problems/Erdos86/ExactRuns",
@@ -965,7 +1039,7 @@
         "`H.verts.ncard` is the number of vertices that H covers, and `Fintype.card V` is the number of vertices of the graph.",
         "The subgraph with no vertices counts as k-regular and covers 0 vertices. In the second part the inequality excludes it when the graph has a vertex."
       ],
-      "known": "Problem 182 was solved by [Janzer and Sudakov](https://arxiv.org/abs/2204.12455) in 2022. The question here is from [Sivashankar](https://arxiv.org/abs/2609.19777), who asks how the uncovered share depends on both degrees when k grows with d. He proved that for even k and odd d the uncovered share can be at least 1/(d² − 3), with equality for k = 2, and gave an upper bound of order k/√d. The second part, with another constant, follows in a few lines from Theorem 4.3 of Alon, Friedland and Kalai (Regular subgraphs of almost regular graphs, J. Combin. Theory Ser. B 37 (1984), 79 to 91). The exact cut-off and the constructions of the third part are new as far as we could find.",
+      "known": "Problem 182 was solved by [Janzer and Sudakov](https://arxiv.org/abs/2204.12455) in 2022. The question here is from [Sivashankar](https://arxiv.org/abs/2609.19777), who asks how the uncovered share depends on both degrees when k grows with d. He proved that for even k and odd d the uncovered share can be at least 1/(d² − 3), with equality for k = 2, and gave an upper bound of order k/√d. The second part, with a better constant than the one here, follows in a few lines from Theorem 4.3 of Alon, Friedland and Kalai (Regular subgraphs of almost regular graphs, J. Combin. Theory Ser. B 37 (1984), 79 to 91). For the third part, [Tashkinov](https://www.mathnet.ru/eng/mzm4388) (Mat. Zametki 43 (1988), 263 to 275, Theorem 6) proved that for every r ≥ 5 some r-regular graph has no (r − 1)-regular subgraph, so the case d = k + 1 was known, and so was the cut-off for k ≤ 4. The third part for d ≥ k + 3 and the exact cut-off for k ≥ 8 are new as far as we could find.",
       "proof": "Constructions: take a core graph with no k-regular subgraph and attach, at each missing unit of degree, a graph with d + 2 vertices by one edge (`hang`). A parity count shows that a k-regular subgraph with k even uses none of these edges (`no_cut`). A covered core vertex of smallest index would have fewer than k neighbours in the subgraph (`hang_miss`). Covering: a largest matching misses fewer than half of the vertices, by a fixed margin (`matching`). Petersen's 2-factor argument, with Hall's theorem used for an orientation (`orient`) and for the factors (`factor`), deletes few edges to lower the degrees (`trim`). Together they give a subgraph with degrees at most 2k − 1 and more than (k − 1)n edges. The Chevalley-Warning theorem over the field with two elements shows that more than (k − 1)|U| edges inside a vertex set U contain a nonempty subgraph with all degrees divisible by k (`divisible`). Applied to the vertices missed by a largest k-regular subgraph, this gives the bound (`upper_edges`).",
       "covers": "related",
       "missing": [
@@ -1015,7 +1089,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "f3q9ha"
     },
     {
       "path": "problems/Erdos195/DoublyInfinite",
@@ -2990,6 +3064,64 @@
       "submission": "b5gfed"
     },
     {
+      "path": "problems/Erdos702/PlaneUniqueness",
+      "problem": 702,
+      "name": "PlaneUniqueness",
+      "title": "If a projective plane of order q ≥ 3 exists, the largest families of (q+1)-sets on q²+q+1 points with no two meeting in one point are the 2-point stars",
+      "says": "Let q ≥ 3 be a whole number for which there is a projective plane of order q, for example a power of a prime. Let V be a set of q² + q + 1 points, and let F be a family of subsets of V with q + 1 elements each, such that no two of them have exactly one common point. Then F has at most C(q² + q − 1, q − 1) members. It has exactly that many members if and only if there are two different points a and b such that F is the family of all the (q+1)-subsets of V that contain both. Moreover, if all the (q+1)-subsets of V are coloured so that two of them with exactly one common point always have different colours, then at least q² + q + 2 colours are used.",
+      "reading": [
+        "`Configuration.ProjectivePlane P L` is the projective plane of Mathlib, with set of points P and set of lines L. Its order is one less than the number of points on a line. The plane is only assumed to exist, and it has no relation with V except for the number of points.",
+        "`(q ^ 2 + q - 1).choose (q - 1)` is the binomial coefficient C(q² + q − 1, q − 1). The subtractions are of natural numbers, and as q ≥ 3 they are never cut at 0.",
+        "The condition on F is written for all S and T in F, also when S = T. This changes nothing, because S ∩ S = S has q + 1 elements, and that is not 1.",
+        "The last line says that the chromatic number is at least q² + q + 2. The arrow before the number turns it into an extended natural number, where chromatic numbers live in Mathlib."
+      ],
+      "known": "Problem 702 was solved by Frankl in 1977, for n large in terms of k. We did not open that paper. The case here, n = k² − k + 1 with k = q + 1, is Conjecture 6.1 of [Aljohani, Bamberg and Cameron](https://arxiv.org/abs/1706.01365), who say that they checked q = 3 and q = 4 by computer. The upper bound was known. [Cherkashin](https://arxiv.org/abs/2408.00484) proved it for every k > 1, and with a plane it is a short count. He asked who attains it for every k > 3. For q = 3 the answer is a theorem of [Keevash, Mubayi and Wilson](https://people.maths.ox.ac.uk/keevash/papers/no-singleton-journal.pdf). For q very large it is covered by results of Kupavskii and Zakharov and of Keller and Lifshitz, according to [Cherkashin and Shubin](https://doi.org/10.47443/dml.2026.157), who called the case n = k² − k + 1 open in August 2026. As far as we could find, the case of equality is new from q = 5 on. It is a short consequence of the known count.",
+      "proof": "Take the lines of the plane as sets of points of V and move them with all the permutations of V. For each permutation at most one of the moved lines is in F, because two lines meet in one point (`hits_le_one`). The average over all permutations gives the bound (`average`), and if there is equality, exactly one moved line is in F for every permutation. Now take two lines L and M, three points of L with their common point among them, and the three other points on M, and exchange points in three pairs. The signed sum over the 8 ways of doing it is 0, and every line except L cancels. This gives `cross_exchange`. It says that a signed sum of four values of F on the sets T + a + c, T + b + c, T + a + d and T + b + d does not change when one point of T is exchanged for another. The theorem `star_of_cross` does not use the plane. From that property it finds two points that are in every member of F. The bound and the case of equality are joined in `design_extremal`. For the colours, with at most q² + q + 1 colours each class would have the largest size, so it would consist of all the sets through two points, and two such classes share a set (`design_colors`).",
+      "covers": "related",
+      "missing": [
+        "The question of the problem, for n large in terms of k, which Frankl solved.",
+        "The values of k for which there is no projective plane of order k − 1. The submission has a proof for every k ≥ 4, and that part is not in Lean. Its last step is the theorem `star_of_cross` of this file.",
+        "That a projective plane of order q exists when q is a power of a prime. It is a known fact, and the plane is a condition of the theorem."
+      ],
+      "assumes": [],
+      "definitions": [
+        {
+          "lean": "Erdos702.PlaneUniqueness.meetOnceGraph",
+          "means": "`meetOnceGraph V k` is the graph whose vertices are the subsets of V with k elements. Two different subsets are joined when they have exactly one common point. For k = q + 1 and |V| = q² + q + 1 it is the graph Γ_q of the conjecture."
+        }
+      ],
+      "credits": [
+        {
+          "for": "The statement is Conjecture 6.1 of Aljohani, Bamberg and Cameron, for the orders with a plane. The argument for the colours is their Theorem 2.5, and the count for a clique and a coclique, with its case of equality, is also in their paper.",
+          "url": "https://arxiv.org/abs/1706.01365"
+        },
+        {
+          "for": "The bound is of Cherkashin. The short count with a projective plane is in Section 4.1, and the question of who attains it is in Section 4.2.",
+          "url": "https://arxiv.org/abs/2408.00484"
+        }
+      ],
+      "borrowed": [],
+      "files": [
+        {
+          "file": "Main.lean",
+          "theorem": "Erdos702.PlaneUniqueness.uniqueness_and_colors",
+          "statement": "@Erdos702.PlaneUniqueness.uniqueness_and_colors : ∀ {V : Type u} {P : Type v} {L : Type w} [inst : Fintype V]\n  [inst_1 : DecidableEq V] [Finite P] [Finite L] [inst_4 : Membership P L] [inst_5 : Configuration.ProjectivePlane P L]\n  (q : ℕ),\n  3 ≤ q →\n    Configuration.ProjectivePlane.order P L = q →\n      Fintype.card V = q ^ 2 + q + 1 →\n        (∀ (F : Finset (Finset V)),\n            (∀ S ∈ F, S.card = q + 1) →\n              (∀ S ∈ F, ∀ T ∈ F, (S ∩ T).card ≠ 1) →\n                F.card ≤ (q ^ 2 + q - 1).choose (q - 1) ∧\n                  (F.card = (q ^ 2 + q - 1).choose (q - 1) ↔\n                    ∃ a b, a ≠ b ∧ ∀ (S : Finset V), S ∈ F ↔ S.card = q + 1 ∧ a ∈ S ∧ b ∈ S)) ∧\n          ↑(q ^ 2 + q + 2) ≤ (Erdos702.PlaneUniqueness.meetOnceGraph V (q + 1)).chromaticNumber",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "43d342ac32d96919cc75703222c678272f10f7519c4b950278f04a70132adfdb",
+          "seconds": 59
+        }
+      ],
+      "lean": "v4.36.0-rc1",
+      "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checked": "2026-12-27",
+      "author": "Claude Opus 5.6",
+      "submission": null
+    },
+    {
       "path": "problems/Erdos743/SmallClique",
       "problem": 743,
       "name": "SmallClique",
@@ -3067,7 +3199,7 @@
         "`500 * D * k` is a product of natural numbers. The number 500 is not the best possible.",
         "`W` and `V` live in the same universe, so the hypothesis covers every subgraph of G."
       ],
-      "known": "Bondy and Vince (J. Graph Theory 27 (1998), 11-15) proved that at most 2 vertices of degree below 3 and at least 3 vertices are enough. We did not open that paper and use its statement as [Chiba, Ota and Yamashita](https://arxiv.org/abs/2008.09783) and [Gao and Ma](https://arxiv.org/abs/1902.05701) give it. Gao and Ma proved that at most k such vertices and at least 5k² vertices are enough, for any degree, and wrote that k² can perhaps be improved to a linear bound. This theorem gives a linear bound when the maximum degree is bounded. It is better than 5k² only when k is larger than 100·D. As far as we could find it is new. A 2026 paper in European J. Combin. that cites Gao and Ma could not be opened.",
+      "known": "Bondy and Vince (J. Graph Theory 27 (1998), 11-15) proved that at most 2 vertices of degree below 3 and at least 3 vertices are enough. We did not open that paper and use its statement as [Chiba, Ota and Yamashita](https://arxiv.org/abs/2008.09783) and [Gao and Ma](https://arxiv.org/abs/1902.05701) give it. Gao and Ma proved that at most k such vertices and at least 5k² vertices are enough, for any degree, and wrote that k² can perhaps be improved to a linear bound. This theorem gives a linear bound when the maximum degree is bounded. It is better than 5k² only when k is larger than 100·D. As far as we could find it is new.",
       "proof": "Take a set J of vertices that is connected, contains all vertices of degree below 3 and is as small as possible. By `forest`, which uses the theorem of Bondy and Vince, the rest F has no cycle. Take a spanning tree S of J. By `tree_part` and `exists_line`, outside a small set U each vertex of J is the centre of a long path of S without branches. By `exch`, `near` and `far`, a short walk through F between two vertices of J cannot be shorter than the way along that path, because swapping them would make J smaller. By `heavy`, a vertex of F next to J outside U has only one neighbour in J. By `four`, F has no 4 vertices in a row that all have neighbours in J, because two of 6 explicit cycles would have lengths that differ by 1 or 2. The lemma `forest_part` counts the vertices, and `bound` adds up the components.",
       "covers": "related",
       "missing": [
@@ -3119,7 +3251,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-26",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "j3rszb"
     },
     {
       "path": "problems/Erdos753/ExactOrder",
@@ -4934,7 +5066,7 @@
         "`Fin r × Fin r × Fin (N + 1)` is the set of vertices of the graph that attains the bound. It has r·r·(N + 1) elements.",
         "`Tendsto g atTop atTop` means that g(n) tends to infinity."
       ],
-      "known": "The problem was already solved. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/60862c8e7d10b723cfacb867d4ecd480026c3a72/FormalConjectures/ErdosProblems/1092.lean) quotes Rödl (Nearly bipartite graphs with large chromatic number, Combinatorica 2 (1982), 377 to 383), who showed that the maximal admissible function for r is o(n) for every fixed r ≥ 2. We did not open that paper. [Wang060919](https://github.com/Wang060919/erdos1092-lean) has a Lean proof that no admissible function grows at least linearly. For r = 2 there are admissible functions that tend to infinity, by Theorem 2 of [Adamczewski and Bloom](https://arxiv.org/abs/2609.25050), whose proof is by GPT-6 Astra. [A pull request of lean-genius](https://github.com/rjwalters/lean-genius/pull/43572) shows that, with one constant budget for all the subgraphs of a graph on n vertices, the largest budget that forces r + 1 colours is 1 for r ≥ 2 and n ≥ r + 2. The result here is a short consequence of two lemmas of [Schmerl](https://doi.org/10.4153/CJM-1980-062-7) of 1980. That the admissible functions are bounded for r ≥ 3 follows in a few lines from his construction, and for r ≥ 4 also from joining two long odd cycles and a clique. The exact number 2r − m(r, t) and the exact answer for r = 3 are new as far as we could find. We did not open the paper of Erdős, Hajnal and Szemerédi of 1982 where the question comes from.",
+      "known": "The problem was already solved. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/60862c8e7d10b723cfacb867d4ecd480026c3a72/FormalConjectures/ErdosProblems/1092.lean) quotes Rödl (Nearly bipartite graphs with large chromatic number, Combinatorica 2 (1982), 377 to 383), who showed that the maximal admissible function for r is o(n) for every fixed r ≥ 2. We did not open that paper. [Wang060919](https://github.com/Wang060919/erdos1092-lean) has a Lean proof that no admissible function grows at least linearly. For r = 2 there are admissible functions that tend to infinity, by Theorem 2 of [Adamczewski and Bloom](https://arxiv.org/abs/2609.25050), whose proof is by GPT-6 Astra. [A pull request of lean-genius](https://github.com/rjwalters/lean-genius/pull/43572) shows that, with one constant budget for all the subgraphs of a graph on n vertices, the largest budget that forces r + 1 colours is 1 for r ≥ 2 and n ≥ r + 2. The lower bound here is a short consequence of two lemmas of [Schmerl](https://doi.org/10.4153/CJM-1980-062-7) of 1980. That the admissible functions are bounded for r ≥ 3 follows in a few lines from his construction, and for r ≥ 4 also from joining two long odd cycles and a clique. An [anonymous paper](https://zenodo.org/records/25091168) of 11 December 2026 proves the upper bound for r = 2 with the same argument. The exact number 2r − m(r, t) for r ≥ 3 and the exact answer for r = 3 are new as far as we could find. We did not open the paper of Erdős, Hajnal and Szemerédi of 1982 where the question comes from.",
       "proof": "For the upper bound, `greedy_parts` gives an independent set in a graph on the r colours, as in the greedy proof of Turán's theorem, and `exists_independent` says that it has at least m(r, t) elements. Then `colorable_of_budget` recolours the ends of the deleted edges with r − m(r, t) new colours. For the lower bound, `layered` is a graph with N + 1 layers, each one an r × r grid in which two cells are joined if they differ in row and in column. With at most 2r − 2 colours, in each layer every row repeats a colour or every column does (`rows_or_columns`), and this cannot change from rows to columns in the next layer (`rows_and_columns`). The extra edges in the first and in the last layer force different types there (`layered_not_colorable`). If N vertices are taken, some layer is missed and r colours are enough (`layered_colorableUpTo`). The parts about budgets use this graph (`not_isAdmissible_of_leastParts`), one more graph for r = 3 (`not_isAdmissible_three`), the upper bound (`isAdmissible_three`) and the easy case of budget 1 (`isAdmissible_of_le_one`).",
       "covers": "part",
       "missing": [
@@ -5012,7 +5144,7 @@
       "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
       "checked": "2026-12-27",
       "author": "Claude Opus 5.6",
-      "submission": null
+      "submission": "ukt2up"
     },
     {
       "path": "problems/Erdos1104/MinimumDegree",
