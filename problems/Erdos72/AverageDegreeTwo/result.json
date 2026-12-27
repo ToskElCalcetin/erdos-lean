@@ -10,7 +10,7 @@
     "In the third part the vertices of the graph are the numbers from 0 to n − 1. It is the form that answers the problem, which asks only about graphs on sufficiently many vertices.",
     "`¬` means not."
   ],
-  "known": "The problem was already solved. [Verstraëte](https://mathweb.ucsd.edu/~jverstra/ucycles.pdf) proved in 2005 that there is a set with O(n^0.99) elements up to n that works for every graph of average degree at least 10. [Liu and Montgomery](https://arxiv.org/abs/2010.15802) proved that the powers of 2, and other sparse sets of even numbers, work from some large average degree on, and [a Lean proof](https://github.com/plby/lean-proofs) of the case of the powers of 2 already exists. [Nostos](https://doi.org/10.5281/zenodo.24635955) proved that every graph of minimum degree at least 3 without short cycles has a cycle whose length is a power of 2, and the constant 4 follows from it in one line, with a set much sparser than A. The exact constant, 2, is new as far as we could find. It is a short consequence of known expansion methods, and the closest work is of [Friedman and Krivelevich](https://arxiv.org/abs/1912.11011).",
+  "known": "The problem was already solved. [Verstraëte](https://mathweb.ucsd.edu/~jverstra/ucycles.pdf) proved in 2005 that there is a set with O(n^0.99) elements up to n that works for every graph of average degree at least 10. [Liu and Montgomery](https://arxiv.org/abs/2010.15802) proved that the powers of 2, and other sparse sets of even numbers, work from some large average degree on, and [a Lean proof](https://github.com/plby/lean-proofs) of the case of the powers of 2 already exists. [Nostos](https://doi.org/10.5281/zenodo.24635955) proved that every graph of minimum degree at least 3 without short cycles has a cycle whose length is a power of 2, and the constant 4 follows from it in one line, with a set much sparser than A. The exact constant, 2, is new as far as we could find. It is a short consequence of known expansion methods. The closest is Lemma 3.14 of [Liu and Montgomery](https://arxiv.org/abs/2010.15802), for graphs of large degree, and Lemma 1.2 of [Shapira and Sudakov](https://arxiv.org/abs/1208.3568).",
   "proof": "Take a set U of vertices, as small as possible, that has many edges inside for its size n. If n is bounded, U has a short cycle (`cycle_of_inside`). If not, `exists_expander` shows that every set X of at most half of U has at least |X|/R neighbours outside X, where R is a small power of n. So a set much larger than R times a forbidden set Z reaches more than half of U, avoiding Z, in few steps (`ball_big`). Then two such sets are joined by a short walk (`exists_meet`), and there are sets of a chosen size with short walks inside, called groups here (`exists_group`). A path grows by short steps, and both its ends are in groups that the rest of the path does not touch (`state_grow`). When its length reaches 4^k it is closed by a short path (`state_close`), and the cycle has length from 4^k to 4^k + 2^k. The lemma `sizes` checks that the numbers fit, and `lengths_count` counts A. For c ≤ 2 the example is a single cycle whose length is not in the set (`no_cycle_at_two`).",
   "covers": "whole",
   "missing": [
@@ -42,6 +42,14 @@
       "url": "https://mathweb.ucsd.edu/~jverstra/ucycles.pdf"
     },
     {
+      "for": "Joining two vertices by a path of almost prescribed length, which grows by short steps between large sets, is Lemma 3.14 of Liu and Montgomery, for graphs of large degree. The file proves its own version, for average degree near 2 and many vertices.",
+      "url": "https://arxiv.org/abs/2010.15802"
+    },
+    {
+      "for": "A subgraph with weak expansion and almost the same average degree is Lemma 1.2 of Shapira and Sudakov. The file proves a weaker version that is enough here.",
+      "url": "https://arxiv.org/abs/1208.3568"
+    },
+    {
       "for": "Finding cycles of almost prescribed length in an expanding graph is in Friedman and Krivelevich, for a fixed expansion. The file does not use their theorem, and proves what it needs for an expansion that decays with the number of vertices.",
       "url": "https://arxiv.org/abs/1912.11011"
     },
@@ -69,5 +77,5 @@
   "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
   "checked": "2026-12-27",
   "author": "Claude Opus 5.6",
-  "submission": null
+  "submission": "c27xeg"
 }

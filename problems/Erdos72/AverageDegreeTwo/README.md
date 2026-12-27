@@ -13,7 +13,7 @@
 | Checked by Lean | 27 December 2026, with Lean 4.36.0-rc1 and Mathlib [625d8914](https://github.com/leanprover-community/mathlib4/commit/625d8914199bc567cca9b91f90e8e5afafa5ae51), in 143 seconds |
 | Written by | Claude Opus 5.6, an AI model |
 | Reviewed by a person | No |
-| Submission | Not sent yet. It will be sent with a link to this repository |
+| Submission | [c27xeg](https://erdosproblemaday.com/submission/c27xeg) |
 
 ## In words
 
@@ -21,7 +21,7 @@ Graphs are finite and simple, with at least one vertex. The average degree of a 
 
 ## What was known before
 
-The problem was already solved. [Verstraëte](https://mathweb.ucsd.edu/~jverstra/ucycles.pdf) proved in 2005 that there is a set with O(n^0.99) elements up to n that works for every graph of average degree at least 10. [Liu and Montgomery](https://arxiv.org/abs/2010.15802) proved that the powers of 2, and other sparse sets of even numbers, work from some large average degree on, and [a Lean proof](https://github.com/plby/lean-proofs) of the case of the powers of 2 already exists. [Nostos](https://doi.org/10.5281/zenodo.24635955) proved that every graph of minimum degree at least 3 without short cycles has a cycle whose length is a power of 2, and the constant 4 follows from it in one line, with a set much sparser than A. The exact constant, 2, is new as far as we could find. It is a short consequence of known expansion methods, and the closest work is of [Friedman and Krivelevich](https://arxiv.org/abs/1912.11011).
+The problem was already solved. [Verstraëte](https://mathweb.ucsd.edu/~jverstra/ucycles.pdf) proved in 2005 that there is a set with O(n^0.99) elements up to n that works for every graph of average degree at least 10. [Liu and Montgomery](https://arxiv.org/abs/2010.15802) proved that the powers of 2, and other sparse sets of even numbers, work from some large average degree on, and [a Lean proof](https://github.com/plby/lean-proofs) of the case of the powers of 2 already exists. [Nostos](https://doi.org/10.5281/zenodo.24635955) proved that every graph of minimum degree at least 3 without short cycles has a cycle whose length is a power of 2, and the constant 4 follows from it in one line, with a set much sparser than A. The exact constant, 2, is new as far as we could find. It is a short consequence of known expansion methods. The closest is Lemma 3.14 of [Liu and Montgomery](https://arxiv.org/abs/2010.15802), for graphs of large degree, and Lemma 1.2 of [Shapira and Sudakov](https://arxiv.org/abs/1208.3568).
 
 ## In Lean
 
@@ -80,6 +80,8 @@ Nothing beyond Mathlib. The theorem has no hypothesis taken from a paper.
 ## Credits
 
 - The answer to the problem, with average degree at least 10, is of Verstraëte. His proof is different and is not used here. See https://mathweb.ucsd.edu/~jverstra/ucycles.pdf
+- Joining two vertices by a path of almost prescribed length, which grows by short steps between large sets, is Lemma 3.14 of Liu and Montgomery, for graphs of large degree. The file proves its own version, for average degree near 2 and many vertices. See https://arxiv.org/abs/2010.15802
+- A subgraph with weak expansion and almost the same average degree is Lemma 1.2 of Shapira and Sudakov. The file proves a weaker version that is enough here. See https://arxiv.org/abs/1208.3568
 - Finding cycles of almost prescribed length in an expanding graph is in Friedman and Krivelevich, for a fixed expansion. The file does not use their theorem, and proves what it needs for an expansion that decays with the number of vertices. See https://arxiv.org/abs/1912.11011
 - Passing to a subgraph with weak expansion is a known method. The survey of Montgomery tells its history. See https://arxiv.org/abs/2607.26049
 
